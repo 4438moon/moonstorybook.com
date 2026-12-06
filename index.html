@@ -22,7 +22,7 @@
       --leaf-deep: #4f8a22;
       --teal: #1f4f45;
       --body: #4c3e5a;
-      --felt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42  0 0 0 0 .3  0 0 0 0 .3  0 0 0 .2 -.02'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='turbulence' baseFrequency='.012 .09' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .35 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55  0 0 0 0 .4  0 0 0 0 .6  0 0 0 .16 -.02'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
+      --felt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .2  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
       --wrap: 1100px;
     }
     * { box-sizing: border-box; }
@@ -127,8 +127,8 @@
     .mail { font-size: 14px; color: var(--purple); text-decoration: none; }
 
     /* 바닥: 보라 펠트 곡선 */
-    footer { margin-top: 50px; background: url('/assets/felt-footer.webp') center top / 100% auto no-repeat; padding-top: 6.6vw; }
-    .foot { background: var(--felt), #461863; color: #f3e9fb; margin-top: -2px; padding: 8px 0 26px; }
+    footer { margin-top: 50px; background: url('/assets/felt-footer.webp') center top / 106% auto no-repeat; padding-top: 6.9vw; overflow: hidden; }
+    .foot { background: url('/assets/felt-purple-bg.webp') 0 0 / 300px repeat, #431762; color: #f3e9fb; margin-top: -2px; padding: 8px 0 26px; }
     .foot .wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
     .foot .brand { color: #fff; font-size: 24px; }
     .foot .links { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; font-size: 14px; }
@@ -154,7 +154,7 @@
       .p-aware { background: var(--felt), var(--cream-2); border-radius: 0 0 22px 22px; outline-color: rgba(167,123,208,.6); }
       .app { aspect-ratio: auto; background: none; border: 26px solid transparent; border-image: url('/assets/felt-chalk-tall.webp') 44 fill / 26px stretch; padding: 10px 4px; }
       .ask { align-items: flex-start; }
-      footer { padding-top: 9vw; }
+      footer { padding-top: 6.9vw; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .chalk, .pill { transition: none; } .sprout, .label .sway, .chalk { animation: none !important; } }
   </style>
