@@ -124,6 +124,7 @@
     .app-card::before { content: ""; position: absolute; left: 50%; top: -24px; width: 58px; height: 52px; margin-left: -29px; background: url('/assets/felt-pin-sprout.webp') center / contain no-repeat; transform-origin: 50% 95%; animation: pin 3s ease-in-out infinite; filter: drop-shadow(0 3px 2px rgba(0,0,0,.25)); }
     .app-card:nth-child(2n)::before { animation-delay: -1.2s; }
     .app-card.bloom::before { top: -46px; width: 60px; height: 76px; margin-left: -30px; background-image: url('/assets/felt-pin-flower.webp'); }
+    #app-onebox.bloom::before { background-image: url('/assets/felt-pin-flower-yellow.webp'); }
     .app-card:hover::before { animation: leafpop .8s ease-out, pin 3s ease-in-out .8s infinite; }
     @keyframes pin { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
     .app-card .desc { margin: 0 0 14px; font-size: 16px; line-height: 1.6; }
