@@ -162,7 +162,7 @@
     .card ul.chips li:first-child { padding-top: 5px; }
     .card.teal .grp-name { color: var(--chalk-y); }
     .card.teal ul.chips li { background: rgba(255,255,255,.1); }
-    /* 하는 일: 장애인식개선교육 카드는 진한 청록 칠판색 */
+    /* 하는 일: 교실 운영 카드는 진한 청록 칠판색 */
     .card.teal { background: radial-gradient(ellipse at 25% 15%, rgba(255,255,255,.07), transparent 55%), var(--hj-board); color: var(--chalk); }
     .card.teal .icon { background: rgba(255,255,255,.16); }
     .card.teal h3 { color: var(--chalk); }
@@ -182,9 +182,9 @@
     .pz-lecture { grid-area: lecture; }
     .pz-aware { grid-area: aware; }
     .pz-class::after, .pz-lecture::after, .pz-aware::after { content: ""; position: absolute; z-index: 2; width: 38px; height: 38px; border-radius: 50%; }
-    .pz-class::after { background: var(--canvas-soft); right: -24px; top: 26%; }
+    .pz-class::after { background: #1f4b47; right: -24px; top: 26%; }
     .pz-lecture::after { background: var(--primary); bottom: -24px; left: 42%; }
-    .pz-aware::after { background: #1d4844; left: -24px; top: 58%; }
+    .pz-aware::after { background: var(--canvas-soft); left: -24px; top: 58%; }
     .pz-lecture, .pz-aware { padding-left: 36px; }
     .pz-lecture p { max-width: 360px; }
     @media (max-width: 860px) {
@@ -288,7 +288,7 @@
       </div>
       <div class="container">
         <div class="cards">
-          <article class="card pz-class">
+          <article class="card teal pz-class">
             <div class="icon" aria-hidden="true">🌱</div>
             <h3>교실 운영</h3>
             <div class="grp">
@@ -316,7 +316,7 @@
             <h3>강의 · 연수</h3>
             <p><span class="nw">교실에서 쌓은 경험을</span> <span class="nw">강의와 연수로 나눕니다.</span></p>
           </article>
-          <article class="card teal pz-aware">
+          <article class="card pz-aware">
             <div class="icon" aria-hidden="true">🤝</div>
             <h3>장애인식개선교육</h3>
             <div class="grp">
