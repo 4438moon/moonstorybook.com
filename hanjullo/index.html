@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>어디서나 한 줄로 · 학급 일지·행동 기록 앱</title>
+<meta name="description" content="링크 하나로, 나의 구글 시트에만 저장하는 학급 일지·행동 기록 앱">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="/">moonstorybook</a>
+  <nav><a href="/hanjullo/">앱 소개</a><a href="/hanjullo/privacy/">개인정보처리방침</a></nav>
+</header>
+
+<h1>어디서나 한 줄로</h1>
+<p class="lead">링크 하나로, 나의 구글 시트에만 저장하는 학급 일지·행동 기록 앱</p>
+
+<a class="btn" href="https://script.google.com/macros/s/AKfycbx5wnE5AcXTsW60n2qVXPw3QIjHqqSqfLd3rTJMjUz-p9-gpNgpPRuT-RvTJt-6-qSZ/exec">앱 열기</a>
+<a class="btn ghost" href="/hanjullo/privacy/">개인정보처리방침</a>
+
+<h2>무엇을 하나요</h2>
+<p>교사가 휴대폰에서 학급 일지와 학생 행동 기록을 빠르게 남기는 웹앱입니다. 기록은 모두 <b>선생님 본인의 구글 시트</b>에 저장됩니다.</p>
+<div class="cards">
+  <div class="card"><b>오늘 기록</b>한 줄로 적으면 행동관찰, 학습 진전, 출결, 학부모 상담, 특이사항으로 나누어 시트에 저장합니다.</div>
+  <div class="card"><b>행동 기록</b>빈도 측정, 시간 측정(지속·지연시간), 사후 기록을 학생별로 남깁니다.</div>
+  <div class="card"><b>통계</b>학생별·행동별 변화를 날짜순 그래프로 보여 줍니다.</div>
+</div>
+
+<h2>어떻게 쓰나요</h2>
+<ol>
+  <li>앱 링크를 열고 구글 계정으로 로그인합니다.</li>
+  <li>권한 요청 화면에서 내용을 확인하고 허용합니다.</li>
+  <li>설정(⚙)에서 <b>새 시트 만들기</b>를 누르거나, 쓰던 시트의 주소를 넣어 연결합니다.</li>
+  <li>학생 명단을 입력하고 기록을 시작합니다.</li>
+  <li>원하면 브라우저 메뉴의 <b>홈 화면에 추가</b>로 앱처럼 설치합니다.</li>
+</ol>
+
+<h2>요청하는 권한과 이유</h2>
+<table>
+  <tr><th>권한</th><th>쓰는 이유</th></tr>
+  <tr><td>Google 스프레드시트 보기·수정·생성<br><code>auth/spreadsheets</code></td><td>선생님이 만들거나 연결한 기록용 시트 한 개에 기록을 읽고 쓰기 위해서입니다. 다른 시트는 열지 않습니다.</td></tr>
+  <tr><td>이메일 주소 보기<br><code>auth/userinfo.email</code></td><td>지금 어떤 계정으로 로그인했는지 설정 화면에 보여 주고, 시트 연결이 안 될 때 계정을 확인하도록 안내하기 위해서입니다.</td></tr>
+</table>
+
+<div class="note">
+  <b>내 기록은 내 시트에만</b><br>
+  앱은 선생님 계정의 권한으로 실행되며, 기록은 선생님의 구글 드라이브에 있는 시트에만 저장됩니다. 제작자는 선생님의 시트나 기록을 볼 수 없고, 따로 모으거나 다른 곳에 보내지 않습니다. 자세한 내용은 <a href="/hanjullo/privacy/">개인정보처리방침</a>을 확인해 주세요.
+</div>
+
+<div class="en">
+  <h2>English summary</h2>
+  <p><b>Eodiseona Han Julo</b> ("One line, anywhere") is a mobile web app for teachers to keep a daily classroom log and record student behavior (frequency counts, duration/latency timing, and notes), and to view simple charts of changes over time.</p>
+  <p>Each teacher signs in with a Google account and connects <b>one Google Sheet of their own</b> (or creates a new one). All records are written only to that sheet in the teacher's own Google Drive. The developer cannot see users' sheets and does not collect, store, or share user data.</p>
+  <p>Scopes requested: <code>https://www.googleapis.com/auth/spreadsheets</code> (read and write the single sheet the user creates or connects) and <code>https://www.googleapis.com/auth/userinfo.email</code> (show the signed-in account in settings). See the <a href="/hanjullo/privacy/">Privacy Policy</a>.</p>
+</div>
+
+<footer>
+  <div>제작 moonstory · 문의 <a href="mailto:4438moon@gmail.com">4438moon@gmail.com</a></div>
+  <div style="margin-top:6px"><a href="/hanjullo/privacy/">개인정보처리방침 (Privacy Policy)</a><a href="/">moonstorybook</a></div>
+</footer>
+</div>
+</body>
+</html>
