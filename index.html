@@ -102,6 +102,7 @@
 
     /* Cards */
     .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .card { position: relative; }
     .card { background: var(--canvas-soft); border-radius: 12px; padding: 22px 20px 24px; }
     .card.dark { background: var(--primary); color: var(--on-primary); }
     .card .icon { width: 44px; height: 44px; border-radius: 9999px; background: var(--canvas); display: grid; place-items: center; font-size: 22px; margin-bottom: 14px; }
@@ -175,6 +176,23 @@
     :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 
     /* Responsive */
+    /* 하는 일: 퍼즐 배치 — 교실 운영은 크게, 나머지 둘은 오른쪽에 위아래로. 동그란 돌기로 조각이 맞물린 느낌 */
+    #work .cards { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-areas: "class lecture" "class aware"; gap: 8px; }
+    .pz-class { grid-area: class; }
+    .pz-lecture { grid-area: lecture; }
+    .pz-aware { grid-area: aware; }
+    .pz-class::after, .pz-lecture::after, .pz-aware::after { content: ""; position: absolute; z-index: 2; width: 38px; height: 38px; border-radius: 50%; }
+    .pz-class::after { background: var(--canvas-soft); right: -24px; top: 26%; }
+    .pz-lecture::after { background: var(--primary); bottom: -24px; left: 42%; }
+    .pz-aware::after { background: #1d4844; left: -24px; top: 58%; }
+    .pz-lecture, .pz-aware { padding-left: 36px; }
+    .pz-lecture p { max-width: 360px; }
+    @media (max-width: 860px) {
+      #work .cards { grid-template-columns: minmax(0, 1fr); grid-template-areas: "class" "lecture" "aware"; }
+      .pz-class::after { right: auto; top: auto; bottom: -24px; left: 42%; }
+      .pz-aware::after { display: none; }
+      .pz-lecture, .pz-aware { padding-left: 20px; }
+    }
     /* 하는 일: 주제별 3칸, 한 화면에 보이도록 여백 줄임 */
     #work { padding: clamp(48px, 6vw, 72px) 0; }
     #work .section-head { margin-bottom: 28px; }
@@ -270,7 +288,7 @@
       </div>
       <div class="container">
         <div class="cards">
-          <article class="card">
+          <article class="card pz-class">
             <div class="icon" aria-hidden="true">🌱</div>
             <h3>교실 운영</h3>
             <div class="grp">
@@ -293,12 +311,12 @@
               </ul>
             </div>
           </article>
-          <article class="card dark">
+          <article class="card dark pz-lecture">
             <div class="icon" aria-hidden="true">🌳</div>
             <h3>강의 · 연수</h3>
             <p><span class="nw">교실에서 쌓은 경험을</span> <span class="nw">강의와 연수로 나눕니다.</span></p>
           </article>
-          <article class="card teal">
+          <article class="card teal pz-aware">
             <div class="icon" aria-hidden="true">🤝</div>
             <h3>장애인식개선교육</h3>
             <div class="grp">
