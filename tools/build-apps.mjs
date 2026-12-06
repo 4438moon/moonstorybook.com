@@ -1,6 +1,7 @@
 // apps.json 을 읽어 index.html 의 웹앱 카드 영역(APPS:START ~ APPS:END)을 다시 만듭니다.
 // 사용: node tools/build-apps.mjs
-// theme: board(청록 칠판) | purple(보라 펠트) | lavender(연보라 펠트)
+// theme: board(청록 칠판) | purple(보라 펠트) | lilac(중간 보라 펠트) | lavender(연보라 펠트)
+// tag: 카드 위 작은 분류 표시(예: 기록 앱, 수업 도구). links 가 없으면 '곧 열려요' 표시
 // "en" 은 영어 소개 문장이며 HTML 이 들어 있으니 직접 쓴 내용만 넣으세요.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -9,16 +10,18 @@ import { dirname, join } from 'node:path';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const apps = JSON.parse(readFileSync(join(root, 'apps.json'), 'utf8'));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const themes = ['board', 'purple', 'lavender'];
+const themes = ['board', 'purple', 'lilac', 'lavender'];
 const I = '          ';
 
 const card = (a) => {
   const theme = themes.includes(a.theme) ? a.theme : 'lavender';
   const feats = (a.feats || []).length
     ? `\n${I}  <ul class="feats">${a.feats.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : '';
-  const links = (a.links || []).map((l) =>
-    `<a class="${l.primary ? 'fbtn' : 'gbtn'}" href="${esc(l.href)}">${esc(l.label)}</a>`).join(`\n${I}    `);
-  return `${I}<article class="app-card t-${theme}" id="app-${esc(a.id)}">
+  const links = (a.links || []).length ? a.links.map((l) =>
+    `<a class="${l.primary ? 'fbtn' : 'gbtn'}" href="${esc(l.href)}">${esc(l.label)}</a>`).join(`\n${I}    `)
+    : '<span class="gbtn soon">곧 열려요</span>';
+  const tag = a.tag ? `\n${I}  <span class="app-tag">${esc(a.tag)}</span>` : '';
+  return `${I}<article class="app-card t-${theme}" id="app-${esc(a.id)}">${tag}
 ${I}  <h3 class="app-name">${esc(a.name)}</h3>
 ${I}  <p class="desc">${esc(a.desc)}</p>${feats}
 ${I}  <div class="actions">

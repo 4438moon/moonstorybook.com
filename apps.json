@@ -20,7 +20,8 @@
         "href": "/hanjullo/privacy/"
       }
     ],
-    "en": "<b>Eodiseona Han Julo</b> is a classroom log and behavior recording web app for teachers. All records are saved only to the teacher's own Google Sheet. <a href=\"/hanjullo/\">About the app</a> · <a href=\"/hanjullo/privacy/\">Privacy Policy</a>"
+    "en": "<b>Eodiseona Han Julo</b> is a classroom log and behavior recording web app for teachers. All records are saved only to the teacher's own Google Sheet. <a href=\"/hanjullo/\">About the app</a> · <a href=\"/hanjullo/privacy/\">Privacy Policy</a>",
+    "tag": "기록 앱"
   },
   {
     "id": "onebox",
@@ -43,6 +44,25 @@
         "href": "/onebox/privacy/"
       }
     ],
-    "en": "<b>One Box, One Step</b> is a discrete trial training (DTT) recording web app for teachers. All records are saved only to the teacher's own Google Sheet. <a href=\"/onebox/\">About the app</a> · <a href=\"/onebox/privacy/\">Privacy Policy</a>"
+    "en": "<b>One Box, One Step</b> is a discrete trial training (DTT) recording web app for teachers. All records are saved only to the teacher's own Google Sheet. <a href=\"/onebox/\">About the app</a> · <a href=\"/onebox/privacy/\">Privacy Policy</a>",
+    "tag": "기록 앱"
+  },
+  {
+    "id": "math",
+    "name": "연산 연습",
+    "theme": "lilac",
+    "tag": "수업 도구",
+    "desc": "저마다의 속도로 풀어 보는 연산 연습 웹앱",
+    "feats": [],
+    "links": []
+  },
+  {
+    "id": "diary",
+    "name": "그림일기",
+    "theme": "lavender",
+    "tag": "수업 활동",
+    "desc": "그림과 한 문장으로 하루를 남기는 웹앱",
+    "feats": [],
+    "links": []
   }
 ]
