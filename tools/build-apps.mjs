@@ -33,7 +33,7 @@ ${I}</article>`;
 const en = apps.filter((a) => a.en).map((a) => `        <p class="en" lang="en">${a.en}</p>`).join('\n');
 
 const html = `<!-- APPS:START 자동 생성: node tools/build-apps.mjs (직접 고치지 말고 apps.json 을 고치세요) -->
-        <div class="apps-grid">
+        <div class="apps-grid" id="app-list">
 ${apps.map(card).join('\n')}
 ${I}<div class="app-card app-new">
 ${I}  <img src="/assets/felt-garden.webp" alt="" width="1000" height="416" loading="lazy">
