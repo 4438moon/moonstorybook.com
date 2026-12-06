@@ -3,272 +3,483 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>moonstorybook.com · 저마다의 속도로, 함께 자라는 교실</title>
-  <meta name="description" content="모든 학생이 저마다의 속도와 방식으로 배우고 성장할 수 있도록, 존중과 배려가 있는 포용적 교육을 지향합니다.">
+  <title>우리 | moonstorybook.com</title>
+  <meta name="description" content="우리 · 모두가 함께 배우는 교실을 설계하는 교사. 저마다의 속도로, 함께 자라는 교실">
+  <meta name="theme-color" content="#fdfcff">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <meta name="theme-color" content="#fbf5e8">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Pen+Script&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <style>
-    /* VOICE  다정한 숲속 동화책
-       IDEA   두 잎 새싹과 숲속 동화책: 숲 그림 첫 화면, 퍼즐 조각으로 맞춘 하는 일, 칠판 웹앱
-       COLOUR 숲 초록 #17622f · 연두 #d9eeb4 · 크림 #fbf5e8 · 칠판 #1f6a35 · 나무 틀 #c9a24a
-       TYPE   제목 Jua(둥근 글씨) · 본문 Pretendard · 칠판 글씨 Nanum Pen Script
-       LAYOUT 둥근 메뉴 막대 → 가운데 제목 숲 → 한 줄 소개들(아이콘 | 선 | 글 | 그림) → 퍼즐 → 칠판 → 연락 → 언덕 바닥 */
     :root {
-      --green: #17622f; --green-deep: #0f4a22; --green-mid: #4f8f55; --leaf: #d9eeb4; --leaf-2: #a9d277;
-      --cream: #fbf5e8; --cream-2: #fdf0dc; --ink: #123d20; --body: #33503b; --line: #2e7a43;
-      --board: #1f6a35; --wood: #c9a24a; --wood-dark: #a07c2c; --chalk: #f6f7ee;
-      --gutter: clamp(16px, 5vw, 40px);
+      /* 연보라 팔레트 — 검정 없이 보라 계열로만 */
+      --primary: #6c58d1;        /* 버튼·강조 보라 */
+      --primary-hover: #5b48bf;
+      --lavender: #b9aef0;       /* 연보라 */
+      --lavender-soft: #e9e4fc;  /* 아주 옅은 연보라 (연락 영역) */
+      --on-primary: #ffffff;
+      --ink: #2f2654;            /* 제목 글씨: 짙은 보라 */
+      --ink-mid: #463d6e;
+      --body: #615a80;           /* 본문 글씨 */
+      --body-mid: #8f88ad;
+      --mute: #d4cdee;           /* 구분선 */
+      --canvas: #fdfcff;
+      --canvas-soft: #f4f1fd;
+      --gutter: clamp(16px, 5vw, 32px);
+      /* 파트(앱)별 색 — 어디서나 한 줄로: 진한 청록 칠판 */
+      --hj: #0b5e5b; --hj-hover: #084a48; --hj-board: #1b4440; --hj-wood: #7a4f2c; --chalk: #f1f5ef; --chalk-y: #f3e6a0;
     }
-    * { box-sizing: border-box; min-width: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
-    body { margin: 0; background: var(--cream); color: var(--ink); font: 17px/1.65 "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; overflow-x: clip; }
-    h1, h2, h3 { font-family: "Jua", "Pretendard Variable", sans-serif; font-weight: 400; color: var(--green); margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
-    p { margin: 0; text-wrap: pretty; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, Inter, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-size: 18px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── 줄바꿈 규칙: 단어 중간에서 끊지 않고, 의미 단위(.nw)로만 넘기기 ── */
+    body { word-break: keep-all; overflow-wrap: break-word; line-break: strict; }
+    h1, h2, h3, .lead { text-wrap: balance; }
+    p, li { text-wrap: pretty; }
+    .nw { display: inline-block; }          /* 이 묶음은 한 줄에 함께 */
+
     a { color: inherit; }
-    .nw { display: inline-block; }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 var(--gutter); }
-    :focus-visible { outline: 3px solid var(--leaf-2); outline-offset: 3px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 var(--gutter); }
 
-    /* 메뉴: 둥근 막대 */
-    .nav { position: sticky; top: 12px; z-index: 20; margin: 12px auto 0; max-width: 1000px; padding: 0 var(--gutter); }
-    .nav-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; padding: 6px 12px 6px 22px; background: rgba(255,255,255,.92); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border: 2.5px solid var(--green); border-radius: 9999px; }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 20px; color: var(--green); white-space: nowrap; }
-    .brand svg { width: 40px; height: 32px; flex: none; }
-    .menu { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
-    .menu a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 9999px; text-decoration: none; font-weight: 700; font-size: 17px; color: var(--green); }
-    .menu a:hover { background: #eef7df; }
+    /* Nav */
+    .nav { position: sticky; top: 0; z-index: 10; background: rgba(253, 252, 255, 0.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--mute); }
+    .nav .container { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 12px; }
+    .wordmark { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 19px; letter-spacing: -0.01em; white-space: nowrap; }
+    .wordmark svg { width: 30px; height: 30px; flex: none; }
+    .nav-links { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border-radius: 12px; text-decoration: none; font-size: 16px; color: var(--ink); }
+    .nav-links a:hover { background: var(--canvas-soft); }
 
-    /* 첫 화면: 숲 + 가운데 제목 + 물결 바닥 */
-    .hero { position: relative; margin-top: -84px; padding: 150px var(--gutter) 150px; text-align: center; background: radial-gradient(ellipse 46% 42% at 50% 40%, rgba(255,255,236,.78), rgba(255,255,236,0) 70%), url('assets/forest-cartoon.webp') center 40% / cover; }
-    .hero h1 { font-size: clamp(42px, 7vw, 72px); line-height: 1.15; color: var(--ink); text-shadow: 0 2px 0 rgba(255,255,240,.7); }
-    .hero .wave { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 70px; display: block; }
-
-    /* 한 줄 소개 묶음: 아이콘 제목 | 세로선 | 글 | 그림 */
-    .row { display: grid; grid-template-columns: 230px 2px minmax(0, 1fr) auto; align-items: center; gap: 28px; padding: 44px 0; }
-    .row .label { display: flex; align-items: center; gap: 12px; }
-    .row .label svg { width: 48px; height: 48px; flex: none; }
-    .row .label h2 { font-size: clamp(34px, 4.2vw, 44px); line-height: 1; white-space: nowrap; }
-    .row .bar { align-self: stretch; background: var(--line); border-radius: 2px; min-height: 64px; }
-    .row .text { font-size: 17px; color: var(--body); line-height: 1.75; }
-    .garden { width: min(320px, 32vw); height: auto; display: block; }
-
-    /* 하는 일: 퍼즐 */
-    .work-head { display: flex; align-items: center; gap: 14px; margin: 18px 0 26px; }
-    .work-head svg { width: 46px; height: 46px; flex: none; }
-    .work-head h2 { font-size: clamp(34px, 4.4vw, 46px); white-space: nowrap; }
-    .work-head::after { content: ""; flex: 1; height: 2px; background: var(--line); margin-left: 14px; border-radius: 2px; }
-    .puzzle { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); grid-template-areas: "class lecture" "class aware"; gap: 6px; }
-    .pc { position: relative; border: 2.5px solid var(--green-deep); border-radius: 30px 22px 34px 26px / 24px 34px 26px 32px; padding: 34px 40px; }
-    .pc h3 { font-size: clamp(30px, 3.4vw, 38px); line-height: 1.1; margin-bottom: 10px; }
-    .pc p { font-size: 16px; line-height: 1.7; }
-    .pc-class { grid-area: class; background: var(--green) url('assets/puzzle-strip.svg') left bottom / auto 150px repeat-x; color: #eef6e6; padding: 56px 52px 190px; min-height: 420px; }
-    .pc-class h3 { color: #fff; font-size: clamp(40px, 4.8vw, 54px); }
-    .pc-class p { color: #e2efd8; font-size: 18px; max-width: 360px; }
-    .pc-lecture { grid-area: lecture; background: var(--leaf); padding-left: 64px; }
-    .pc-lecture h3 { color: var(--green-deep); }
-    .pc-aware { grid-area: aware; background: var(--cream-2) url('assets/puzzle-strip.svg') right bottom / auto 110px repeat-x; padding: 34px 40px 130px 64px; }
-    .pc-aware h3 { color: var(--green-deep); }
-    .pc-lecture p, .pc-aware p { color: #2f4a37; }
-    /* 강의 조각의 돌기가 교실 운영 조각으로 끼워짐 */
-    .knob { position: absolute; left: -40px; top: 38%; width: 54px; height: 54px; border-radius: 50%; background: var(--leaf); border: 2.5px solid var(--green-deep); z-index: 2; }
-    .knob::after { content: ""; position: absolute; right: -8px; top: 12px; width: 16px; height: 26px; background: var(--leaf); }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 14px 0 0; padding: 0; }
-    .chips li { padding: 4px 11px; border-radius: 9999px; font-size: 14px; line-height: 1.45; background: rgba(255,255,255,.75); color: #2f4a37; }
-    .pc-class .chips li { background: rgba(255,255,255,.13); color: #eef6e6; }
-    .pc-class .chips a { color: #f3e6a0; font-weight: 700; }
-    .chips-label { display: block; margin-top: 16px; font-size: 13px; font-weight: 700; color: #f3e6a0; }
-    .chips-label + .chips { margin-top: 6px; }
-
-    /* 하는 일: 넓은 화면은 구불구불한 퍼즐판(SVG), 좁은 화면은 위아래 조각 */
-    .pboard { position: relative; aspect-ratio: 1000 / 460; container-type: inline-size; }
-    .pboard-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-    .pb-text { position: absolute; }
-    .pb-text h3 { line-height: 1.1; margin-bottom: 1.2cqw; }
-    .pb-text p { font-size: clamp(14px, 1.75cqw, 18px); line-height: 1.65; }
-    .pb-class { left: 6.5%; top: 13%; width: 46%; }
-    .pb-class h3 { color: #fff; font-size: 5.6cqw; }
-    .pb-class p { color: #e2efd8; font-size: clamp(15px, 2cqw, 20px); }
-    .pb-lecture { left: 63%; top: 8.5%; width: 34%; }
-    .pb-aware { left: 63%; top: 53%; width: 34%; }
-    .pb-lecture h3, .pb-aware h3 { color: #0f4a22; font-size: 3.6cqw; }
-    .pb-lecture p, .pb-aware p { color: #2f4a37; }
-    .puzzle { display: none; }
-
-    /* 웹앱: 칠판 */
-    .apps { position: relative; padding-bottom: 72px; }
-    .apps .row { grid-template-columns: 230px 2px minmax(0, 0.8fr) minmax(0, 1.2fr); }
-    .board { position: relative; display: block; text-decoration: none; background: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.08), transparent 60%), var(--board); border: 12px solid var(--wood); border-radius: 12px; box-shadow: inset 0 0 0 2px var(--wood-dark), 0 6px 0 var(--wood-dark); padding: 22px 24px 54px; text-align: center; color: var(--chalk); }
-    .board .title { font-family: "Nanum Pen Script", "Jua", cursive; font-size: clamp(44px, 5vw, 60px); line-height: 1; text-shadow: 0 0 1px rgba(255,255,255,.6); }
-    .board .sub { margin-top: 6px; font-size: 14px; color: #cfe3cf; }
-    .board svg.sprout { display: block; width: 120px; height: 58px; margin: 8px auto 0; }
-    .board .eraser { position: absolute; left: 22px; bottom: -6px; width: 46px; height: 20px; border-radius: 5px; background: #f3e3b5; border-bottom: 6px solid #6b5a3a; }
-    .board .cup { position: absolute; right: 22px; bottom: -6px; width: 34px; height: 38px; border-radius: 4px 4px 7px 7px; background: #f4e7bf; box-shadow: inset 0 -6px 0 #d9c68c; }
-    .board .cup::before, .board .cup::after { content: ""; position: absolute; bottom: 30px; width: 6px; height: 18px; border-radius: 2px; background: #fff; }
-    .board .cup::before { left: 9px; transform: rotate(-12deg); }
-    .board .cup::after { left: 19px; background: #f9e27a; transform: rotate(8deg); }
-    .board-links { display: flex; justify-content: center; gap: 18px; margin-top: 18px; font-size: 15px; }
-    .board-links a { color: var(--green); font-weight: 700; }
-    .apps .hills { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 70px; display: block; z-index: -1; }
-
-    /* 연락하기 */
-    .contact { background: #fff8ec; }
-    .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 12px 30px; border-radius: 9999px; background: var(--green); color: #fff; text-decoration: none; font-weight: 700; font-size: 18px; white-space: nowrap; transition: background .15s; }
-    .btn:hover { background: var(--green-deep); }
-    .mail-addr { display: block; margin-top: 8px; font-size: 14px; color: var(--body); text-align: center; }
-    .creds { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 12px 0 0; padding: 0; }
-    .creds li { padding: 3px 11px; border: 1.5px solid var(--leaf-2); border-radius: 9999px; background: #fff; font-size: 13px; font-weight: 600; color: #2f4a37; }
-
-    /* 바닥: 언덕 */
-    footer { position: relative; background: var(--green); color: #e9f4e0; text-align: center; padding: 34px var(--gutter) 30px; margin-top: 70px; }
-    footer .hills { position: absolute; left: 0; right: 0; top: -69px; width: 100%; height: 70px; display: block; }
-    footer .brand { justify-content: center; color: #fff; font-size: 22px; }
-    footer .links { margin-top: 10px; font-size: 13px; }
-    footer .links a { margin: 0 8px; color: #d9eeb4; }
-
-    @media (max-width: 860px) {
-      .menu { display: none; }
-      .row, .apps .row { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 32px 0; }
-      .row .bar { min-height: 2px; height: 2px; width: 64px; }
-      .garden { width: min(100%, 360px); margin: 6px auto 0; }
-      .pboard { display: none; }
-      .puzzle { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "class" "lecture" "aware"; }
-      .knob { left: 42%; top: -40px; }
-      .knob::after { right: auto; top: auto; bottom: -8px; left: 14px; width: 26px; height: 16px; }
-      .pc-lecture { padding-left: 32px; padding-top: 40px; }
-      .pc-aware { padding-left: 32px; }
-      .pc-class { padding: 40px 32px 130px; min-height: 0; background-size: auto 104px; }
-      .pc-aware { background-size: auto 90px; padding-bottom: 110px; }
-      .hero { padding: 132px var(--gutter) 120px; }
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 48px; padding: 12px 24px; border-radius: 12px; border: 1px solid transparent;
+      font: inherit; font-size: 18px; font-weight: 600; line-height: 1.3; text-decoration: none; white-space: nowrap;
+      transition: background .15s, transform .15s;
     }
-    @media (max-width: 520px) { .brand { font-size: 17px; } .btn { width: 100%; justify-content: center; } }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  </style>
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--primary); color: var(--on-primary); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-tertiary { background: var(--canvas); color: var(--primary); border-color: var(--lavender); }
+    .btn-tertiary:hover { background: var(--canvas-soft); }
+    .nav .btn { min-height: 40px; padding: 8px 16px; font-size: 15px; }
+
+    .eyebrow { margin: 0 0 16px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; color: var(--primary); }
+
+    /* Hero */
+    .hero { padding: clamp(48px, 9vw, 104px) 0 clamp(56px, 9vw, 112px); }
+    .hero .container { display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; gap: 48px; }
+    .hero .badge { display: inline-block; background: var(--canvas-soft); border-radius: 9999px; padding: 6px 14px; font-size: 15px; color: var(--ink-mid); margin-bottom: 20px; }
+    .hero .name { margin: 0 0 6px; font-size: 18px; font-weight: 700; }
+    .hero h1 { margin: 0; font-size: clamp(36px, 6.4vw, 60px); font-weight: 600; line-height: 1.18; letter-spacing: -0.02em; }
+    .hero h1 em { font-style: normal; color: var(--primary); }
+    .hero .lead { margin: 24px 0 0; font-size: clamp(18px, 2.4vw, 20px); color: var(--body); line-height: 1.6; }
+    .hero .actions { margin-top: 36px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-art { background: var(--canvas-soft); border-radius: 12px; aspect-ratio: 1 / 1; display: grid; place-items: center; overflow: hidden; }
+    .hero-art svg { width: 78%; height: auto; }
+    .hero-art .sway { transform-origin: 160px 220px; animation: sway 5s ease-in-out infinite; }
+    @keyframes sway { 0%,100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+    @media (prefers-reduced-motion: reduce) { .hero-art .sway { animation: none; } html { scroll-behavior: auto; } }
+
+    /* Sections */
+    section { padding: clamp(64px, 9vw, 104px) 0; }
+    .band-cream { background: var(--canvas-soft); }
+    .section-head { max-width: 720px; margin: 0 0 clamp(32px, 5vw, 48px); }
+    h2 { margin: 0; font-size: clamp(28px, 4.6vw, 44px); font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; }
+
+    /* About */
+    .about { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .about-body p { margin: 0 0 20px; font-size: clamp(18px, 2.2vw, 20px); color: var(--body); line-height: 1.8; }
+    .about-body p.key { color: var(--ink); font-weight: 600; margin: 0; padding-left: 16px; border-left: 3px solid var(--primary); }
+
+    /* Cards */
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .card { position: relative; }
+    .card { background: var(--canvas-soft); border-radius: 12px; padding: 22px 20px 24px; }
+    .card.dark { background: var(--primary); color: var(--on-primary); }
+    .card .icon { width: 44px; height: 44px; border-radius: 9999px; background: var(--canvas); display: grid; place-items: center; font-size: 22px; margin-bottom: 14px; }
+    .card.dark .icon { background: rgba(255, 255, 255, 0.22); }
+    .card.dark p { color: #ece8ff; }
+    .card h3 { margin: 0 0 12px; font-size: 19px; font-weight: 600; line-height: 1.35; letter-spacing: -0.02em; }
+    .card ul { list-style: none; margin: 0; padding: 0; }
+    .card li { padding: 9px 0; border-top: 1px solid var(--mute); font-size: 15px; color: var(--ink-mid); }
+    .card li:first-child { border-top: 0; padding-top: 2px; }
+    .card li small { display: block; margin-top: 2px; font-size: 13px; color: var(--body); }
+    .card p { margin: 0; font-size: 15px; color: var(--mute); line-height: 1.7; }
+
+    /* Credentials */
+    .creds { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .creds li { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 14px 6px 8px; border: 1px solid var(--lavender); border-radius: 9999px; background: var(--canvas); font-size: 15px; font-weight: 600; color: var(--ink-mid); white-space: nowrap; }
+    .creds li svg { flex: none; }
+    .creds li small { font-size: 13px; font-weight: 500; color: var(--body-mid); }
+
+    /* Contact */
+    .contact { background: var(--lavender-soft); color: var(--ink); }
+    .contact .inner { display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; }
+    .contact .note { margin: 16px 0 0; color: var(--body); font-size: 17px; }
+    .contact .btn { font-size: 17px; max-width: 100%; }
+
+    footer { background: var(--lavender-soft); color: var(--body); border-top: 1px solid var(--mute); font-size: 14px; }
+    footer .container { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 28px; padding-bottom: 28px; flex-wrap: wrap; }
+    footer .wordmark { color: var(--ink); font-size: 16px; }
+    footer .wordmark svg { width: 24px; height: 24px; }
+
+    /* Apps */
+    .app { background: var(--canvas); border: 1px solid var(--lavender); border-radius: 12px; padding: clamp(24px, 3.5vw, 36px); max-width: 860px; }
+    .app h3 { margin: 0 0 10px; font-size: clamp(22px, 2.8vw, 28px); font-weight: 600; letter-spacing: -0.02em; }
+    .app .desc { margin: 0 0 18px; font-size: clamp(17px, 2.2vw, 19px); color: var(--body); line-height: 1.7; }
+    .app .feats { list-style: none; margin: 0 0 24px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .app .feats li { background: var(--canvas-soft); border-radius: 9999px; padding: 6px 14px; font-size: 15px; color: var(--ink-mid); }
+    .app .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .app .en { margin: 24px 0 0; padding-top: 18px; border-top: 1px solid var(--mute); font-size: 15px; color: var(--body); line-height: 1.7; }
+    .card li a { color: var(--primary); font-weight: 600; }
+    /* 앱별 색 적용 — 어디서나 한 줄로: 칠판 */
+    .app.hanjullo { background: radial-gradient(ellipse at 25% 15%, rgba(255,255,255,.07), transparent 55%), radial-gradient(ellipse at 80% 85%, rgba(0,0,0,.22), transparent 60%), var(--hj-board); border: 14px solid var(--hj-wood); border-radius: 8px; box-shadow: inset 0 0 0 2px #5b391e, inset 0 0 40px rgba(0,0,0,.35), 0 14px 30px rgba(47,38,84,.18); color: var(--chalk); }
+    .app.hanjullo h3 { font-family: "Nanum Pen Script", "Pretendard Variable", cursive; font-weight: 400; font-size: clamp(36px, 5vw, 46px); line-height: 1.1; color: var(--chalk); text-shadow: 0 0 1px rgba(255,255,255,.5); }
+    .app.hanjullo .desc { color: #c6d8d2; }
+    .app.hanjullo .feats li { background: transparent; border: 1px dashed rgba(241,245,239,.5); color: var(--chalk-y); }
+    .app.hanjullo .btn-primary { background: var(--chalk); color: #123532; }
+    .app.hanjullo .btn-primary:hover { background: #ffffff; }
+    .app.hanjullo .btn-tertiary { background: transparent; color: var(--chalk); border-color: rgba(241,245,239,.7); }
+    .app.hanjullo .btn-tertiary:hover { background: rgba(255,255,255,.08); }
+    .app.hanjullo .en { color: #c6d8d2; border-top: 1px dashed rgba(241,245,239,.3); }
+    .app.hanjullo .en b { color: var(--chalk); }
+    .app.hanjullo .en a { color: var(--chalk-y); }
+    .card li a.hanjullo { color: var(--hj); }
+    /* 하는 일: 주제별 묶음(소제목 + 꼬리표) */
+    .card .grp { margin-top: 14px; }
+    .card .grp-name { margin: 0 0 8px; font-size: 14px; font-weight: 700; color: var(--primary); line-height: 1.4; }
+    .card ul.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .card ul.chips li { padding: 5px 12px; border: 0; border-radius: 9999px; background: var(--canvas); font-size: 15px; line-height: 1.4; }
+    .card ul.chips li:first-child { padding-top: 5px; }
+    .card.teal .grp-name { color: var(--chalk-y); }
+    .card.teal ul.chips li { background: rgba(255,255,255,.1); }
+    /* 하는 일: 교실 운영 카드는 진한 청록 칠판색 */
+    .card.teal { background: radial-gradient(ellipse at 25% 15%, rgba(255,255,255,.07), transparent 55%), var(--hj-board); color: var(--chalk); }
+    .card.teal .icon { background: rgba(255,255,255,.16); }
+    .card.teal h3 { color: var(--chalk); }
+    .card.teal li { color: #e8f0ec; }
+    .card.teal li small { color: #b5ccc5; }
+    .card.teal li a.hanjullo { color: var(--chalk-y); }
+    @media (max-width: 600px) { .app.hanjullo { border-width: 9px; } }
+    footer .links a { margin-left: 16px; text-decoration: none; }
+    footer .links a:hover { text-decoration: underline; }
+
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+
+    /* Responsive */
+    /* 하는 일: 퍼즐 배치 — 교실 운영은 크게, 나머지 둘은 오른쪽에 위아래로. 동그란 돌기로 조각이 맞물린 느낌 */
+    #work .cards { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-areas: "class lecture" "class aware"; gap: 5px; }
+    .pz-class { grid-area: class; border-radius: 30px 44px 26px 48px / 36px 30px 44px 28px; }
+    .pz-lecture { grid-area: lecture; border-radius: 40px 30px 24px 34px / 30px 42px 26px 36px; padding-left: 52px; }
+    .pz-aware { grid-area: aware; border-radius: 26px 36px 46px 30px / 34px 26px 40px 44px; padding-left: 52px; padding-top: 40px; }
+    .pz-lecture p { max-width: 360px; }
+    /* 퍼즐 돌기: ::before = 목, ::after = 머리 */
+    .pz-class::before, .pz-class::after, .pz-lecture::before, .pz-lecture::after, .pz-aware::before, .pz-aware::after { content: ""; position: absolute; z-index: 2; border-radius: 50%; background: var(--kc); }
+    .pz-class { --kc: #1f4b47; }
+    .pz-lecture { --kc: var(--primary); }
+    .pz-aware { --kc: var(--canvas-soft); }
+    .pz-class::before { width: 22px; height: 20px; right: -14px; top: calc(26% - 10px); border-radius: 6px; }
+    .pz-class::after { width: 42px; height: 42px; right: -42px; top: calc(26% - 21px); }
+    .pz-lecture::before { width: 20px; height: 22px; bottom: -14px; left: calc(46% - 10px); border-radius: 6px; }
+    .pz-lecture::after { width: 42px; height: 42px; bottom: -42px; left: calc(46% - 21px); }
+    .pz-aware::before { width: 22px; height: 20px; left: -14px; top: calc(60% - 10px); border-radius: 6px; }
+    .pz-aware::after { width: 42px; height: 42px; left: -42px; top: calc(60% - 21px); }
+    @media (max-width: 860px) {
+      #work .cards { grid-template-columns: minmax(0, 1fr); grid-template-areas: "class" "lecture" "aware"; }
+      .pz-lecture { padding-left: 20px; padding-top: 40px; }
+      .pz-aware { padding-left: 20px; }
+      .pz-class::before { right: auto; top: auto; bottom: -14px; left: calc(46% - 10px); width: 20px; height: 22px; }
+      .pz-class::after { right: auto; top: auto; bottom: -42px; left: calc(46% - 21px); }
+      .pz-aware::before, .pz-aware::after { display: none; }
+    }
+    /* 하는 일: 주제별 3칸, 한 화면에 보이도록 여백 줄임 */
+    #work { padding: clamp(48px, 6vw, 72px) 0; }
+    #work .section-head { margin-bottom: 28px; }
+    @media (max-width: 860px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 900px) {
+      .hero .container { grid-template-columns: 1fr; gap: 36px; }
+      .hero-art { max-width: 360px; width: 100%; aspect-ratio: 4 / 3; }
+      .about { grid-template-columns: 1fr; gap: 24px; }
+    }
+    @media (max-width: 767px) {
+      .nav-links { display: none; }
+      .cards { grid-template-columns: 1fr; }
+      .hero .actions .btn { flex: 1 1 100%; }
+      .contact .btn { width: 100%; }
+      .app .actions .btn { flex: 1 1 100%; }
+    }
+
+    /* 자연과 배움을 담은 홈페이지 */
+    :root { --primary:#164631; --primary-hover:#0e3525; --lavender:#a8c978; --lavender-soft:#e8efdb; --ink:#173b2b; --ink-mid:#294c39; --body:#405647; --body-mid:#607265; --mute:#d6e2cb; --canvas:#fbfaf4; --canvas-soft:#f1f5e9; }
+    .nav { background:rgba(20,57,39,.97); border:0; }
+    .nav .wordmark,.nav-links a { color:#fff; }
+    .nav-links a:hover { background:#315743; }
+    .nav .btn { background:#d4eb83; color:#183d2b; }
+    .wordmark svg { filter:hue-rotate(100deg) saturate(.7); }
+    .hero { min-height:540px; display:flex; align-items:center; background:linear-gradient(90deg,rgba(6,35,19,.86) 0%,rgba(6,35,19,.58) 48%,rgba(6,35,19,.06) 100%),url('assets/forest-sprout.png') center 55% / cover; color:white; }
+    .hero .container { width:100%; display:block; }
+    .hero .name { color:#d4eb83; font-size:16px; letter-spacing:.04em; }
+    .hero .badge { color:#f5f7ed; background:rgba(255,255,255,.14); }
+    .hero h1 { font-weight:750; }
+    .hero h1 em { color:#d4eb83; }
+    .hero .lead { color:#f4f8ed; }
+    .hero .btn-primary { background:#d4eb83; color:#173b2b; }
+    .hero .btn-tertiary { background:transparent; color:#fff; border-color:#fff; }
+    .hero-art { display:none; }
+    .card.teal { background:#174c39; }
+    .card.dark { background:#4d7958; }
+    .pz-aware { background:#e2edc3; }
+    .contact { background:#e8efdb; }
+    footer { background:#143927; color:#e9f2e5; border:0; }
+    footer .wordmark { color:#fff; }
+    /* 맞닿은 조각의 돌기와 테두리 */
+    #work .cards { gap: 6px; }
+    .pz-class { --kc: #174c39; z-index: 3; }
+    .pz-lecture { --kc: #4d7958; z-index: 2; }
+    .pz-aware { --kc: #e2edc3; z-index: 1; }
+    .pz-class::after, .pz-lecture::after { width: 46px; height: 46px; box-shadow: 0 0 0 5px var(--canvas); z-index: 2; }
+    .pz-class::before, .pz-lecture::before { z-index: 3; }
+    .pz-class::before { right: -15px; top: calc(26% - 11px); width: 26px; height: 22px; }
+    .pz-class::after { right: -35px; top: calc(26% - 23px); }
+    .pz-lecture::before { bottom: -15px; left: calc(46% - 11px); width: 22px; height: 26px; }
+    .pz-lecture::after { bottom: -35px; left: calc(46% - 23px); }
+    .pz-aware::before, .pz-aware::after { display:none; }
+    @media (max-width:860px) {
+      .pz-class::before { right:auto; top:auto; bottom:-15px; left:calc(46% - 11px); width:22px; height:26px; }
+      .pz-class::after { right:auto; top:auto; bottom:-35px; left:calc(46% - 23px); }
+      .pz-lecture { padding-top:52px; }
+      .pz-aware { padding-top:52px; }
+    }
+    /* 작은 퍼즐 조각들이 이어지는 띠 */
+    #work .cards { gap:16px; }
+    .pz-class::before, .pz-class::after, .pz-lecture::before, .pz-lecture::after { display:none; }
+    .pz-class, .pz-lecture, .pz-aware { border-radius:22px; }
+    .pz-lecture, .pz-aware { padding:clamp(24px, 3.5vw, 32px); }
+    .puzzle-strip { height:94px; margin: 34px 0 0; background: url('assets/puzzle-strip.svg') left bottom / auto 94px repeat-x; }
+    @media (max-width:860px) { .puzzle-strip { height:66px; background-size:auto 66px; } }
+    @media(max-width:767px) { .hero { min-height:510px; background-position:62% center; } .hero h1 { font-size:clamp(34px,9vw,50px); } }
+
+  
+/* 동화책처럼 부드러운 숲과 퍼즐 */
+:root { --primary:#17562e; --primary-hover:#0d4024; --ink:#103e24; --ink-mid:#31523b; --body:#3d5541; --canvas:#fbf7eb; --canvas-soft:#f6f2e4; --mute:#cfdfb8; }
+body { background:var(--canvas); }
+.nav { background:#fffbee; border-bottom:2px solid #2a7041; }
+.nav .wordmark,.nav-links a { color:#174b34; }
+.nav-links a:hover { background:#e5efd1; }
+.nav .btn { background:#205e36; color:#fff; }
+.wordmark svg { filter:none; }
+.hero { min-height:510px; background:linear-gradient(90deg,rgba(248,249,215,.82),rgba(250,249,224,.25) 63%,rgba(250,249,224,.03)),url('assets/forest-cartoon.webp') center / cover; color:#103e24; }
+.hero .container { display:block; }
+.hero h1 { font-weight:800; color:#103e24; }
+.hero h1 em { color:#17562e; }
+.hero .lead { color:#234e30; font-weight:650; }
+.hero .btn-primary { background:#17562e; color:white; }
+.hero .btn-tertiary { background:#fffbed; color:#17562e; border-color:#17562e; }
+.garden-illustration { float:right; width:min(48%,260px); height:auto; border-radius:16px; margin:0 0 12px 18px; mix-blend-mode:multiply; }
+#work .cards { gap:7px; }
+#work .card { border:2px solid #1a5430; border-radius:25px; position:relative; }
+.pz-class { background:#17562e !important; padding-bottom:118px; }
+.pz-lecture { background:#dcebb6 !important; color:#174b34 !important; padding:32px 40px; }
+.pz-lecture h3,.pz-lecture p { color:#174b34 !important; }
+.pz-aware { background:#fff4df; padding:32px 40px 118px; }
+.pz-class::before,.pz-class::after,.pz-lecture::before,.pz-lecture::after,.pz-aware::before,.pz-aware::after { display:none; }
+.pz-class,.pz-aware { background-image:url('assets/puzzle-strip.svg') !important; background-position:left bottom !important; background-size:auto 85px !important; background-repeat:repeat-x !important; }
+.pz-class { background-color:#17562e !important; }
+.pz-aware { background-color:#fff4df !important; }
+.app.hanjullo { max-width:none; border-radius:20px; }
+.contact { background:#e9f1d7; }
+footer { background:#174b34; }
+@media(max-width:860px) { .pz-class,.pz-aware { padding-bottom:118px; } .pz-lecture,.pz-aware { padding-left:24px; } }
+@media(max-width:600px) { .garden-illustration { float:none; display:block; width:75%; margin:10px auto 20px; } .hero { min-height:420px; background-position:60% center; } .nav .wordmark { font-size:15px; } }
+
+</style>
 </head>
 <body>
 
   <nav class="nav" aria-label="주요 메뉴">
-    <div class="nav-in">
-      <a class="brand" href="#top"><svg viewBox="0 0 80 64" aria-hidden="true"><path d="M6 50V24c12-4 24-3 34 4 10-7 22-8 34-4v26c-12-4-24-3-34 4-10-7-22-8-34-4Z" fill="#fff" stroke="#17622f" stroke-width="3.5" stroke-linejoin="round"/><path d="M40 52V20" stroke="#17622f" stroke-width="3.5" stroke-linecap="round"/><path d="M40 24c-1-11 4-17 13-17 1 10-4 16-13 17Z" fill="#a9d277" stroke="#17622f" stroke-width="2.5"/><path d="M40 28c-1-8-6-11-13-10 0 7 5 11 13 10Z" fill="#a9d277" stroke="#17622f" stroke-width="2.5"/></svg>moonstorybook.com</a>
-      <ul class="menu">
+    <div class="container">
+      <a class="wordmark" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 45V22c10-3 20-2 26 4 6-6 16-7 26-4v23c-10-3-20-2-26 4-6-6-16-7-26-4Z" fill="#fffaf0" stroke="#174b34" stroke-width="3" stroke-linejoin="round"/><path d="M32 47V18" stroke="#174b34" stroke-width="3" stroke-linecap="round"/><path d="M32 21c-1-9 3-14 10-14 1 8-3 13-10 14Z" fill="#b9d85e" stroke="#174b34" stroke-width="2"/><path d="M32 25c-1-6-5-9-11-8 0 6 4 9 11 8Z" fill="#b9d85e" stroke="#174b34" stroke-width="2"/></svg>moonstorybook.com</a>
+      <ul class="nav-links">
         <li><a href="#about">교육 철학</a></li>
         <li><a href="#work">하는 일</a></li>
         <li><a href="#apps">웹앱</a></li>
-        <li><a href="#contact">연락하기</a></li>
       </ul>
+      <a class="btn btn-primary" href="#contact">연락하기</a>
     </div>
   </nav>
 
   <header class="hero" id="top">
-    <h1><span class="nw">저마다의 속도로,</span><br><span class="nw">함께 자라는 교실</span></h1>
-    <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 220 70 420 10 720 34 S 1200 66 1440 30 V70 H0Z" fill="#fbf5e8"/></svg>
+    <div class="container">
+      <div>
+        
+        
+        <h1><span class="nw">저마다의 속도로,</span><br><span class="nw"><em>함께</em> 자라는 교실</span></h1>
+        <p class="lead"><span class="nw">우리는</span> <span class="nw">모두가 함께</span> <span class="nw">커가는 교실을 꿈꿉니다.</span></p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#work">하는 일 보기</a>
+          <a class="btn btn-tertiary" href="#contact">이야기 나누기</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 320 280">
+          <!-- 서로 다른 높이로 자라는 싹들 -->
+          <ellipse cx="160" cy="236" rx="140" ry="22" fill="#e3ddf9"/>
+          <g>
+            <path d="M70 232 V200" stroke="#a597e6" stroke-width="5" stroke-linecap="round"/>
+            <path d="M70 206 C70 194 62 188 50 189 C50 200 58 207 70 206 Z" fill="#d4cdf7"/>
+            <path d="M70 202 C70 190 78 184 90 185 C90 196 82 203 70 202 Z" fill="#a597e6"/>
+          </g>
+          <g class="sway">
+            <path d="M160 232 V128" stroke="#8d7de0" stroke-width="7" stroke-linecap="round"/>
+            <path d="M160 160 C160 130 140 116 108 118 C108 146 130 162 160 160 Z" fill="#b9aef0"/>
+            <path d="M160 140 C160 108 182 92 216 94 C216 124 192 142 160 140 Z" fill="#6c58d1"/>
+          </g>
+          <g>
+            <path d="M250 232 V176" stroke="#a597e6" stroke-width="5" stroke-linecap="round"/>
+            <path d="M250 190 C250 174 240 166 224 167 C224 182 234 191 250 190 Z" fill="#d4cdf7"/>
+            <path d="M250 182 C250 166 261 158 278 159 C278 174 267 183 250 182 Z" fill="#a597e6"/>
+          </g>
+          <circle cx="160" cy="246" r="9" fill="#6c58d1"/>
+          <circle cx="70" cy="244" r="6" fill="#b9aef0"/>
+          <circle cx="250" cy="244" r="7" fill="#b9aef0"/>
+        </svg>
+      </div>
+    </div>
   </header>
 
   <main>
-    <section class="wrap" id="about">
-      <div class="row">
-        <div class="label">
-          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M22 46c2-10 2-20 2-26" stroke="#4f8f55" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M23 38c-6-1-9-5-9-9 5 0 8 3 9 9Z" fill="#a9d277" stroke="#17622f" stroke-width="1.5"/><g stroke="#e7c04a" stroke-width="2" stroke-linecap="round"><path d="M24 14V4M24 14l7-7M24 14h10M24 14l7 7M24 14l-7-7M24 14H14M24 14l-7 7"/></g><circle cx="24" cy="14" r="4" fill="#f6d65a"/></svg>
-          <h2>교육 철학</h2>
+    <section class="band-cream" id="about">
+      <div class="container about">
+        <div>
+          <p class="eyebrow">교육 철학</p>
+          <h2><span class="nw">저마다의 속도로,</span><br><span class="nw">함께 자라는 교실</span></h2>
         </div>
-        <div class="bar" aria-hidden="true"></div>
-        <p class="text"><span class="nw">모든 학생이 저마다의 속도와 방식으로</span> <span class="nw">배우고 성장할 수 있도록,</span><br><span class="nw">존중과 배려가 있는</span> <span class="nw">포용적 교육을 지향합니다.</span></p>
-        <img class="garden" src="assets/flower-garden.webp" alt="서로 다른 꽃과 새싹이 함께 자라는 꽃밭">
+        <div class="about-body"><img class="garden-illustration" src="assets/flower-garden.webp" alt="서로 다른 꽃과 새싹이 함께 자라는 꽃밭">
+          <p><span class="nw">아이들은 모두</span> <span class="nw">다른 속도로 자랍니다.</span></p>
+          <p><span class="nw">빨리 자라는 싹도,</span> <span class="nw">천천히 자라는 싹도</span><br><span class="nw">저마다의 때가 있습니다.</span></p>
+          <p class="key"><span class="nw">우리는</span> <span class="nw">한 아이도 빠짐없이,</span><br><span class="nw">모두 함께</span> <span class="nw">커가는 교실을 꿈꿉니다.</span></p>
+        </div>
       </div>
     </section>
 
-    <section class="wrap" id="work">
-      <div class="work-head">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14h10c-2-8 12-8 10 0h10v10c8-2 8 12 0 10v10H26c2-8-12-8-10 0H6V34c8 2 8-12 0-10Z" fill="#17622f"/></svg>
-        <h2>이런 일을 합니다</h2>
+    <section id="work">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">하는 일</p>
+          <h2>이런 일을 합니다</h2>
+        </div>
       </div>
-      <div class="pboard">
-        <svg class="pboard-art" viewBox="0 0 1000 460" aria-hidden="true">
-          <defs>
-            <clipPath id="pb-round"><rect x="1.5" y="1.5" width="997" height="457" rx="30"/></clipPath>
-            <clipPath id="pb-class"><path d="M0.0,0.0 L575.0,0.0 L575.0,103.4 L572.7,104.3 L570.0,104.4 L567.1,103.6 L564.0,102.3 L560.6,100.6 L556.9,98.6 L553.1,96.6 L549.1,94.7 L544.9,93.0 L540.6,91.8 L536.2,91.2 L531.6,91.4 L527.0,92.6 L522.3,94.9 L517.9,98.0 L514.2,101.3 L511.1,104.8 L508.8,108.6 L507.1,112.4 L506.1,116.4 L505.7,120.4 L506.1,124.4 L507.1,128.4 L508.8,132.2 L511.1,136.0 L514.2,139.5 L517.9,142.8 L522.3,145.9 L527.0,148.2 L531.6,149.4 L536.2,149.6 L540.6,149.0 L544.9,147.8 L549.1,146.1 L553.1,144.2 L556.9,142.2 L560.6,140.2 L564.0,138.5 L567.1,137.2 L570.0,136.4 L572.7,136.5 L575.0,137.4 L575.0,215.0 L575.0,351.9 L577.1,352.7 L579.4,352.7 L582.0,352.1 L584.7,350.9 L587.7,349.4 L590.9,347.7 L594.3,345.9 L597.8,344.2 L601.5,342.7 L605.3,341.7 L609.2,341.2 L613.3,341.4 L617.3,342.4 L621.5,344.4 L625.4,347.1 L628.7,350.0 L631.3,353.2 L633.4,356.5 L634.9,359.9 L635.8,363.4 L636.1,366.9 L635.8,370.4 L634.9,373.9 L633.4,377.3 L631.3,380.6 L628.7,383.8 L625.4,386.7 L621.5,389.4 L617.3,391.4 L613.3,392.4 L609.2,392.6 L605.3,392.1 L601.5,391.1 L597.8,389.6 L594.3,387.9 L590.9,386.1 L587.7,384.4 L584.7,382.9 L582.0,381.7 L579.4,381.1 L577.1,381.1 L575.0,381.9 L575.0,460.0 L0.0,460.0 Z"/></clipPath>
-            <clipPath id="pb-aware"><path d="M575.0,215.0 L782.0,215.0 L782.8,213.1 L782.8,210.9 L782.2,208.5 L781.1,205.9 L779.7,203.1 L778.1,200.1 L776.4,197.0 L774.8,193.7 L773.5,190.2 L772.5,186.7 L772.0,183.0 L772.2,179.3 L773.1,175.5 L775.0,171.6 L777.5,168.0 L780.3,164.9 L783.2,162.4 L786.3,160.5 L789.4,159.1 L792.7,158.2 L796.0,157.9 L799.3,158.2 L802.6,159.1 L805.7,160.5 L808.8,162.4 L811.7,164.9 L814.5,168.0 L817.0,171.6 L818.9,175.5 L819.8,179.3 L820.0,183.0 L819.5,186.7 L818.5,190.2 L817.2,193.7 L815.6,197.0 L813.9,200.1 L812.3,203.1 L810.9,205.9 L809.8,208.5 L809.2,210.9 L809.2,213.1 L810.0,215.0 L1000.0,215.0 L1000.0,460.0 L575.0,460.0 L575.0,381.9 L577.1,381.1 L579.4,381.1 L582.0,381.7 L584.7,382.9 L587.7,384.4 L590.9,386.1 L594.3,387.9 L597.8,389.6 L601.5,391.1 L605.3,392.1 L609.2,392.6 L613.3,392.4 L617.3,391.4 L621.5,389.4 L625.4,386.7 L628.7,383.8 L631.3,380.6 L633.4,377.3 L634.9,373.9 L635.8,370.4 L636.1,366.9 L635.8,363.4 L634.9,359.9 L633.4,356.5 L631.3,353.2 L628.7,350.0 L625.4,347.1 L621.5,344.4 L617.3,342.4 L613.3,341.4 L609.2,341.2 L605.3,341.7 L601.5,342.7 L597.8,344.2 L594.3,345.9 L590.9,347.7 L587.7,349.4 L584.7,350.9 L582.0,352.1 L579.4,352.7 L577.1,352.7 L575.0,351.9 L575.0,215.0 Z"/></clipPath>
-          </defs>
-          <g clip-path="url(#pb-round)">
-            <path d="M0.0,0.0 L575.0,0.0 L575.0,103.4 L572.7,104.3 L570.0,104.4 L567.1,103.6 L564.0,102.3 L560.6,100.6 L556.9,98.6 L553.1,96.6 L549.1,94.7 L544.9,93.0 L540.6,91.8 L536.2,91.2 L531.6,91.4 L527.0,92.6 L522.3,94.9 L517.9,98.0 L514.2,101.3 L511.1,104.8 L508.8,108.6 L507.1,112.4 L506.1,116.4 L505.7,120.4 L506.1,124.4 L507.1,128.4 L508.8,132.2 L511.1,136.0 L514.2,139.5 L517.9,142.8 L522.3,145.9 L527.0,148.2 L531.6,149.4 L536.2,149.6 L540.6,149.0 L544.9,147.8 L549.1,146.1 L553.1,144.2 L556.9,142.2 L560.6,140.2 L564.0,138.5 L567.1,137.2 L570.0,136.4 L572.7,136.5 L575.0,137.4 L575.0,215.0 L575.0,351.9 L577.1,352.7 L579.4,352.7 L582.0,352.1 L584.7,350.9 L587.7,349.4 L590.9,347.7 L594.3,345.9 L597.8,344.2 L601.5,342.7 L605.3,341.7 L609.2,341.2 L613.3,341.4 L617.3,342.4 L621.5,344.4 L625.4,347.1 L628.7,350.0 L631.3,353.2 L633.4,356.5 L634.9,359.9 L635.8,363.4 L636.1,366.9 L635.8,370.4 L634.9,373.9 L633.4,377.3 L631.3,380.6 L628.7,383.8 L625.4,386.7 L621.5,389.4 L617.3,391.4 L613.3,392.4 L609.2,392.6 L605.3,392.1 L601.5,391.1 L597.8,389.6 L594.3,387.9 L590.9,386.1 L587.7,384.4 L584.7,382.9 L582.0,381.7 L579.4,381.1 L577.1,381.1 L575.0,381.9 L575.0,460.0 L0.0,460.0 Z" fill="#17622f"/>
-            <path d="M575.0,0.0 L1000.0,0.0 L1000.0,215.0 L810.0,215.0 L809.2,213.1 L809.2,210.9 L809.8,208.5 L810.9,205.9 L812.3,203.1 L813.9,200.1 L815.6,197.0 L817.2,193.7 L818.5,190.2 L819.5,186.7 L820.0,183.0 L819.8,179.3 L818.9,175.5 L817.0,171.6 L814.5,168.0 L811.7,164.9 L808.8,162.4 L805.7,160.5 L802.6,159.1 L799.3,158.2 L796.0,157.9 L792.7,158.2 L789.4,159.1 L786.3,160.5 L783.2,162.4 L780.3,164.9 L777.5,168.0 L775.0,171.6 L773.1,175.5 L772.2,179.3 L772.0,183.0 L772.5,186.7 L773.5,190.2 L774.8,193.7 L776.4,197.0 L778.1,200.1 L779.7,203.1 L781.1,205.9 L782.2,208.5 L782.8,210.9 L782.8,213.1 L782.0,215.0 L575.0,215.0 L575.0,137.4 L572.7,136.5 L570.0,136.4 L567.1,137.2 L564.0,138.5 L560.6,140.2 L556.9,142.2 L553.1,144.2 L549.1,146.1 L544.9,147.8 L540.6,149.0 L536.2,149.6 L531.6,149.4 L527.0,148.2 L522.3,145.9 L517.9,142.8 L514.2,139.5 L511.1,136.0 L508.8,132.2 L507.1,128.4 L506.1,124.4 L505.7,120.4 L506.1,116.4 L507.1,112.4 L508.8,108.6 L511.1,104.8 L514.2,101.3 L517.9,98.0 L522.3,94.9 L527.0,92.6 L531.6,91.4 L536.2,91.2 L540.6,91.8 L544.9,93.0 L549.1,94.7 L553.1,96.6 L556.9,98.6 L560.6,100.6 L564.0,102.3 L567.1,103.6 L570.0,104.4 L572.7,104.3 L575.0,103.4 L575.0,0.0 Z" fill="#d9eeb4"/>
-            <path d="M575.0,215.0 L782.0,215.0 L782.8,213.1 L782.8,210.9 L782.2,208.5 L781.1,205.9 L779.7,203.1 L778.1,200.1 L776.4,197.0 L774.8,193.7 L773.5,190.2 L772.5,186.7 L772.0,183.0 L772.2,179.3 L773.1,175.5 L775.0,171.6 L777.5,168.0 L780.3,164.9 L783.2,162.4 L786.3,160.5 L789.4,159.1 L792.7,158.2 L796.0,157.9 L799.3,158.2 L802.6,159.1 L805.7,160.5 L808.8,162.4 L811.7,164.9 L814.5,168.0 L817.0,171.6 L818.9,175.5 L819.8,179.3 L820.0,183.0 L819.5,186.7 L818.5,190.2 L817.2,193.7 L815.6,197.0 L813.9,200.1 L812.3,203.1 L810.9,205.9 L809.8,208.5 L809.2,210.9 L809.2,213.1 L810.0,215.0 L1000.0,215.0 L1000.0,460.0 L575.0,460.0 L575.0,381.9 L577.1,381.1 L579.4,381.1 L582.0,381.7 L584.7,382.9 L587.7,384.4 L590.9,386.1 L594.3,387.9 L597.8,389.6 L601.5,391.1 L605.3,392.1 L609.2,392.6 L613.3,392.4 L617.3,391.4 L621.5,389.4 L625.4,386.7 L628.7,383.8 L631.3,380.6 L633.4,377.3 L634.9,373.9 L635.8,370.4 L636.1,366.9 L635.8,363.4 L634.9,359.9 L633.4,356.5 L631.3,353.2 L628.7,350.0 L625.4,347.1 L621.5,344.4 L617.3,342.4 L613.3,341.4 L609.2,341.2 L605.3,341.7 L601.5,342.7 L597.8,344.2 L594.3,345.9 L590.9,347.7 L587.7,349.4 L584.7,350.9 L582.0,352.1 L579.4,352.7 L577.1,352.7 L575.0,351.9 L575.0,215.0 Z" fill="#fdf0dc"/>
-            <g clip-path="url(#pb-class)"><image href="assets/puzzle-strip.svg" x="-40" y="330" width="830" height="130"/><image href="assets/puzzle-strip.svg" x="790" y="330" width="830" height="130"/></g>
-            <g clip-path="url(#pb-aware)"><image href="assets/puzzle-strip.svg" x="455" y="360" width="638" height="100"/><image href="assets/puzzle-strip.svg" x="1093" y="360" width="638" height="100"/></g>
-            <path d="M575.0,0.0 L575.0,103.4 L572.7,104.3 L570.0,104.4 L567.1,103.6 L564.0,102.3 L560.6,100.6 L556.9,98.6 L553.1,96.6 L549.1,94.7 L544.9,93.0 L540.6,91.8 L536.2,91.2 L531.6,91.4 L527.0,92.6 L522.3,94.9 L517.9,98.0 L514.2,101.3 L511.1,104.8 L508.8,108.6 L507.1,112.4 L506.1,116.4 L505.7,120.4 L506.1,124.4 L507.1,128.4 L508.8,132.2 L511.1,136.0 L514.2,139.5 L517.9,142.8 L522.3,145.9 L527.0,148.2 L531.6,149.4 L536.2,149.6 L540.6,149.0 L544.9,147.8 L549.1,146.1 L553.1,144.2 L556.9,142.2 L560.6,140.2 L564.0,138.5 L567.1,137.2 L570.0,136.4 L572.7,136.5 L575.0,137.4 L575.0,215.0 M575.0,215.0 L575.0,351.9 L577.1,352.7 L579.4,352.7 L582.0,352.1 L584.7,350.9 L587.7,349.4 L590.9,347.7 L594.3,345.9 L597.8,344.2 L601.5,342.7 L605.3,341.7 L609.2,341.2 L613.3,341.4 L617.3,342.4 L621.5,344.4 L625.4,347.1 L628.7,350.0 L631.3,353.2 L633.4,356.5 L634.9,359.9 L635.8,363.4 L636.1,366.9 L635.8,370.4 L634.9,373.9 L633.4,377.3 L631.3,380.6 L628.7,383.8 L625.4,386.7 L621.5,389.4 L617.3,391.4 L613.3,392.4 L609.2,392.6 L605.3,392.1 L601.5,391.1 L597.8,389.6 L594.3,387.9 L590.9,386.1 L587.7,384.4 L584.7,382.9 L582.0,381.7 L579.4,381.1 L577.1,381.1 L575.0,381.9 L575.0,460.0 M575.0,215.0 L782.0,215.0 L782.8,213.1 L782.8,210.9 L782.2,208.5 L781.1,205.9 L779.7,203.1 L778.1,200.1 L776.4,197.0 L774.8,193.7 L773.5,190.2 L772.5,186.7 L772.0,183.0 L772.2,179.3 L773.1,175.5 L775.0,171.6 L777.5,168.0 L780.3,164.9 L783.2,162.4 L786.3,160.5 L789.4,159.1 L792.7,158.2 L796.0,157.9 L799.3,158.2 L802.6,159.1 L805.7,160.5 L808.8,162.4 L811.7,164.9 L814.5,168.0 L817.0,171.6 L818.9,175.5 L819.8,179.3 L820.0,183.0 L819.5,186.7 L818.5,190.2 L817.2,193.7 L815.6,197.0 L813.9,200.1 L812.3,203.1 L810.9,205.9 L809.8,208.5 L809.2,210.9 L809.2,213.1 L810.0,215.0 L1000.0,215.0" fill="none" stroke="#0f4a22" stroke-width="3" stroke-linejoin="round"/>
-          </g>
-          <rect x="1.5" y="1.5" width="997" height="457" rx="30" fill="none" stroke="#0f4a22" stroke-width="3"/>
-        </svg>
-        <div class="pb-text pb-class"><h3>교실 운영</h3><p><span class="nw">모든 학생이 함께 배우고 성장하는</span> <span class="nw">포용적 교실을 운영합니다.</span></p></div>
-        <div class="pb-text pb-lecture"><h3>강의 · 연수</h3><p><span class="nw">교원과 교육 관계자를 대상으로</span> <span class="nw">전문 강의와 연수를 운영합니다.</span></p></div>
-        <div class="pb-text pb-aware"><h3>장애인식개선교육</h3><p><span class="nw">장애에 대한 올바른 이해와</span> <span class="nw">존중하는 문화를 확산합니다.</span></p></div>
+      <div class="container">
+        <div class="cards">
+          <article class="card teal pz-class">
+            <div class="icon" aria-hidden="true">🌱</div>
+            <h3>교실 운영</h3>
+            <div class="grp">
+              <p class="grp-name">수업 도구</p>
+              <ul class="chips">
+                <li>연산 연습 웹앱</li>
+                <li>그림일기 웹앱</li>
+                <li>학습지원 자료</li>
+                <li><a class="hanjullo" href="/hanjullo/">어디서나 한 줄로</a></li>
+                <li>문제행동 기록 앱</li>
+                <li>행동중재계획 작성 웹앱</li>
+              </ul>
+            </div>
+            <div class="grp">
+              <p class="grp-name">수업 활동</p>
+              <ul class="chips">
+                <li>감정 표현 수업</li>
+                <li>에코아티스트 활동</li>
+                <li>TEACCH 구조화 수업</li>
+              </ul>
+            </div>
+          </article>
+          <article class="card dark pz-lecture">
+            <div class="icon" aria-hidden="true">🌳</div>
+            <h3>강의 · 연수</h3>
+            <p><span class="nw">교실에서 쌓은 경험을</span> <span class="nw">강의와 연수로 나눕니다.</span></p>
+          </article>
+          <article class="card pz-aware">
+            <div class="icon" aria-hidden="true">🤝</div>
+            <h3>장애인식개선교육</h3>
+            <div class="grp">
+              <p class="grp-name">웹앱</p>
+              <ul class="chips">
+                <li><span class="nw">탐험 게임 ‘같이 가는 길’</span></li>
+              </ul>
+            </div>
+            <div class="grp">
+              <p class="grp-name">교육 자료</p>
+              <ul class="chips">
+                <li>장애인식개선 교육자료</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+        
       </div>
-      <div class="puzzle">
-        <article class="pc pc-class">
-          <h3>교실 운영</h3>
-          <p><span class="nw">모든 학생이 함께 배우고 성장하는</span> <span class="nw">포용적 교실을 운영합니다.</span></p>
-        </article>
-        <article class="pc pc-lecture">
-          <span class="knob" aria-hidden="true"></span>
-          <h3>강의 · 연수</h3>
-          <p><span class="nw">교원과 교육 관계자를 대상으로</span> <span class="nw">전문 강의와 연수를 운영합니다.</span></p>
-        </article>
-        <article class="pc pc-aware">
-          <h3>장애인식개선교육</h3>
-          <p><span class="nw">장애에 대한 올바른 이해와</span> <span class="nw">존중하는 문화를 확산합니다.</span></p>
+    </section>
+
+    <section class="band-cream" id="apps">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">웹앱</p>
+          <h2><span class="nw">교실에서 직접 쓰려고</span> <span class="nw">만든 웹앱</span></h2>
+        </div>
+        <article class="app hanjullo">
+          <h3>어디서나 한 줄로</h3>
+          <p class="desc"><span class="nw">링크 하나로,</span> <span class="nw">나의 구글 시트에만 저장하는</span> <span class="nw">학급 일지·행동 기록 앱</span></p>
+          <ul class="feats">
+            <li>오늘 기록</li>
+            <li>행동 기록(빈도·시간·사후)</li>
+            <li>학생별 변화 그래프</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-primary" href="/hanjullo/">앱 소개 보기</a>
+            <a class="btn btn-tertiary" href="/hanjullo/privacy/">개인정보처리방침</a>
+          </div>
+          <p class="en" lang="en"><b>Eodiseona Han Julo</b> is a classroom log and behavior recording web app for teachers. All records are saved only to the teacher's own Google Sheet. <a href="/hanjullo/">About the app</a> · <a href="/hanjullo/privacy/">Privacy Policy</a></p>
         </article>
       </div>
     </section>
 
-    <section class="apps" id="apps">
-      <div class="wrap">
-        <div class="row">
-          <div class="label">
-            <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="10" width="32" height="22" rx="3" fill="none" stroke="#17622f" stroke-width="3.5"/><path d="M3 36h42l-3 5H6Z" fill="none" stroke="#17622f" stroke-width="3.5" stroke-linejoin="round"/></svg>
-            <h2>웹앱</h2>
-          </div>
-          <div class="bar" aria-hidden="true"></div>
-          <p class="text"><span class="nw">교실의 다양한 기록과 실행을</span> <span class="nw">간편하게 정리하고,</span> <span class="nw">언제 어디서나 이어갈 수 있는</span> <span class="nw">교육 웹앱을 제공합니다.</span></p>
-          <div>
-            <a class="board" href="/hanjullo/" aria-label="어디서나 한 줄로 앱 소개 보기">
-              <div class="title">어디서나 한 줄로</div>
-              <div class="sub">링크 하나로, 나의 구글 시트에만 저장하는 학급 일지·행동 기록 앱</div>
-              <svg class="sprout" viewBox="0 0 120 58" aria-hidden="true"><path d="M20 52h80" stroke="#c8e59a" stroke-width="3" stroke-linecap="round"/><path d="M60 52V28" stroke="#c8e59a" stroke-width="3" stroke-linecap="round"/><path d="M60 32c-2-12 4-20 14-20 1 11-5 18-14 20Z" fill="none" stroke="#c8e59a" stroke-width="3"/><path d="M60 36c-1-9-7-13-15-12 0 8 6 12 15 12Z" fill="none" stroke="#c8e59a" stroke-width="3"/><path d="M84 10l6-6M88 18l8-2M80 4l1-4" stroke="#f3e6a0" stroke-width="2.5" stroke-linecap="round"/></svg>
-              <span class="eraser" aria-hidden="true"></span><span class="cup" aria-hidden="true"></span>
-            </a>
-            <div class="board-links"><a href="/hanjullo/">앱 소개 보기</a><a href="/hanjullo/privacy/">개인정보처리방침</a></div>
-          </div>
-        </div>
-      </div>
-      <svg class="hills" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70V40c120-30 240-30 330 0s170 10 260-6 200 10 300 20 220-34 330-30 160 26 220 20V70Z" fill="#d9eeb4"/></svg>
-    </section>
 
     <section class="contact" id="contact">
-      <div class="wrap">
-        <div class="row">
-          <div class="label">
-            <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="10" width="38" height="28" rx="5" fill="none" stroke="#17622f" stroke-width="3.5"/><path d="M7 13l17 13 17-13" fill="none" stroke="#17622f" stroke-width="3.5" stroke-linejoin="round"/></svg>
-            <h2>연락하기</h2>
-          </div>
-          <div class="bar" aria-hidden="true"></div>
-          <div>
-            <p class="text"><span class="nw">교육 문의, 강의·연수 신청,</span> <span class="nw">웹앱 사용 상담 등</span> <span class="nw">편하게 연락해 주세요.</span></p>
-            <ul class="creds" aria-label="자격"><li>특수교사</li><li>전문상담교사</li><li>행동분석전문가 QBA · KBA</li></ul>
-          </div>
-          <div>
-            <a class="btn" href="mailto:4438moon@gmail.com">문의하기 <span aria-hidden="true">→</span></a>
-            <span class="mail-addr">4438moon@gmail.com</span>
-          </div>
+      <div class="container inner">
+        <div>
+          <p class="eyebrow">연락 방법</p>
+          <h2><span class="nw">함께 이야기</span> <span class="nw">나누고 싶으시다면</span></h2>
+          <p class="note"><span class="nw">강의 문의도</span> <span class="nw">이메일로 받습니다.</span></p>
+          <ul class="creds" aria-label="자격">
+            <li><svg width="20" height="20" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#6c58d1"/><path d="M13 20.5l4.5 4.5L27 15.5" stroke="#fffefb" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>특수교사</li>
+            <li><svg width="20" height="20" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#6c58d1"/><path d="M13 20.5l4.5 4.5L27 15.5" stroke="#fffefb" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>전문상담교사</li>
+            <li><svg width="20" height="20" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#6c58d1"/><path d="M13 20.5l4.5 4.5L27 15.5" stroke="#fffefb" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>행동분석전문가 <small>QBA · KBA</small></li>
+          </ul>
         </div>
+        <a class="btn btn-primary" href="mailto:4438moon@gmail.com">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          4438moon@gmail.com
+        </a>
       </div>
     </section>
   </main>
 
   <footer>
-    <svg class="hills" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70V30c90-30 200-34 300-6s200 26 320 8 260-30 400-10 280 26 420-2V70Z" fill="#17622f"/></svg>
-    <span class="brand"><svg viewBox="0 0 80 64" aria-hidden="true"><path d="M6 50V24c12-4 24-3 34 4 10-7 22-8 34-4v26c-12-4-24-3-34 4-10-7-22-8-34-4Z" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/><path d="M40 52V20" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M40 24c-1-11 4-17 13-17 1 10-4 16-13 17Z" fill="#a9d277" stroke="#fff" stroke-width="2.5"/><path d="M40 28c-1-8-6-11-13-10 0 7 5 11 13 10Z" fill="#a9d277" stroke="#fff" stroke-width="2.5"/></svg>moonstorybook.com</span>
-    <div class="links"><a href="/hanjullo/">어디서나 한 줄로</a>·<a href="/hanjullo/privacy/">개인정보처리방침</a></div>
+    <div class="container">
+      <span class="wordmark"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 45V22c10-3 20-2 26 4 6-6 16-7 26-4v23c-10-3-20-2-26 4-6-6-16-7-26-4Z" fill="#fffaf0" stroke="#174b34" stroke-width="3" stroke-linejoin="round"/><path d="M32 47V18" stroke="#174b34" stroke-width="3" stroke-linecap="round"/><path d="M32 21c-1-9 3-14 10-14 1 8-3 13-10 14Z" fill="#b9d85e" stroke="#174b34" stroke-width="2"/><path d="M32 25c-1-6-5-9-11-8 0 6 4 9 11 8Z" fill="#b9d85e" stroke="#174b34" stroke-width="2"/></svg>moonstorybook.com</span>
+      <span>moonstorybook.com</span>
+      <span><span class="nw">저마다의 속도로,</span> <span class="nw">함께 자라는 교실</span></span>
+      <span class="links"><a href="/hanjullo/">어디서나 한 줄로</a><a href="/hanjullo/privacy/">개인정보처리방침</a></span>
+    </div>
   </footer>
 
 </body>
