@@ -56,3 +56,22 @@ body.theme-hanjullo .btn{background:#f1f5ef;color:#123532}
 body.theme-hanjullo .btn.ghost{background:transparent;color:#f1f5ef;border:1px solid rgba(241,245,239,.7)}
 body.theme-hanjullo .en,body.theme-hanjullo footer{border-top-style:dashed}
 @media(max-width:600px){body.theme-hanjullo .wrap{margin:10px;border-width:9px;padding:22px 16px 36px}body.theme-hanjullo h1{font-size:40px}}
+/* ===== 보라 펠트: 어디서나 한 줄로 페이지 ===== */
+body.theme-hanjullo{background:url('/assets/felt-bg.webp') 0 0/384px repeat,#f7f0e4}
+body.theme-hanjullo .wrap{background:none;box-shadow:none;border-radius:0;border:30px solid transparent;border-image:url('/assets/felt-chalk-tall.webp') 44 fill/30px stretch;padding:22px clamp(14px,3.5vw,34px) 40px;filter:drop-shadow(0 12px 18px rgba(67,24,106,.18))}
+body.theme-hanjullo h1,body.theme-hanjullo h2{font-family:"Jua","Pretendard Variable",sans-serif;text-shadow:0 2px 0 rgba(0,0,0,.18)}
+body.theme-hanjullo h1{font-size:44px}
+body.theme-hanjullo h2{font-size:30px;color:#f6e3a1}
+body.theme-hanjullo header.top .brand{font-family:"Jua",sans-serif;font-size:20px}
+body.theme-hanjullo header.top .brand img{width:40px;height:auto;border-radius:0}
+body.theme-hanjullo header.top nav a{font-family:"Jua",sans-serif;font-size:17px}
+body.theme-hanjullo .btn{background:#fbf4e8;color:#1f4f45;border-radius:9999px;font-family:"Jua",sans-serif;font-size:18px;box-shadow:0 3px 0 #b7d3c8}
+body.theme-hanjullo .btn.ghost{border-radius:9999px;border:2px solid rgba(255,255,255,.7);box-shadow:none}
+body.theme-hanjullo .card{border:1.5px dashed rgba(255,255,255,.5);border-radius:16px}
+body.theme-hanjullo .note{border-radius:14px}
+@media(max-width:600px){body.theme-hanjullo .wrap{margin:10px;border-width:22px;padding:16px 10px 30px}body.theme-hanjullo h1{font-size:36px}}
+body.theme-hanjullo .title-row{display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;margin-top:18px}
+body.theme-hanjullo .title-row h1{margin:0}
+body.theme-hanjullo .title-btns{display:flex;gap:10px;flex-wrap:wrap}
+body.theme-hanjullo .title-btns .btn{margin:0}
+body.theme-hanjullo .title-row + .lead{margin-top:10px}
