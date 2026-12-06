@@ -339,13 +339,13 @@ footer { background:#174b34; }
   .pz-class::after { width:120px; height:30px; right:auto; top:auto; left:calc(30% - 60px); bottom:-30px; border-left:2px solid #1a5430 !important; border-top:0 !important; border-radius:0 0 50% 50% / 0 0 100% 100% !important; }
   .pz-lecture { padding-top:56px; } .pz-aware { padding-top:56px; }
 }
-/* 웹앱: 진녹색 큰 퍼즐 조각 (위로 볼록한 꼭지, 왼쪽은 오목한 홈) */
-.app.hanjullo { position:relative; background:#17562e !important; border:0; border-radius:28px; box-shadow:0 14px 30px rgba(16,62,36,.18); margin-top:76px; padding-left:clamp(56px,7vw,76px); }
-.app.hanjullo::before,.app.hanjullo::after { content:""; position:absolute; border-radius:50%; }
-.app.hanjullo::before { width:80px; height:80px; background:#17562e; top:-52px; left:22%; }
-.app.hanjullo::after { width:68px; height:68px; background:var(--canvas-soft); left:-34px; top:calc(50% - 34px); }
+/* 웹앱: 진녹색 큰 퍼즐 조각 (오른쪽 위에 긴 반타원 꼭지와 홈) */
+.app.hanjullo { position:relative; background:#17562e !important; border:0; border-radius:28px; box-shadow:0 14px 30px rgba(16,62,36,.18); margin-top:60px; padding:clamp(28px,4vw,44px) clamp(64px,7vw,80px) clamp(28px,4vw,44px) clamp(28px,4vw,48px); }
+.app.hanjullo::before,.app.hanjullo::after { content:""; position:absolute; }
+.app.hanjullo::before { width:150px; height:34px; background:#17562e; top:-33px; right:14%; border-radius:50% 50% 0 0 / 100% 100% 0 0; }
+.app.hanjullo::after { width:36px; height:130px; background:var(--canvas-soft); right:-1px; top:70px; border-radius:100% 0 0 100% / 50% 0 0 50%; }
 .app.hanjullo .desc,.app.hanjullo .en { color:#d6e7d6; }
-@media(max-width:600px) { .app.hanjullo { padding-left:44px; } .app.hanjullo::after { width:52px; height:52px; left:-26px; top:calc(50% - 26px); } .app.hanjullo::before { width:64px; height:64px; top:-42px; } }
+@media(max-width:600px) { .app.hanjullo { padding:28px 48px 28px 24px; } .app.hanjullo::before { width:110px; height:26px; top:-25px; right:12%; } .app.hanjullo::after { width:26px; height:96px; top:50px; } }
 </style>
 </head>
 <body>
