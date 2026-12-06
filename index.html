@@ -105,17 +105,41 @@
     .chalk:hover, .chalk:focus-visible, .chalk.pop { animation: chalkwob .9s ease-in-out; transform: translateY(-8px) rotate(-1.5deg) scale(1.03); }
     @keyframes chalkwob { 0% { transform: none; } 25% { transform: translateY(-12px) rotate(-3.5deg) scale(1.05); } 50% { transform: translateY(-6px) rotate(2.5deg) scale(1.04); } 75% { transform: translateY(-10px) rotate(-2deg) scale(1.04); } 100% { transform: translateY(-8px) rotate(-1.5deg) scale(1.03); } }
     .chalk span { position: absolute; left: 0; right: 0; top: 17%; text-align: center; font-family: "Jua", sans-serif; color: #fbf6ea; font-size: clamp(22px, 2.9vw, 36px); text-shadow: 0 2px 0 rgba(0,0,0,.18); }
-    .app { position: relative; margin-top: 34px; aspect-ratio: 1600 / 742; background: url('/assets/felt-teal.webp') center / 100% 100% no-repeat; padding: 9.5% 10% 5% 6%; color: #e5f1ec; container-type: inline-size; }
-    .app h3 { margin: 0 0 6px; font-size: clamp(28px, 3.6cqw, 42px); color: #fff; }
-    .app .desc { margin: 0 0 14px; font-size: clamp(15px, 1.7cqw, 19px); }
     .feats { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
     .feats li { padding: 4px 14px; border-radius: 9999px; border: 1.5px dashed rgba(255,255,255,.55); color: #f6e3a1; font-size: 15px; }
     .actions { display: flex; flex-wrap: wrap; gap: 10px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 22px; border-radius: 9999px; font-family: "Jua", sans-serif; font-size: 18px; text-decoration: none; }
     .btn-light { background: var(--cream-2); color: var(--teal); box-shadow: 0 3px 0 #b7d3c8; }
     .btn-line { border: 2px solid rgba(255,255,255,.7); color: #fff; }
-    .app .en { margin: 16px 0 0; padding-top: 12px; border-top: 1.5px dashed rgba(255,255,255,.3); font-size: 14px; line-height: 1.6; color: #cfe2da; }
-    .app .en a { color: #f6e3a1; }
+
+    /* 웹앱 카드 (카드는 apps.json 에서 자동 생성) */
+    .apps-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; margin-top: 34px; }
+    .app-card { position: relative; display: flex; flex-direction: column; min-width: 0; color: #e5f1ec; }
+    .app-card .desc { margin: 0 0 14px; font-size: 16px; line-height: 1.6; }
+    .app-card .feats { margin: 0 0 16px; }
+    .app-card .feats li { font-size: 14px; padding: 3px 11px; }
+    .app-card .actions { flex-direction: column; margin-top: auto; gap: 10px; }
+    .app-name { margin: 0 0 12px; align-self: flex-start; max-width: 100%; padding: 8px 20px 9px; border-radius: 9999px; background: url('/assets/felt-pill.webp') center / 100% 100% no-repeat; color: #fff; font-size: 20px; line-height: 1.25; }
+    .fbtn, .gbtn { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 18px; border-radius: 9999px; font-family: 'Jua', sans-serif; font-size: 17px; line-height: 1.3; text-align: center; text-decoration: none; transition: transform .2s; }
+    .fbtn { background: url('/assets/felt-pill.webp') center / 100% 100% no-repeat; color: #fff; }
+    .gbtn { border: 2px solid rgba(255,255,255,.7); color: #fff; }
+    .fbtn:hover, .gbtn:hover { transform: translateY(-2px); }
+    .t-board { border: 26px solid transparent; border-image: url('/assets/felt-chalk-tall.webp') 44 fill / 26px stretch; padding: 4px 2px 0; }
+    .t-board .app-name { margin-left: -6px; }
+    .t-purple { background: var(--felt), var(--purple); border-radius: 26px; padding: 26px 20px 22px; outline: 2px dashed rgba(255,255,255,.55); outline-offset: -9px; }
+    .t-lavender { background: var(--felt), var(--lilac-pale); border-radius: 26px; padding: 26px 20px 22px; color: var(--purple-ink); outline: 2px dashed #b995e3; outline-offset: -9px; }
+    .t-lavender .desc { color: #4b2d68; }
+    .t-lavender .feats li { color: var(--purple); border-color: #b995e3; }
+    .t-lavender .gbtn { color: var(--purple); border-color: #b995e3; }
+    .app-new { align-items: center; justify-content: center; text-align: center; min-height: 260px; padding: 20px 14px; border: 3px dashed #c6a6ea; border-radius: 26px; color: var(--purple-ink); }
+    .app-new img { width: min(100%, 230px); height: auto; margin-bottom: 8px; }
+    .app-new .new-title { margin: 0; font-family: 'Jua', sans-serif; font-size: 19px; }
+    .app-new .new-sub { margin: 4px 0 0; font-size: 14px; color: var(--body); }
+    .apps-grid ~ .en { margin: 8px auto 0; max-width: 46em; padding-top: 0; border: 0; text-align: center; font-size: 14px; line-height: 1.7; color: var(--body); }
+    .apps-grid + .en { margin-top: 26px; }
+    .apps-grid ~ .en a { color: var(--purple); }
+    @media (max-width: 1000px) { .apps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 620px) { .apps-grid { grid-template-columns: 1fr; max-width: 420px; margin-left: auto; margin-right: auto; } }
 
     /* 연락하기 */
     .creds { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; }
@@ -152,7 +176,6 @@
       .p-class { background: var(--felt), var(--purple); border-radius: 22px 22px 0 0; padding-bottom: 30px; }
       .p-lecture { background: var(--felt), var(--lilac); border-top: 0; border-bottom: 0; }
       .p-aware { background: var(--felt), var(--cream-2); border-radius: 0 0 22px 22px; outline-color: rgba(167,123,208,.6); }
-      .app { aspect-ratio: auto; background: none; border: 26px solid transparent; border-image: url('/assets/felt-chalk-tall.webp') 44 fill / 26px stretch; padding: 10px 4px; }
       .ask { align-items: flex-start; }
       footer { padding-top: 6.9vw; }
     }
@@ -244,20 +267,35 @@
           <p class="text"><span class="nw">교실의 다양한 기록과 실행을</span> <span class="nw">간편하게 정리하고,</span><br><span class="nw">언제 어디서나 이어갈 수 있는</span> <span class="nw">교육 웹앱을 제공합니다.</span></p>
           <a class="chalk" href="/hanjullo/"><span>어디서나 한 줄로</span><span class="sr"> 소개 보기</span></a>
         </div>
-        <article class="app">
-          <h3>어디서나 한 줄로</h3>
-          <p class="desc"><span class="nw">링크 하나로,</span> <span class="nw">나의 구글 시트에만 저장하는</span> <span class="nw">학급 일지·행동 기록 앱</span></p>
-          <ul class="feats">
-            <li>오늘 기록</li>
-            <li>행동 기록(빈도·시간·사후)</li>
-            <li>학생별 변화 그래프</li>
-          </ul>
-          <div class="actions">
-            <a class="btn btn-light" href="/hanjullo/">앱 소개 보기</a>
-            <a class="btn btn-line" href="/hanjullo/privacy/">개인정보처리방침</a>
+        <!-- APPS:START 자동 생성: node tools/build-apps.mjs (직접 고치지 말고 apps.json 을 고치세요) -->
+        <div class="apps-grid">
+          <article class="app-card t-board" id="app-hanjullo">
+            <h3 class="app-name">어디서나 한 줄로</h3>
+            <p class="desc">링크 하나로, 나의 구글 시트에만 저장하는 학급 일지·행동 기록 앱</p>
+            <ul class="feats"><li>오늘 기록</li><li>행동 기록(빈도·시간·사후)</li><li>학생별 변화 그래프</li></ul>
+            <div class="actions">
+              <a class="fbtn" href="/hanjullo/">앱 소개 보기</a>
+              <a class="gbtn" href="/hanjullo/privacy/">개인정보처리방침</a>
+            </div>
+          </article>
+          <article class="app-card t-purple" id="app-onebox">
+            <h3 class="app-name">한 칸 한 걸음</h3>
+            <p class="desc">단일시도훈련(DTT) 기록과 추이를 내 구글 시트에 차곡차곡 남기는 교사용 웹앱</p>
+            <ul class="feats"><li>한 칸에 한 시도 기록</li><li>정반응률 추이 그래프</li><li>장기·단기 목표 단계</li></ul>
+            <div class="actions">
+              <a class="fbtn" href="/onebox/">앱 소개 보기</a>
+              <a class="gbtn" href="/onebox/privacy/">개인정보처리방침</a>
+            </div>
+          </article>
+          <div class="app-card app-new">
+            <img src="/assets/felt-garden.webp" alt="" width="1000" height="416" loading="lazy">
+            <p class="new-title">다음 웹앱이 자라는 중</p>
+            <p class="new-sub">새 웹앱을 만들면 이 자리에 카드가 생겨요.</p>
           </div>
-          <p class="en" lang="en"><b>Eodiseona Han Julo</b> is a classroom log and behavior recording web app for teachers. All records are saved only to the teacher's own Google Sheet. <a href="/hanjullo/">About the app</a> · <a href="/hanjullo/privacy/">Privacy Policy</a></p>
-        </article>
+        </div>
+        <p class="en" lang="en"><b>Eodiseona Han Julo</b> is a classroom log and behavior recording web app for teachers. All records are saved only to the teacher's own Google Sheet. <a href="/hanjullo/">About the app</a> · <a href="/hanjullo/privacy/">Privacy Policy</a></p>
+        <p class="en" lang="en"><b>One Box, One Step</b> is a discrete trial training (DTT) recording web app for teachers. All records are saved only to the teacher's own Google Sheet. <a href="/onebox/">About the app</a> · <a href="/onebox/privacy/">Privacy Policy</a></p>
+        <!-- APPS:END -->
       </div>
     </section>
 
