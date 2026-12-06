@@ -302,28 +302,32 @@ footer { background:#174b34; }
 @media(max-width:860px) { .pz-class,.pz-aware { padding-bottom:118px; } .pz-lecture,.pz-aware { padding-left:24px; } }
 @media(max-width:600px) { .garden-illustration { width:90%; margin:16px auto 0; } .hero { min-height:420px; background-position:60% center; } .nav .wordmark { font-size:15px; } }
 
-/* 하는 일: 조각마다 동그란 꼭지를 달아 퍼즐처럼 맞물리게 */
+/* 하는 일: 틈 없이 맞닿은 퍼즐 조각, 목이 있는 꼭지 */
+#work .cards { gap:0 !important; }
 #work .card { z-index:auto; }
 #work .card h3 { font-size:clamp(24px,2.6vw,30px); font-weight:700; margin-bottom:16px; }
-.pz-class::before,.pz-class::after,.pz-lecture::before,.pz-lecture::after,.pz-aware::before,.pz-aware::after { display:block !important; content:""; position:absolute; box-sizing:border-box; }
-.pz-class::after,.pz-lecture::after,.pz-aware::after { width:48px; height:48px; border-radius:50%; border:2px solid #1a5430; z-index:5; box-shadow:none; }
-.pz-class::before,.pz-lecture::before,.pz-aware::before { border-radius:4px; z-index:6; box-shadow:none; }
-.pz-class::after { background:#17562e; right:-57px; left:auto; bottom:auto; top:80px; }
-.pz-class::before { background:#17562e; width:24px; height:22px; right:-18px; left:auto; bottom:auto; top:93px; }
-.pz-lecture::after { background:#dcebb6; bottom:-57px; top:auto; right:auto; left:calc(60% - 24px); }
-.pz-lecture::before { background:#dcebb6; width:22px; height:24px; bottom:-18px; top:auto; right:auto; left:calc(60% - 11px); }
-.pz-aware::after { background:#fff4df; left:-57px; right:auto; bottom:auto; top:calc(48% - 24px); }
-.pz-aware::before { background:#fff4df; width:24px; height:22px; left:-18px; right:auto; bottom:auto; top:calc(48% - 11px); }
-.pz-class { padding-right:64px; }
-.pz-lecture { padding-left:76px; }
-.pz-aware { padding-left:76px; padding-top:64px; }
+.pz-class { border-radius:25px 0 0 25px !important; padding-right:64px; }
+.pz-lecture { border-radius:0 25px 0 0 !important; border-left:0 !important; padding-left:84px; }
+.pz-aware { border-radius:0 0 25px 0 !important; border-left:0 !important; border-top:0 !important; padding-left:84px; padding-top:72px; }
+.pz-class::before,.pz-class::after,.pz-lecture::before,.pz-lecture::after,.pz-aware::before,.pz-aware::after { display:block !important; content:""; position:absolute; box-sizing:border-box; box-shadow:none; }
+.pz-class::after,.pz-lecture::after,.pz-aware::after { width:54px; height:54px; border-radius:50% !important; border:2px solid #1a5430; z-index:5; }
+.pz-class::before,.pz-lecture::before,.pz-aware::before { border-radius:0 !important; z-index:6; border:0 solid #1a5430; }
+/* 교실 운영 → 강의·연수 (오른쪽) */
+.pz-class::before { background:#17562e; width:20px; height:30px; right:-18px; left:auto; bottom:auto; top:90px; border-top-width:2px; border-bottom-width:2px; }
+.pz-class::after { background:#17562e; right:-66px; left:auto; bottom:auto; top:78px; }
+/* 강의·연수 → 장애인식개선교육 (아래) */
+.pz-lecture::before { background:#dcebb6; width:30px; height:20px; bottom:-18px; top:auto; right:auto; left:calc(60% - 15px); border-left-width:2px; border-right-width:2px; }
+.pz-lecture::after { background:#dcebb6; bottom:-66px; top:auto; right:auto; left:calc(60% - 27px); }
+/* 장애인식개선교육 → 교실 운영 (왼쪽) */
+.pz-aware::before { background:#fff4df; width:20px; height:30px; left:-18px; right:auto; bottom:auto; top:calc(48% - 15px); border-top-width:2px; border-bottom-width:2px; }
+.pz-aware::after { background:#fff4df; left:-66px; right:auto; bottom:auto; top:calc(48% - 27px); }
 @media(max-width:860px) {
-  .pz-class::after { right:auto; top:auto; left:calc(30% - 24px); bottom:-57px; }
-  .pz-class::before { right:auto; top:auto; left:calc(30% - 11px); bottom:-18px; width:22px; height:24px; }
+  .pz-class { border-radius:25px 25px 0 0 !important; padding-right:24px; }
+  .pz-lecture { border-radius:0 !important; border-left:2px solid #1a5430 !important; border-top:0 !important; padding-left:24px; padding-top:72px; }
+  .pz-aware { border-radius:0 0 25px 25px !important; border-left:2px solid #1a5430 !important; padding-left:24px; padding-top:72px; }
+  .pz-class::before { right:auto; top:auto; left:calc(30% - 15px); bottom:-18px; width:30px; height:20px; border-width:0 2px; }
+  .pz-class::after { right:auto; top:auto; left:calc(30% - 27px); bottom:-66px; }
   .pz-aware::before,.pz-aware::after { display:none !important; }
-  .pz-class { padding-right:24px; }
-  .pz-lecture { padding-left:24px; padding-top:64px; }
-  .pz-aware { padding-left:24px; padding-top:64px; }
 }
 /* 웹앱: 진녹색 큰 퍼즐 조각 (위로 볼록한 꼭지, 왼쪽은 오목한 홈) */
 .app.hanjullo { position:relative; background:#17562e !important; border:0; border-radius:28px; box-shadow:0 14px 30px rgba(16,62,36,.18); margin-top:76px; padding-left:clamp(56px,7vw,76px); }
