@@ -7,7 +7,7 @@
   <meta name="description" content="우리 · 모두가 함께 배우는 교실을 설계하는 교사. 저마다의 속도로, 함께 자라는 교실">
   <meta name="theme-color" content="#fdfcff">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Pen+Script&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <style>
     :root {
@@ -352,6 +352,66 @@ footer { background:#174b34; }
 .app.hanjullo::after { width:46px; height:100px; background:var(--canvas-soft); right:-1px; top:80px; border-radius:100% 0 0 100% / 50% 0 0 50%; }
 .app.hanjullo .desc,.app.hanjullo .en { color:#d6e7d6; }
 @media(max-width:600px) { .app.hanjullo { padding:28px 48px 28px 24px; } .app.hanjullo::before { width:80px; height:34px; top:-33px; right:12%; } .app.hanjullo::after { width:34px; height:76px; top:60px; } }
+
+/* ===== 보라색 미니어처 펠트 디자인 ===== */
+:root { --fp:#7b3fa6; --fp-deep:#5b2b80; --fp-mid:#a77bd0; --fp-lilac:#dcc6f0; --fp-pale:#f1e7f9; --fcream:#fbf5ec; --fcream-2:#f7ecdc; --fgreen:#94c24c; --fink:#4a2266;
+  --felt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+body { background:var(--felt), var(--fcream) !important; color:var(--fink); }
+h1,h2,h3,.wordmark,.eyebrow,.btn,.nav-links a { font-family:"Jua","Pretendard Variable",sans-serif !important; font-weight:400 !important; letter-spacing:0 !important; }
+h2 { color:var(--fp-deep) !important; }
+.eyebrow { color:var(--fp) !important; font-size:16px !important; }
+.band-cream,#work,.contact { background:transparent !important; }
+/* 메뉴: 연보라 펠트 알약 */
+.nav { background:transparent !important; border:0 !important; position:sticky; top:0; padding:12px 0; }
+.nav .container { background:var(--felt), var(--fp-pale); border-radius:9999px; padding:10px 14px 10px 26px !important; box-shadow:0 4px 0 #c9b0e3, 0 8px 18px rgba(91,43,128,.15); outline:2px dashed #c3a3e2; outline-offset:-7px; }
+.nav .wordmark { color:var(--fp-deep) !important; font-size:22px !important; }
+.nav-links a { color:var(--fp-deep) !important; font-size:18px; }
+.btn-primary { background:var(--felt), var(--fp) !important; color:#fff !important; border:0 !important; border-radius:9999px !important; outline:2px dashed rgba(255,255,255,.6); outline-offset:-6px; box-shadow:0 4px 0 var(--fp-deep); }
+.btn-tertiary { background:var(--felt), #fff !important; color:var(--fp-deep) !important; border:2px solid var(--fp-mid) !important; border-radius:9999px !important; }
+/* 첫 화면: 펠트 숲 그림 */
+.hero { min-height:0 !important; aspect-ratio:1024/324; background:url('assets/felt-hero.webp') center / cover no-repeat !important; padding:0 !important; }
+.hero h1,.hero .lead,.hero .actions,.hero-art { position:absolute !important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+/* 교육 철학 */
+.about h2 { color:var(--fp-deep) !important; }
+.about-body p { color:#5d4a6b !important; }
+.about-body p.key { color:var(--fp-deep) !important; border-left-color:var(--fp) !important; }
+.garden-illustration { mix-blend-mode:multiply; border-radius:18px; }
+/* 하는 일: 보라 펠트 퍼즐판 */
+#work .card { border:2px solid var(--fp-deep) !important; }
+.pz-class { background:var(--felt), var(--fp) !important; }
+.pz-lecture { background:var(--felt), var(--fp-lilac) !important; }
+.pz-aware { background:var(--felt), var(--fcream-2) !important; }
+.pz-class::after { background:var(--fp) !important; }
+.pz-lecture::after { background:var(--fp-lilac) !important; }
+.pz-aware::after { background:var(--fcream-2) !important; }
+.pz-class::after,.pz-lecture::after,.pz-aware::after { border-color:var(--fp-deep) !important; }
+#work .card::selection { background:var(--fp-lilac); }
+.pz-class h3,.pz-class .grp-name { color:#fff !important; }
+.pz-class .grp-name { color:#f3e3a6 !important; }
+.pz-class ul.chips li { background:rgba(255,255,255,.16) !important; color:#fff !important; border:1px dashed rgba(255,255,255,.45); }
+.pz-class ul.chips li a { color:#f3e3a6 !important; }
+.pz-lecture h3,.pz-lecture p,.pz-aware h3 { color:var(--fp-deep) !important; }
+.pz-aware .grp-name,.pz-lecture .grp-name { color:var(--fp) !important; }
+.pz-aware ul.chips li,.pz-lecture ul.chips li { background:#fff !important; color:var(--fink) !important; border:1px dashed var(--fp-mid); }
+#work .card .icon { background:rgba(255,255,255,.55) !important; }
+.pz-class .icon { background:rgba(255,255,255,.18) !important; }
+#work .card { outline:2px dashed rgba(255,255,255,.55); outline-offset:-10px; }
+.pz-aware { outline-color:rgba(167,123,208,.6) !important; } .pz-lecture { outline-color:rgba(255,255,255,.8) !important; }
+@media(min-width:861px) { #work .cards::after { background-image:url('assets/puzzle-strip-felt.svg') !important; } }
+@media(max-width:860px) { .pz-class,.pz-aware { background-image:url('assets/puzzle-strip-felt.svg'), var(--felt) !important; background-position:left bottom, 0 0 !important; background-size:auto 128px, auto !important; background-repeat:repeat-x, repeat !important; } }
+/* 웹앱: 청록 펠트 칠판 조각 */
+.app.hanjullo { background:var(--felt), #2f6f63 !important; outline:2px dashed rgba(255,255,255,.45); outline-offset:-10px; box-shadow:0 6px 0 #c9a15a, 0 16px 30px rgba(74,34,102,.18) !important; }
+.app.hanjullo::before { background:#2f6f63 !important; }
+.app.hanjullo h3 { font-family:"Jua",sans-serif !important; color:#fff !important; }
+.app.hanjullo .feats li { color:#f3e3a6 !important; }
+.app.hanjullo .btn-primary { background:var(--felt), #fff !important; color:#2f6f63 !important; box-shadow:0 4px 0 #b9d6cf; outline:0; }
+.app.hanjullo .btn-tertiary { background:transparent !important; color:#fff !important; border-color:rgba(255,255,255,.7) !important; }
+/* 연락하기 · 바닥 */
+.contact h2 { color:var(--fp-deep) !important; }
+.contact .creds li { background:#fff !important; border:1px dashed var(--fp-mid) !important; color:var(--fink) !important; }
+.contact .creds circle { fill:var(--fp); }
+footer { background:var(--felt), var(--fp) !important; color:#fff !important; border-radius:60% 60% 0 0 / 40px 40px 0 0; }
+footer a,footer .wordmark { color:#fff !important; }
 </style>
 </head>
 <body>
@@ -413,7 +473,7 @@ footer { background:#174b34; }
         <div>
           <p class="eyebrow">교육 철학</p>
           <h2><span class="nw">저마다의 속도로,</span><br><span class="nw">함께 자라는 교실</span></h2>
-          <img class="garden-illustration" src="assets/flower-garden.webp" alt="서로 다른 꽃과 새싹이 함께 자라는 꽃밭">
+          <img class="garden-illustration" src="assets/felt-garden.webp" alt="서로 다른 꽃과 새싹이 함께 자라는 펠트 꽃밭">
         </div>
         <div class="about-body">
           <p><span class="nw">아이들은 모두</span> <span class="nw">다른 속도로 자랍니다.</span></p>
