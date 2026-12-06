@@ -284,7 +284,8 @@ body { background:var(--canvas); }
 .hero .lead { color:#234e30; font-weight:650; }
 .hero .btn-primary { background:#17562e; color:white; }
 .hero .btn-tertiary { background:#fffbed; color:#17562e; border-color:#17562e; }
-.garden-illustration { float:right; width:min(48%,260px); height:auto; border-radius:16px; margin:0 0 12px 18px; mix-blend-mode:multiply; }
+.garden-illustration { display:block; width:min(100%,440px); height:auto; margin:28px 0 0; }
+@media(min-width:901px) { .about-body { padding-top:64px; } }
 #work .cards { gap:7px; }
 #work .card { border:2px solid #1a5430; border-radius:25px; position:relative; }
 .pz-class { background:#17562e !important; padding-bottom:118px; }
@@ -299,7 +300,7 @@ body { background:var(--canvas); }
 .contact { background:#e9f1d7; }
 footer { background:#174b34; }
 @media(max-width:860px) { .pz-class,.pz-aware { padding-bottom:118px; } .pz-lecture,.pz-aware { padding-left:24px; } }
-@media(max-width:600px) { .garden-illustration { float:none; display:block; width:75%; margin:10px auto 20px; } .hero { min-height:420px; background-position:60% center; } .nav .wordmark { font-size:15px; } }
+@media(max-width:600px) { .garden-illustration { width:90%; margin:16px auto 0; } .hero { min-height:420px; background-position:60% center; } .nav .wordmark { font-size:15px; } }
 
 </style>
 </head>
@@ -362,8 +363,9 @@ footer { background:#174b34; }
         <div>
           <p class="eyebrow">교육 철학</p>
           <h2><span class="nw">저마다의 속도로,</span><br><span class="nw">함께 자라는 교실</span></h2>
+          <img class="garden-illustration" src="assets/flower-garden.webp" alt="서로 다른 꽃과 새싹이 함께 자라는 꽃밭">
         </div>
-        <div class="about-body"><img class="garden-illustration" src="assets/flower-garden.webp" alt="서로 다른 꽃과 새싹이 함께 자라는 꽃밭">
+        <div class="about-body">
           <p><span class="nw">아이들은 모두</span> <span class="nw">다른 속도로 자랍니다.</span></p>
           <p><span class="nw">빨리 자라는 싹도,</span> <span class="nw">천천히 자라는 싹도</span><br><span class="nw">저마다의 때가 있습니다.</span></p>
           <p class="key"><span class="nw">우리는</span> <span class="nw">한 아이도 빠짐없이,</span><br><span class="nw">모두 함께</span> <span class="nw">커가는 교실을 꿈꿉니다.</span></p>
