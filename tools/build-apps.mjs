@@ -21,7 +21,7 @@ const card = (a) => {
     `<a class="${l.primary ? 'fbtn' : 'gbtn'}" href="${esc(l.href)}">${esc(l.label)}</a>`).join(`\n${I}    `)
     : '<span class="gbtn soon">곧 열려요</span>';
   const tag = a.tag ? `\n${I}  <span class="app-tag">${esc(a.tag)}</span>` : '';
-  return `${I}<article class="app-card t-${theme}" id="app-${esc(a.id)}">${tag}
+  return `${I}<article class="app-card t-${theme}${(a.links || []).length ? ' bloom' : ''}" id="app-${esc(a.id)}">${tag}
 ${I}  <h3 class="app-name">${esc(a.name)}</h3>
 ${I}  <p class="desc">${esc(a.desc)}</p>${feats}
 ${I}  <div class="actions">

@@ -123,6 +123,7 @@
     .app-card:hover { transform: rotate(0) translateY(-6px); }
     .app-card::before { content: ""; position: absolute; left: 50%; top: -24px; width: 58px; height: 52px; margin-left: -29px; background: url('/assets/felt-pin-sprout.webp') center / contain no-repeat; transform-origin: 50% 95%; animation: pin 3s ease-in-out infinite; filter: drop-shadow(0 3px 2px rgba(0,0,0,.25)); }
     .app-card:nth-child(2n)::before { animation-delay: -1.2s; }
+    .app-card.bloom::before { top: -46px; width: 60px; height: 76px; margin-left: -30px; background-image: url('/assets/felt-pin-flower.webp'); }
     .app-card:hover::before { animation: leafpop .8s ease-out, pin 3s ease-in-out .8s infinite; }
     @keyframes pin { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
     .app-card .desc { margin: 0 0 14px; font-size: 16px; line-height: 1.6; }
@@ -304,7 +305,7 @@
         <div class="apps-board style-block" id="app-list">
           <p class="board-title">우리 교실 웹앱</p>
           <div class="apps-grid">
-          <article class="app-card t-yellow" id="app-hanjullo">
+          <article class="app-card t-yellow bloom" id="app-hanjullo">
             <h3 class="app-name">어디서나 한 줄로</h3>
             <p class="desc">링크 하나로, 나의 구글 시트에만 저장하는 학급 일지·행동 기록 앱</p>
             <ul class="feats"><li>오늘 기록</li><li>행동 기록(빈도·시간·사후)</li><li>학생별 변화 그래프</li></ul>
@@ -313,7 +314,7 @@
               <a class="gbtn" href="/hanjullo/privacy/">개인정보처리방침</a>
             </div>
           </article>
-          <article class="app-card t-lime" id="app-onebox">
+          <article class="app-card t-lime bloom" id="app-onebox">
             <h3 class="app-name">한 칸 한 걸음</h3>
             <p class="desc">단일시도훈련(DTT) 기록과 추이를 내 구글 시트에 차곡차곡 남기는 교사용 웹앱</p>
             <ul class="feats"><li>한 칸에 한 시도 기록</li><li>정반응률 추이 그래프</li><li>장기·단기 목표 단계</li></ul>
