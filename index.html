@@ -92,20 +92,29 @@
     .pz-class .chips li { background: rgba(255,255,255,.12); color: #e8f0ec; }
     .chips a.hanjullo { color: var(--chalk-y); font-weight: 600; }
 
-    /* 웹앱: 어디서나 한 줄로 칠판 */
-    .app { border-radius: 20px; padding: clamp(24px, 3.5vw, 36px); background: radial-gradient(ellipse at 25% 15%, rgba(255,255,255,.07), transparent 55%), radial-gradient(ellipse at 80% 85%, rgba(0,0,0,.22), transparent 60%), var(--hj-board); border: 14px solid var(--hj-wood); box-shadow: inset 0 0 0 2px #5b391e, inset 0 0 40px rgba(0,0,0,.35), 0 14px 30px rgba(16,62,36,.18); color: var(--chalk); }
-    .app h3 { margin: 0 0 10px; font-family: "Nanum Pen Script", "Pretendard Variable", cursive; font-weight: 400; font-size: clamp(36px, 5vw, 46px); line-height: 1.1; text-shadow: 0 0 1px rgba(255,255,255,.5); }
-    .app .desc { margin: 0 0 18px; font-size: clamp(17px, 2.2vw, 19px); color: #c6d8d2; line-height: 1.7; }
+    /* 웹앱: 어디서나 한 줄로 — 연보라 큰 퍼즐 조각 (위·오른쪽 돌기, 왼쪽·아래 홈) */
+    .app { --pz: #ece6fb; --pz-edge: #cfc4f3; --pz-ink: #2f2654; --pz-accent: #6c58d1; --hole: var(--canvas-soft);
+      position: relative; margin: 34px 34px 0 0; border-radius: 28px; padding: clamp(32px, 4vw, 48px) clamp(28px, 5vw, 64px); background: var(--pz); color: var(--pz-ink); }
+    .app .knob, .app .hole { position: absolute; width: 64px; height: 64px; border-radius: 50%; }
+    .app .knob { background: var(--pz); }
+    .app .knob.top { top: -30px; left: 28%; }
+    .app .knob.right { right: -30px; top: calc(50% - 32px); }
+    .app .hole { background: var(--hole); }
+    .app .hole.left { left: -34px; top: calc(46% - 32px); }
+    .app .hole.bottom { bottom: -34px; left: 62%; }
+    .app > :not(.knob):not(.hole) { position: relative; z-index: 1; }
+    .app h3 { margin: 0 0 10px; font-family: "Nanum Pen Script", "Pretendard Variable", cursive; font-weight: 400; font-size: clamp(38px, 5vw, 50px); line-height: 1.1; color: var(--pz-ink); }
+    .app .desc { margin: 0 0 18px; font-size: clamp(17px, 2.2vw, 19px); color: #4f4776; line-height: 1.7; }
     .app .feats { list-style: none; margin: 0 0 24px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-    .app .feats li { border: 1px dashed rgba(241,245,239,.5); border-radius: 9999px; padding: 6px 14px; font-size: 15px; color: var(--chalk-y); }
+    .app .feats li { background: #fff; border: 1px solid var(--pz-edge); border-radius: 9999px; padding: 6px 14px; font-size: 15px; color: #463d6e; }
     .app .actions { display: flex; gap: 12px; flex-wrap: wrap; }
-    .app .btn-primary { background: var(--chalk); color: #123532; }
-    .app .btn-primary:hover { background: #fff; }
-    .app .btn-tertiary { background: transparent; color: var(--chalk); border-color: rgba(241,245,239,.7); }
-    .app .btn-tertiary:hover { background: rgba(255,255,255,.08); }
-    .app .en { margin: 24px 0 0; padding-top: 18px; border-top: 1px dashed rgba(241,245,239,.3); font-size: 15px; color: #c6d8d2; line-height: 1.7; }
-    .app .en b { color: var(--chalk); }
-    .app .en a { color: var(--chalk-y); }
+    .app .btn-primary { background: var(--pz-accent); color: #fff; }
+    .app .btn-primary:hover { background: #5b48bf; }
+    .app .btn-tertiary { background: #fff; color: var(--pz-accent); border-color: #b9aef0; }
+    .app .btn-tertiary:hover { background: #f4f1fd; }
+    .app .en { margin: 24px 0 0; padding-top: 18px; border-top: 1px solid var(--pz-edge); font-size: 15px; color: #615a80; line-height: 1.7; }
+    .app .en b { color: var(--pz-ink); }
+    .app .en a { color: var(--pz-accent); }
 
     /* 연락하기 + 자격 */
     .contact { background: var(--leaf-pale); }
@@ -136,7 +145,8 @@
     }
     @media (max-width: 600px) {
       .garden-illustration { float: none; display: block; width: 75%; margin: 10px auto 20px; }
-      .app { border-width: 9px; }
+      .app { margin-right: 0; }
+      .app .knob.right, .app .hole.left { display: none; }
       .nav .wordmark { font-size: 15px; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
@@ -248,6 +258,7 @@
           <h2><span class="nw">교실에서 직접 쓰려고</span> <span class="nw">만든 웹앱</span></h2>
         </div>
         <article class="app hanjullo">
+          <span class="knob top" aria-hidden="true"></span><span class="knob right" aria-hidden="true"></span><span class="hole left" aria-hidden="true"></span><span class="hole bottom" aria-hidden="true"></span>
           <h3>어디서나 한 줄로</h3>
           <p class="desc"><span class="nw">링크 하나로,</span> <span class="nw">나의 구글 시트에만 저장하는</span> <span class="nw">학급 일지·행동 기록 앱</span></p>
           <ul class="feats">
