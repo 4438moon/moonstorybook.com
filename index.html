@@ -112,41 +112,53 @@
     .btn-light { background: var(--cream-2); color: var(--teal); box-shadow: 0 3px 0 #b7d3c8; }
     .btn-line { border: 2px solid rgba(255,255,255,.7); color: #fff; }
 
-    /* 웹앱 카드 (카드는 apps.json 에서 자동 생성) */
-    .apps-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; margin-top: 34px; }
-    .app-card { position: relative; display: flex; flex-direction: column; min-width: 0; color: #e5f1ec; }
+    /* 웹앱: 큰 펠트 칠판 + 핀으로 꽂은 안내문 (카드는 apps.json 에서 자동 생성) */
+    .apps-board { position: relative; margin-top: 30px; border: 36px solid transparent; border-width: 36px 45px 43px; border-image: url('/assets/felt-board-big.webp') 72 90 86 90 fill / 36px 45px 43px stretch; padding: 4px 6px 34px; filter: drop-shadow(0 12px 16px rgba(67,24,106,.18)); }
+    .board-title { margin: 0 0 22px; text-align: center; font-family: "Jua", sans-serif; font-size: clamp(28px, 3.4vw, 40px); color: #fbf6ea; text-shadow: 0 2px 0 rgba(0,0,0,.18); }
+    .apps-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 34px 24px; }
+    .app-card { position: relative; display: flex; flex-direction: column; min-width: 0; background: center / 100% 100% no-repeat; padding: 44px 24px 28px; color: #3b1760; transform: rotate(var(--tilt, -1.4deg)); transition: transform .25s; }
+    .app-card:nth-child(2n) { --tilt: 1.3deg; }
+    .app-card:nth-child(3n) { --tilt: -.6deg; }
+    .app-card:hover { transform: rotate(0) translateY(-6px); }
+    .app-card::before { content: ""; position: absolute; left: 50%; top: -24px; width: 58px; height: 52px; margin-left: -29px; background: url('/assets/felt-pin-sprout.webp') center / contain no-repeat; transform-origin: 50% 95%; animation: pin 3s ease-in-out infinite; filter: drop-shadow(0 3px 2px rgba(0,0,0,.25)); }
+    .app-card:nth-child(2n)::before { animation-delay: -1.2s; }
+    .app-card:hover::before { animation: leafpop .8s ease-out, pin 3s ease-in-out .8s infinite; }
+    @keyframes pin { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
     .app-card .desc { margin: 0 0 14px; font-size: 16px; line-height: 1.6; }
     .app-card .feats { margin: 0 0 16px; }
     .app-card .feats li { font-size: 14px; padding: 3px 11px; }
     .app-card .actions { flex-direction: column; margin-top: auto; gap: 10px; }
     .app-name { margin: 0 0 12px; align-self: flex-start; max-width: 100%; padding: 8px 20px 9px; border-radius: 9999px; background: url('/assets/felt-pill.webp') center / 100% 100% no-repeat; color: #fff; font-size: 20px; line-height: 1.25; }
-    .fbtn, .gbtn { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 18px; border-radius: 9999px; font-family: 'Jua', sans-serif; font-size: 17px; line-height: 1.3; text-align: center; text-decoration: none; transition: transform .2s; }
+    .fbtn, .gbtn { display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 18px; border-radius: 9999px; font-family: 'Jua', sans-serif; font-size: 17px; line-height: 1.3; text-align: center; text-decoration: none; transition: transform .2s; }
     .fbtn { background: url('/assets/felt-pill.webp') center / 100% 100% no-repeat; color: #fff; }
-    .gbtn { border: 2px solid rgba(255,255,255,.7); color: #fff; }
+    .gbtn { border: 2px solid #b995e3; color: var(--purple); background: rgba(255,255,255,.35); }
     .fbtn:hover, .gbtn:hover { transform: translateY(-2px); }
-    .t-board { border: 26px solid transparent; border-image: url('/assets/felt-chalk-tall.webp') 44 fill / 26px stretch; padding: 4px 2px 0; }
-    .t-board .app-name { margin-left: -6px; }
-    .t-purple { background: var(--felt), var(--purple); border-radius: 26px; padding: 26px 20px 22px; outline: 2px dashed rgba(255,255,255,.55); outline-offset: -9px; }
-    .t-lavender { background: var(--felt), var(--lilac-pale); border-radius: 26px; padding: 26px 20px 22px; color: var(--purple-ink); outline: 2px dashed #b995e3; outline-offset: -9px; }
-    .t-lavender .desc { color: #4b2d68; }
-    .t-lavender .feats li { color: var(--purple); border-color: #b995e3; }
-    .t-lavender .gbtn { color: var(--purple); border-color: #b995e3; }
-    .t-lilac { background: var(--felt), #9d84dc; border-radius: 26px; padding: 26px 20px 22px; outline: 2px dashed rgba(255,255,255,.6); outline-offset: -9px; color: #fff; }
-    .t-lilac .desc { color: #fbf7ff; }
-    .app-tag { align-self: flex-start; margin: 0 0 8px; padding: 2px 12px; border-radius: 9999px; font-size: 13px; font-weight: 700; background: #f6e3a1; color: #3b1760; }
-    .t-lilac .app-tag { background: #fff; color: #5e2391; }
-    .t-lavender .app-tag { background: #7a4fc0; color: #fff; }
-    .gbtn.soon { opacity: .75; cursor: default; border-style: dashed; }
+    .app-tag { align-self: flex-start; margin: 0 0 8px; padding: 2px 12px; border-radius: 9999px; font-size: 13px; font-weight: 700; background: #7a4fc0; color: #fff; }
+    .gbtn.soon { opacity: .8; cursor: default; border-style: dashed; }
     .gbtn.soon:hover { transform: none; }
-    .app-new { align-items: center; justify-content: center; text-align: center; min-height: 260px; padding: 20px 14px; border: 3px dashed #c6a6ea; border-radius: 26px; color: var(--purple-ink); }
-    .app-new img { width: min(100%, 230px); height: auto; margin-bottom: 8px; }
-    .app-new .new-title { margin: 0; font-family: 'Jua', sans-serif; font-size: 19px; }
-    .app-new .new-sub { margin: 4px 0 0; font-size: 14px; color: var(--body); }
-    .apps-grid ~ .en { margin: 8px auto 0; max-width: 46em; padding-top: 0; border: 0; text-align: center; font-size: 14px; line-height: 1.7; color: var(--body); }
-    .apps-grid + .en { margin-top: 26px; }
-    .apps-grid ~ .en a { color: var(--purple); }
+    .t-board { background-image: url('/assets/felt-note-teal.webp'); color: #e5f1ec; }
+    .t-board .feats li { color: #f6e3a1; border-color: rgba(255,255,255,.55); }
+    .t-board .gbtn { color: #fff; border-color: rgba(255,255,255,.7); background: none; }
+    .t-board .app-tag, .t-purple .app-tag { background: #f6e3a1; color: #3b1760; }
+    .t-purple { background-image: url('/assets/felt-note-purple.webp'); color: #2a0f4a; }
+    .t-purple .feats li { color: #3b1760; border-color: rgba(59,23,96,.45); }
+    .t-purple .gbtn { color: #3b1760; border-color: rgba(59,23,96,.5); background: rgba(255,255,255,.3); }
+    .t-lilac { background-image: url('/assets/felt-note-lilac.webp'); }
+    .t-lavender, .t-cream { background-image: url('/assets/felt-note-cream.webp'); }
+    .t-lilac .feats li, .t-lavender .feats li, .t-cream .feats li { color: var(--purple); border-color: #b995e3; }
+    .app-new { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 14px; min-height: 0; padding: 18px 20px 18px 74px; background: none; border: 2.5px dashed rgba(251,246,234,.55); border-radius: 22px; transform: none; text-align: left; margin-right: 70px; }
+    .app-new::before { left: 22px; top: 50%; margin: -26px 0 0; }
+    .app-new:hover { transform: none; }
+    .app-new .new-title { margin: 0; font-family: 'Jua', sans-serif; font-size: 21px; color: #fbf6ea; }
+    .app-new .new-sub { margin: 0; font-size: 15px; color: #cfe2da; }
+    .board-bunny { position: absolute; right: 3%; bottom: -30px; width: 74px; height: auto; transform-origin: 50% 100%; animation: bunny 2.8s ease-in-out infinite; cursor: pointer; filter: drop-shadow(0 4px 3px rgba(0,0,0,.25)); }
+    .board-bunny:hover, .board-bunny.pop { animation: pop .9s ease-out, bunny 2.8s ease-in-out .9s infinite; }
+    @keyframes bunny { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-5px) rotate(2deg); } }
+    .apps-board + .en { margin-top: 30px; }
+    .apps-board ~ .en { margin: 8px auto 0; max-width: 46em; padding-top: 0; border: 0; text-align: center; font-size: 14px; line-height: 1.7; color: var(--body); }
+    .apps-board ~ .en a { color: var(--purple); }
     @media (max-width: 1000px) { .apps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 620px) { .apps-grid { grid-template-columns: 1fr; max-width: 420px; margin-left: auto; margin-right: auto; } }
+    @media (max-width: 620px) { .app-new { margin-right: 0; padding-left: 70px; } .apps-board { border-width: 26px 30px 32px; border-image-width: 26px 30px 32px; padding: 0 0 30px; } .apps-grid { grid-template-columns: 1fr; gap: 38px; } .board-bunny { width: 56px; bottom: -22px; } }
 
     /* 연락하기 */
     .creds { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; }
@@ -272,10 +284,11 @@
           <h2 class="label"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="10" width="32" height="22" rx="4" fill="#8e5cc6"/><rect x="12" y="14" width="24" height="14" rx="2" fill="#b9e07a"/><path d="M4 36h40l-3 4H7Z" fill="#6b35a3"/></svg>웹앱</h2>
           <span class="bar" aria-hidden="true"></span>
           <p class="text"><span class="nw">교실의 다양한 기록과 실행을</span> <span class="nw">간편하게 정리하고,</span><br><span class="nw">언제 어디서나 이어갈 수 있는</span> <span class="nw">교육 웹앱을 제공합니다.</span></p>
-          <a class="chalk" href="#app-list"><span>우리 교실 웹앱</span><span class="sr"> 카드 보기</span></a>
         </div>
         <!-- APPS:START 자동 생성: node tools/build-apps.mjs (직접 고치지 말고 apps.json 을 고치세요) -->
-        <div class="apps-grid" id="app-list">
+        <div class="apps-board" id="app-list">
+          <p class="board-title">우리 교실 웹앱</p>
+          <div class="apps-grid">
           <article class="app-card t-board" id="app-hanjullo">
             <span class="app-tag">기록 앱</span>
             <h3 class="app-name">어디서나 한 줄로</h3>
@@ -304,7 +317,7 @@
               <span class="gbtn soon">곧 열려요</span>
             </div>
           </article>
-          <article class="app-card t-lavender" id="app-diary">
+          <article class="app-card t-cream" id="app-diary">
             <span class="app-tag">수업 활동</span>
             <h3 class="app-name">그림일기</h3>
             <p class="desc">그림과 한 문장으로 하루를 남기는 웹앱</p>
@@ -313,10 +326,11 @@
             </div>
           </article>
           <div class="app-card app-new">
-            <img src="/assets/felt-garden.webp" alt="" width="1000" height="416" loading="lazy">
             <p class="new-title">다음 웹앱이 자라는 중</p>
-            <p class="new-sub">새 웹앱을 만들면 이 자리에 카드가 생겨요.</p>
+            <p class="new-sub">새 웹앱을 만들면 이 자리에 안내문이 붙어요.</p>
           </div>
+          </div>
+          <img class="board-bunny" src="/assets/felt-bunny.webp" alt="" width="260" height="480" loading="lazy">
         </div>
         <p class="en" lang="en"><b>Eodiseona Han Julo</b> is a classroom log and behavior recording web app for teachers. All records are saved only to the teacher's own Google Sheet. <a href="/hanjullo/">About the app</a> · <a href="/hanjullo/privacy/">Privacy Policy</a></p>
         <p class="en" lang="en"><b>One Box, One Step</b> is a discrete trial training (DTT) recording web app for teachers. All records are saved only to the teacher's own Google Sheet. <a href="/onebox/">About the app</a> · <a href="/onebox/privacy/">Privacy Policy</a></p>
@@ -354,7 +368,7 @@
     </div>
   </footer>
   <script>
-    document.querySelectorAll('.sprout, .label .sway').forEach(function (el) {
+    document.querySelectorAll('.sprout, .label .sway, .board-bunny').forEach(function (el) {
       el.addEventListener('click', function () { el.classList.remove('pop'); void el.getBoundingClientRect(); el.classList.add('pop'); setTimeout(function () { el.classList.remove('pop'); }, 900); });
     });
   </script>

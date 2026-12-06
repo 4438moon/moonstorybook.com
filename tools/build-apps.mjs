@@ -1,6 +1,6 @@
 // apps.json 을 읽어 index.html 의 웹앱 카드 영역(APPS:START ~ APPS:END)을 다시 만듭니다.
 // 사용: node tools/build-apps.mjs
-// theme: board(청록 칠판) | purple(보라 펠트) | lilac(중간 보라 펠트) | lavender(연보라 펠트)
+// theme: board(청록) | purple(보라) | lilac(연보라) | lavender·cream(크림) 펠트 안내문
 // tag: 카드 위 작은 분류 표시(예: 기록 앱, 수업 도구). links 가 없으면 '곧 열려요' 표시
 // "en" 은 영어 소개 문장이며 HTML 이 들어 있으니 직접 쓴 내용만 넣으세요.
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -10,7 +10,7 @@ import { dirname, join } from 'node:path';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const apps = JSON.parse(readFileSync(join(root, 'apps.json'), 'utf8'));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const themes = ['board', 'purple', 'lilac', 'lavender'];
+const themes = ['board', 'purple', 'lilac', 'lavender', 'cream'];
 const I = '          ';
 
 const card = (a) => {
@@ -33,13 +33,16 @@ ${I}</article>`;
 const en = apps.filter((a) => a.en).map((a) => `        <p class="en" lang="en">${a.en}</p>`).join('\n');
 
 const html = `<!-- APPS:START 자동 생성: node tools/build-apps.mjs (직접 고치지 말고 apps.json 을 고치세요) -->
-        <div class="apps-grid" id="app-list">
+        <div class="apps-board" id="app-list">
+          <p class="board-title">우리 교실 웹앱</p>
+          <div class="apps-grid">
 ${apps.map(card).join('\n')}
 ${I}<div class="app-card app-new">
-${I}  <img src="/assets/felt-garden.webp" alt="" width="1000" height="416" loading="lazy">
 ${I}  <p class="new-title">다음 웹앱이 자라는 중</p>
-${I}  <p class="new-sub">새 웹앱을 만들면 이 자리에 카드가 생겨요.</p>
+${I}  <p class="new-sub">새 웹앱을 만들면 이 자리에 안내문이 붙어요.</p>
 ${I}</div>
+          </div>
+          <img class="board-bunny" src="/assets/felt-bunny.webp" alt="" width="260" height="480" loading="lazy">
         </div>
 ${en}
         <!-- APPS:END -->`;
