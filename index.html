@@ -144,23 +144,25 @@
     .t-purple { --top: url('/assets/felt-note-purple-top.webp'); --mid: url('/assets/felt-note-purple-mid.webp'); --bot: url('/assets/felt-note-purple-bot.webp'); color: #2a0f4a; }
     .t-purple .feats li { color: #3b1760; border-color: rgba(59,23,96,.45); }
     .t-purple .gbtn { color: #3b1760; border-color: rgba(59,23,96,.5); background: rgba(255,255,255,.3); }
-    .t-apricot { --top: url('/assets/felt-note-apricot-top.webp'); --mid: url('/assets/felt-note-apricot-mid.webp'); --bot: url('/assets/felt-note-apricot-bot.webp'); }
+    .t-yellow { --top: url('/assets/felt-note-yellow-top.webp'); --mid: url('/assets/felt-note-yellow-mid.webp'); --bot: url('/assets/felt-note-yellow-bot.webp'); }
     .t-lime { --top: url('/assets/felt-note-lime-top.webp'); --mid: url('/assets/felt-note-lime-mid.webp'); --bot: url('/assets/felt-note-lime-bot.webp'); }
-    .t-apricot .feats li, .t-lime .feats li { color: #3b1760; border-color: rgba(59,23,96,.4); }
-    .t-apricot .gbtn, .t-lime .gbtn { color: #3b1760; border-color: rgba(59,23,96,.45); background: rgba(255,255,255,.35); }
+    .t-yellow .feats li, .t-lime .feats li { color: #3b1760; border-color: rgba(59,23,96,.4); }
+    .t-yellow .gbtn, .t-lime .gbtn { color: #3b1760; border-color: rgba(59,23,96,.45); background: rgba(255,255,255,.35); }
     .t-lilac { --top: url('/assets/felt-note-lilac-top.webp'); --mid: url('/assets/felt-note-lilac-mid.webp'); --bot: url('/assets/felt-note-lilac-bot.webp'); }
     .t-lavender, .t-cream { --top: url('/assets/felt-note-cream-top.webp'); --mid: url('/assets/felt-note-cream-mid.webp'); --bot: url('/assets/felt-note-cream-bot.webp'); }
     .t-lilac .feats li, .t-lavender .feats li, .t-cream .feats li { color: var(--purple); border-color: #b995e3; }
     .app-new { grid-column: auto; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 0; padding: 14px 20px; background: none; border: 2.5px dashed rgba(251,246,234,.55); border-radius: 22px; transform: none; text-align: center; margin-right: 0; }
     .app-new.wide { grid-column: span 2; }
     .app-new::before, .app-new::after { display: none; }
-    .new-garden { width: 230px; height: auto; margin-right: 6px; transform-origin: 50% 100%; animation: bunny 3.4s ease-in-out infinite; }
+    .new-garden { width: 230px; height: auto; margin-right: 6px; transform-origin: 50% 100%; animation: garden 3.2s ease-in-out infinite; cursor: pointer; }
+    .new-garden:hover, .new-garden.pop { animation: pop .9s ease-out, garden 3.2s ease-in-out .9s infinite; }
+    @keyframes garden { 0%,100% { transform: rotate(-2.5deg) scale(1.02); } 50% { transform: rotate(2.5deg) scale(1.02); } }
     .app-new:hover { transform: none; }
     .app-new .new-title { margin: 0; font-family: 'Jua', sans-serif; font-size: 21px; color: #fbf6ea; }
     .app-new .new-sub { margin: 0; font-size: 15px; color: #cfe2da; }
     .board-bunny { position: absolute; right: 3%; bottom: -30px; width: 74px; height: auto; transform-origin: 50% 100%; animation: bunny 2.8s ease-in-out infinite; cursor: pointer; filter: drop-shadow(0 4px 3px rgba(0,0,0,.25)); }
     .board-bunny:hover, .board-bunny.pop { animation: pop .9s ease-out, bunny 2.8s ease-in-out .9s infinite; }
-    @keyframes bunny { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-5px) rotate(2deg); } }
+    @keyframes bunny { 0%,100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-9px) rotate(6deg); } }
     /* 다른 모양: 청록 퍼즐 블록 (apps-board 에 style-block 을 더하면 적용) */
     .apps-board.style-block { border: 0; border-image: url('/assets/felt-block-9.webp') 450 500 120 120 / 225px 250px 60px 60px round; background: none; isolation: isolate; padding: 66px 44px 56px; filter: drop-shadow(0 10px 14px rgba(31,79,69,.22)); }
     .apps-board.style-block::after { content: ""; position: absolute; z-index: -1; top: 224px; right: 249px; bottom: 59px; left: 59px; background: url('/assets/felt-block-mid.webp') center / cover; }
@@ -211,7 +213,7 @@
       .ask { align-items: flex-start; }
       footer { padding-top: 6.9vw; }
     }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .chalk, .pill { transition: none; } .sprout, .label .sway, .chalk { animation: none !important; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .chalk, .pill { transition: none; } .sprout, .label .sway, .chalk, .board-bunny, .new-garden, .app-card::before { animation: none !important; } }
   </style>
 </head>
 <body>
@@ -302,7 +304,7 @@
         <div class="apps-board style-block" id="app-list">
           <p class="board-title">우리 교실 웹앱</p>
           <div class="apps-grid">
-          <article class="app-card t-apricot" id="app-hanjullo">
+          <article class="app-card t-yellow" id="app-hanjullo">
             <h3 class="app-name">어디서나 한 줄로</h3>
             <p class="desc">링크 하나로, 나의 구글 시트에만 저장하는 학급 일지·행동 기록 앱</p>
             <ul class="feats"><li>오늘 기록</li><li>행동 기록(빈도·시간·사후)</li><li>학생별 변화 그래프</li></ul>
@@ -378,7 +380,7 @@
     </div>
   </footer>
   <script>
-    document.querySelectorAll('.sprout, .label .sway, .board-bunny').forEach(function (el) {
+    document.querySelectorAll('.sprout, .label .sway, .board-bunny, .new-garden').forEach(function (el) {
       el.addEventListener('click', function () { el.classList.remove('pop'); void el.getBoundingClientRect(); el.classList.add('pop'); setTimeout(function () { el.classList.remove('pop'); }, 900); });
     });
   </script>

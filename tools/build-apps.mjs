@@ -1,6 +1,6 @@
 // apps.json 을 읽어 index.html 의 웹앱 카드 영역(APPS:START ~ APPS:END)을 다시 만듭니다.
 // 사용: node tools/build-apps.mjs
-// theme: apricot(살구) | lime(연두) | lilac(연보라) | cream(크림) | board(청록) | purple(보라) 펠트 안내문
+// theme: yellow(햇살 노랑) | lime(연두) | lilac(연보라) | cream(크림) | board(청록) | purple(보라) 펠트 안내문
 // tag: 카드 위 작은 분류 표시(예: 기록 앱, 수업 도구). links 가 없으면 '곧 열려요' 표시
 // "en" 은 영어 소개 문장이며 HTML 이 들어 있으니 직접 쓴 내용만 넣으세요.
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -10,7 +10,7 @@ import { dirname, join } from 'node:path';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const apps = JSON.parse(readFileSync(join(root, 'apps.json'), 'utf8'));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const themes = ['apricot', 'lime', 'lilac', 'cream', 'board', 'purple', 'lavender'];
+const themes = ['yellow', 'lime', 'lilac', 'cream', 'board', 'purple', 'lavender'];
 const I = '          ';
 
 const card = (a) => {
