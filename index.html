@@ -68,11 +68,12 @@
     .label svg { width: 46px; height: 46px; flex: none; }
     .label img.sway { width: 60px; height: auto; flex: none; }
     .bar { align-self: stretch; min-height: 64px; background: var(--lilac); border-radius: 3px; }
-    .row p.text { margin: 0; font-size: 17px; color: var(--body); }
+    .row p.text, .contact-text p { margin: 0; font-size: 17px; color: #36264a; font-weight: 500; position: relative; z-index: 1; }
+    @media (max-width: 1200px) { .row p.text .nw, .contact-text p .nw { white-space: normal; } }
 
     /* 교육 철학 */
     #about { padding-top: 46px; }
-    .garden { width: min(400px, 34vw); height: auto; }
+    .garden { width: min(400px, 32vw); height: auto; }
 
     /* 하는 일: 펠트 퍼즐판 */
     .work-head { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
@@ -100,7 +101,7 @@
     .p-aware .chips li { background: #fff; border: 1.5px dashed #c6a6ea; color: var(--purple-ink); }
 
     /* 웹앱 */
-    .chalk { position: relative; display: block; width: min(460px, 40vw); aspect-ratio: 1200 / 539; background: url('/assets/felt-chalk.webp') center / contain no-repeat; text-decoration: none; transition: transform .2s; }
+    .chalk { position: relative; display: block; width: min(440px, 34vw); aspect-ratio: 1200 / 539; background: url('/assets/felt-chalk.webp') center / contain no-repeat; text-decoration: none; transition: transform .2s; }
     .chalk:hover, .chalk:focus-visible, .chalk.pop { animation: chalkwob .9s ease-in-out; transform: translateY(-8px) rotate(-1.5deg) scale(1.03); }
     @keyframes chalkwob { 0% { transform: none; } 25% { transform: translateY(-12px) rotate(-3.5deg) scale(1.05); } 50% { transform: translateY(-6px) rotate(2.5deg) scale(1.04); } 75% { transform: translateY(-10px) rotate(-2deg) scale(1.04); } 100% { transform: translateY(-8px) rotate(-1.5deg) scale(1.03); } }
     .chalk span { position: absolute; left: 0; right: 0; top: 17%; text-align: center; font-family: "Jua", sans-serif; color: #fbf6ea; font-size: clamp(22px, 2.9vw, 36px); text-shadow: 0 2px 0 rgba(0,0,0,.18); }
@@ -117,7 +118,6 @@
     .app .en a { color: #f6e3a1; }
 
     /* 연락하기 */
-    .contact-text p { margin: 0; font-size: 17px; }
     .creds { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; }
     .creds li { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 8px; border-radius: 9999px; background: #fff; border: 1.5px dashed var(--lilac); color: var(--purple-ink); font-size: 14px; font-weight: 600; }
     .creds li small { color: #8a7799; font-weight: 500; }
