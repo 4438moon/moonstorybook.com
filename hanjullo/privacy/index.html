@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개인정보처리방침 · 어디서나 한 줄로</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="/">moonstorybook</a>
+  <nav><a href="/hanjullo/">앱 소개</a><a href="/hanjullo/privacy/">개인정보처리방침</a></nav>
+</header>
+
+<h1>개인정보처리방침</h1>
+<p class="lead">어디서나 한 줄로 (학급 일지·행동 기록 앱)</p>
+<p class="meta">시행일 2026년 12월 6일 · 제작 moonstory · 문의 <a href="mailto:4438moon@gmail.com">4438moon@gmail.com</a></p>
+
+<div class="note">
+  <b>한눈에 보기</b>
+  <ul style="margin:6px 0 0">
+    <li>기록은 선생님 본인의 구글 시트에만 저장됩니다.</li>
+    <li>제작자는 선생님의 시트와 기록을 볼 수 없고, 모으거나 팔거나 다른 곳에 보내지 않습니다.</li>
+    <li>광고, 사용자 추적, 인공지능 학습에 쓰지 않습니다.</li>
+  </ul>
+</div>
+
+<h2>1. 앱이 실행되는 방식</h2>
+<p>이 앱은 Google Apps Script 웹앱으로, <b>앱에 접속한 사용자 본인의 구글 계정 권한으로 실행</b>됩니다. 따라서 앱이 읽고 쓰는 모든 데이터는 사용자 본인의 구글 계정 안에 있고, 제작자의 서버나 저장소를 거치지 않습니다.</p>
+
+<h2>2. 접근하는 구글 사용자 데이터</h2>
+<table>
+  <tr><th>권한(범위)</th><th>접근하는 데이터</th><th>사용 목적</th></tr>
+  <tr><td><code>https://www.googleapis.com/auth/spreadsheets</code></td><td>사용자가 앱에서 새로 만들거나 주소를 넣어 연결한 <b>기록용 구글 시트 한 개</b></td><td>오늘 기록, 학생 명단, 행동 기록(빈도·시간·사후 기록)을 시트에 저장하고 불러와 화면과 그래프로 보여 주기 위해</td></tr>
+  <tr><td><code>https://www.googleapis.com/auth/userinfo.email</code></td><td>로그인한 계정의 이메일 주소</td><td>설정 화면에 현재 계정을 표시하고, 시트 연결 오류 때 어느 계정으로 접속했는지 안내하기 위해</td></tr>
+</table>
+<p>앱은 사용자가 연결한 시트 외의 다른 파일, 메일, 연락처, 캘린더에는 접근하지 않습니다.</p>
+
+<h2>3. 저장 위치와 보관</h2>
+<ul>
+  <li><b>기록 데이터</b>: 사용자의 구글 드라이브에 있는 기록용 시트에 저장됩니다. 보관과 삭제는 사용자가 직접 관리합니다.</li>
+  <li><b>앱 설정</b>: 연결한 시트의 ID와 사용자가 적은 교사 별명은 Google Apps Script의 사용자별 설정 저장소(User Properties)에 저장됩니다. 이 값은 해당 사용자 계정에만 묶여 있으며 제작자를 포함한 다른 사람은 볼 수 없습니다.</li>
+  <li>제작자는 별도의 데이터베이스나 서버를 운영하지 않으며, 사용자 데이터의 사본을 보관하지 않습니다.</li>
+</ul>
+
+<h2>4. 제3자 제공과 공유</h2>
+<p>제작자는 구글 사용자 데이터를 누구에게도 판매, 제공, 공유하지 않습니다. 광고나 마케팅, 신용 평가, 인공지능 모델 학습에 사용하지 않습니다.</p>
+<p>앱 화면의 그래프를 그리기 위해 사용자의 브라우저가 공개 라이브러리 Chart.js를 jsDelivr(cdn.jsdelivr.net)에서 내려받습니다. 이 과정에서 기록 데이터는 전송되지 않으며, 일반적인 웹 요청처럼 브라우저의 접속 정보(IP 주소 등)가 해당 서비스에 전달될 수 있습니다.</p>
+
+<h2>5. 학생 정보에 관하여</h2>
+<p>앱에 입력하는 학생 이름과 기록은 교사가 직접 입력하며, 교사 본인의 시트에만 저장됩니다. 학생 정보는 소속 학교와 교육청의 개인정보 관련 규정에 맞게 입력하고 관리해 주세요. 시트를 다른 사람과 공유할 때에도 같은 규정을 따라 주세요.</p>
+
+<h2>6. 데이터 삭제와 권한 철회</h2>
+<ul>
+  <li>앱 설정(⚙)의 <b>연결 해제</b>를 누르면 앱에 저장된 시트 연결 정보가 지워집니다.</li>
+  <li>기록 데이터는 구글 드라이브에서 해당 시트를 삭제하면 지워집니다.</li>
+  <li>앱의 접근 권한은 구글 계정 관리의 <a href="https://myaccount.google.com/connections">타사 앱 및 서비스</a>에서 언제든 철회할 수 있습니다.</li>
+</ul>
+
+<h2>7. 보안</h2>
+<p>앱과 구글 서비스 사이의 통신은 구글이 제공하는 암호화(HTTPS) 연결로 이루어집니다. 사용자의 시트는 구글 계정의 보안 설정과 공유 설정에 따라 보호됩니다.</p>
+
+<h2>8. 구글 API 서비스 사용자 데이터 정책 준수</h2>
+<p>이 앱이 구글 API에서 받은 정보를 사용하고 다른 앱으로 전송하는 방식은 제한적 사용(Limited Use) 요구사항을 포함한 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API 서비스 사용자 데이터 정책</a>을 따릅니다.</p>
+
+<h2>9. 방침의 변경</h2>
+<p>이 방침이 바뀌면 이 페이지에 변경 내용과 새 시행일을 알립니다.</p>
+
+<h2>10. 문의</h2>
+<p>제작 moonstory · <a href="mailto:4438moon@gmail.com">4438moon@gmail.com</a></p>
+
+<div class="en">
+  <h2>Privacy Policy (English)</h2>
+  <p class="meta">App: Eodiseona Han Julo (classroom log &amp; behavior recording app) · Effective December 6, 2026 · Developer: moonstory · Contact: <a href="mailto:4438moon@gmail.com">4438moon@gmail.com</a></p>
+
+  <h3>How the app runs</h3>
+  <p>The app is a Google Apps Script web app that runs <b>as the user who accesses it</b>. All data it reads and writes stays in the user's own Google account; it does not pass through any server or storage operated by the developer.</p>
+
+  <h3>Google user data accessed and why</h3>
+  <ul>
+    <li><code>https://www.googleapis.com/auth/spreadsheets</code> — to create, read and write <b>the single Google Sheet</b> that the user creates in the app or connects by pasting its URL. It is used to save and load the daily log, student roster and behavior records, and to display them on screen and in charts. The app does not open any other spreadsheet or file.</li>
+    <li><code>https://www.googleapis.com/auth/userinfo.email</code> — to show the signed-in account in the settings screen and to tell the user which account is in use when a sheet cannot be opened.</li>
+  </ul>
+
+  <h3>Storage and retention</h3>
+  <p>Records are stored only in the user's own Google Sheet in their Google Drive, and the user controls retention and deletion. The connected sheet ID and an optional teacher nickname are stored in Apps Script User Properties, which are tied to the user's account and are not visible to the developer or anyone else. The developer operates no database or server and keeps no copy of user data.</p>
+
+  <h3>Sharing</h3>
+  <p>The developer does not sell, transfer or share Google user data with anyone, and does not use it for advertising, marketing, credit assessment, or training AI/ML models. To draw charts, the user's browser downloads the open-source Chart.js library from jsDelivr (cdn.jsdelivr.net); no record data is sent in this request.</p>
+
+  <h3>Deletion and revoking access</h3>
+  <p>Users can remove the sheet connection with "Disconnect" in the app settings, delete their records by deleting the sheet in Google Drive, and revoke the app's access at any time at <a href="https://myaccount.google.com/connections">Google Account &gt; Third-party apps &amp; services</a>.</p>
+
+  <h3>Limited Use disclosure</h3>
+  <p>This app's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+  <h3>Changes and contact</h3>
+  <p>Changes to this policy will be posted on this page with a new effective date. Questions: <a href="mailto:4438moon@gmail.com">4438moon@gmail.com</a></p>
+</div>
+
+<footer>
+  <div>제작 moonstory · 문의 <a href="mailto:4438moon@gmail.com">4438moon@gmail.com</a></div>
+  <div style="margin-top:6px"><a href="/hanjullo/">앱 소개</a><a href="/">moonstorybook</a></div>
+</footer>
+</div>
+</body>
+</html>
