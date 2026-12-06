@@ -329,6 +329,16 @@ footer { background:#174b34; }
   .pz-class::after { right:auto; top:auto; left:calc(30% - 27px); bottom:-66px; }
   .pz-aware::before,.pz-aware::after { display:none !important; }
 }
+/* 꼭지를 긴 타원의 반쪽으로 */
+.pz-class::before,.pz-lecture::before,.pz-aware::before { display:none !important; }
+.pz-class::after,.pz-lecture::after,.pz-aware::after { border:2px solid #1a5430 !important; z-index:5; }
+.pz-class::after { width:30px; height:110px; right:-30px; left:auto; top:60px; bottom:auto; border-left:0 !important; border-radius:0 100% 100% 0 / 0 50% 50% 0 !important; }
+.pz-lecture::after { width:120px; height:30px; bottom:-30px; top:auto; left:calc(60% - 60px); right:auto; border-top:0 !important; border-radius:0 0 50% 50% / 0 0 100% 100% !important; }
+.pz-aware::after { width:30px; height:110px; left:-30px; right:auto; top:calc(50% - 55px); bottom:auto; border-right:0 !important; border-radius:100% 0 0 100% / 50% 0 0 50% !important; }
+@media(max-width:860px) {
+  .pz-class::after { width:120px; height:30px; right:auto; top:auto; left:calc(30% - 60px); bottom:-30px; border-left:2px solid #1a5430 !important; border-top:0 !important; border-radius:0 0 50% 50% / 0 0 100% 100% !important; }
+  .pz-lecture { padding-top:56px; } .pz-aware { padding-top:56px; }
+}
 /* 웹앱: 진녹색 큰 퍼즐 조각 (위로 볼록한 꼭지, 왼쪽은 오목한 홈) */
 .app.hanjullo { position:relative; background:#17562e !important; border:0; border-radius:28px; box-shadow:0 14px 30px rgba(16,62,36,.18); margin-top:76px; padding-left:clamp(56px,7vw,76px); }
 .app.hanjullo::before,.app.hanjullo::after { content:""; position:absolute; border-radius:50%; }
