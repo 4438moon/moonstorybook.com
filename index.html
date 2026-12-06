@@ -115,7 +115,7 @@
     /* 웹앱: 큰 펠트 칠판 + 핀으로 꽂은 안내문 (카드는 apps.json 에서 자동 생성) */
     .apps-board { position: relative; margin-top: 30px; border: 36px solid transparent; border-width: 36px 45px 43px; border-image: url('/assets/felt-board-big.webp') 72 90 86 90 / 36px 45px 43px round; background: url('/assets/felt-board-mid.webp') center / cover; background-clip: padding-box; padding: 4px 6px 34px; filter: drop-shadow(0 12px 16px rgba(67,24,106,.18)); }
     .board-title { margin: 0 0 22px; text-align: center; font-family: "Jua", sans-serif; font-size: clamp(28px, 3.4vw, 40px); color: #fbf6ea; text-shadow: 0 2px 0 rgba(0,0,0,.18); }
-    .apps-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 34px 24px; }
+    .apps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 34px; max-width: 900px; margin: 0 auto; }
     .app-card { position: relative; display: flex; flex-direction: column; min-width: 0; isolation: isolate; container-type: inline-size; background: var(--top) top / 100% auto no-repeat, var(--bot) bottom / 100% auto no-repeat; padding: 44px 24px 30px; color: #3b1760; transform: rotate(var(--tilt, -1.4deg)); transition: transform .25s; }
     .app-card::after { content: ""; position: absolute; left: 0; right: 0; top: calc((100cqw + 48px) * .2679 - 4px); bottom: calc((100cqw + 48px) * .2679 - 4px); z-index: -1; background: var(--mid) 0 0 / 100% auto repeat-y; }
     .app-card:nth-child(2n) { --tilt: 1.3deg; }
@@ -147,9 +147,9 @@
     .t-lilac { --top: url('/assets/felt-note-lilac-top.webp'); --mid: url('/assets/felt-note-lilac-mid.webp'); --bot: url('/assets/felt-note-lilac-bot.webp'); }
     .t-lavender, .t-cream { --top: url('/assets/felt-note-cream-top.webp'); --mid: url('/assets/felt-note-cream-mid.webp'); --bot: url('/assets/felt-note-cream-bot.webp'); }
     .t-lilac .feats li, .t-lavender .feats li, .t-cream .feats li { color: var(--purple); border-color: #b995e3; }
-    .app-new { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 14px; min-height: 0; padding: 14px 20px; background: none; border: 2.5px dashed rgba(251,246,234,.55); border-radius: 22px; transform: none; text-align: left; margin-right: 70px; }
+    .app-new { grid-column: span 2; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 0; padding: 14px 20px; background: none; border: 2.5px dashed rgba(251,246,234,.55); border-radius: 22px; transform: none; text-align: center; margin-right: 0; }
     .app-new::before, .app-new::after { display: none; }
-    .new-garden { width: 150px; height: auto; margin-right: 6px; transform-origin: 50% 100%; animation: bunny 3.4s ease-in-out infinite; }
+    .new-garden { width: 230px; height: auto; margin-right: 6px; transform-origin: 50% 100%; animation: bunny 3.4s ease-in-out infinite; }
     .app-new:hover { transform: none; }
     .app-new .new-title { margin: 0; font-family: 'Jua', sans-serif; font-size: 21px; color: #fbf6ea; }
     .app-new .new-sub { margin: 0; font-size: 15px; color: #cfe2da; }
@@ -166,7 +166,7 @@
     .apps-board ~ .en { margin: 8px auto 0; max-width: 46em; padding-top: 0; border: 0; text-align: center; font-size: 14px; line-height: 1.7; color: var(--body); }
     .apps-board ~ .en a { color: var(--purple); }
     @media (max-width: 1000px) { .apps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 620px) { .apps-board.style-block { border-image-width: 158px 175px 42px 42px; padding: 52px 22px 70px; } .apps-board.style-block::after { top: 157px; right: 174px; bottom: 41px; left: 41px; } .app-new { margin-right: 0; text-align: center; } .new-garden { width: 130px; margin: 0 auto; } .apps-board { border-width: 26px 30px 32px; border-image-width: 26px 30px 32px; padding: 0 0 64px; } .apps-grid { grid-template-columns: 1fr; gap: 38px; } .board-bunny { width: 56px; bottom: -22px; } }
+    @media (max-width: 620px) { .app-new { grid-column: auto; } .apps-board.style-block { border-image-width: 158px 175px 42px 42px; padding: 52px 22px 70px; } .apps-board.style-block::after { top: 157px; right: 174px; bottom: 41px; left: 41px; } .app-new { margin-right: 0; text-align: center; } .new-garden { width: 130px; margin: 0 auto; } .apps-board { border-width: 26px 30px 32px; border-image-width: 26px 30px 32px; padding: 0 0 64px; } .apps-grid { grid-template-columns: 1fr; gap: 38px; } .board-bunny { width: 56px; bottom: -22px; } }
 
     /* 연락하기 */
     .creds { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; }
