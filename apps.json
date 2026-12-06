@@ -2,7 +2,7 @@
   {
     "id": "hanjullo",
     "name": "어디서나 한 줄로",
-    "theme": "board",
+    "theme": "apricot",
     "desc": "링크 하나로, 나의 구글 시트에만 저장하는 학급 일지·행동 기록 앱",
     "feats": [
       "오늘 기록",
@@ -25,7 +25,7 @@
   {
     "id": "onebox",
     "name": "한 칸 한 걸음",
-    "theme": "purple",
+    "theme": "lime",
     "desc": "단일시도훈련(DTT) 기록과 추이를 내 구글 시트에 차곡차곡 남기는 교사용 웹앱",
     "feats": [
       "한 칸에 한 시도 기록",
