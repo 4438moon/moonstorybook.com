@@ -177,21 +177,29 @@
 
     /* Responsive */
     /* 하는 일: 퍼즐 배치 — 교실 운영은 크게, 나머지 둘은 오른쪽에 위아래로. 동그란 돌기로 조각이 맞물린 느낌 */
-    #work .cards { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-areas: "class lecture" "class aware"; gap: 8px; }
-    .pz-class { grid-area: class; }
-    .pz-lecture { grid-area: lecture; }
-    .pz-aware { grid-area: aware; }
-    .pz-class::after, .pz-lecture::after, .pz-aware::after { content: ""; position: absolute; z-index: 2; width: 38px; height: 38px; border-radius: 50%; }
-    .pz-class::after { background: #1f4b47; right: -24px; top: 26%; }
-    .pz-lecture::after { background: var(--primary); bottom: -24px; left: 42%; }
-    .pz-aware::after { background: var(--canvas-soft); left: -24px; top: 58%; }
-    .pz-lecture, .pz-aware { padding-left: 36px; }
+    #work .cards { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-areas: "class lecture" "class aware"; gap: 5px; }
+    .pz-class { grid-area: class; border-radius: 30px 44px 26px 48px / 36px 30px 44px 28px; }
+    .pz-lecture { grid-area: lecture; border-radius: 40px 30px 24px 34px / 30px 42px 26px 36px; padding-left: 52px; }
+    .pz-aware { grid-area: aware; border-radius: 26px 36px 46px 30px / 34px 26px 40px 44px; padding-left: 52px; padding-top: 40px; }
     .pz-lecture p { max-width: 360px; }
+    /* 퍼즐 돌기: ::before = 목, ::after = 머리 */
+    .pz-class::before, .pz-class::after, .pz-lecture::before, .pz-lecture::after, .pz-aware::before, .pz-aware::after { content: ""; position: absolute; z-index: 2; border-radius: 50%; background: var(--kc); }
+    .pz-class { --kc: #1f4b47; }
+    .pz-lecture { --kc: var(--primary); }
+    .pz-aware { --kc: var(--canvas-soft); }
+    .pz-class::before { width: 22px; height: 20px; right: -14px; top: calc(26% - 10px); border-radius: 6px; }
+    .pz-class::after { width: 42px; height: 42px; right: -42px; top: calc(26% - 21px); }
+    .pz-lecture::before { width: 20px; height: 22px; bottom: -14px; left: calc(46% - 10px); border-radius: 6px; }
+    .pz-lecture::after { width: 42px; height: 42px; bottom: -42px; left: calc(46% - 21px); }
+    .pz-aware::before { width: 22px; height: 20px; left: -14px; top: calc(60% - 10px); border-radius: 6px; }
+    .pz-aware::after { width: 42px; height: 42px; left: -42px; top: calc(60% - 21px); }
     @media (max-width: 860px) {
       #work .cards { grid-template-columns: minmax(0, 1fr); grid-template-areas: "class" "lecture" "aware"; }
-      .pz-class::after { right: auto; top: auto; bottom: -24px; left: 42%; }
-      .pz-aware::after { display: none; }
-      .pz-lecture, .pz-aware { padding-left: 20px; }
+      .pz-lecture { padding-left: 20px; padding-top: 40px; }
+      .pz-aware { padding-left: 20px; }
+      .pz-class::before { right: auto; top: auto; bottom: -14px; left: calc(46% - 10px); width: 20px; height: 22px; }
+      .pz-class::after { right: auto; top: auto; bottom: -42px; left: calc(46% - 21px); }
+      .pz-aware::before, .pz-aware::after { display: none; }
     }
     /* 하는 일: 주제별 3칸, 한 화면에 보이도록 여백 줄임 */
     #work { padding: clamp(48px, 6vw, 72px) 0; }
