@@ -146,8 +146,9 @@
     .t-lilac { background-image: url('/assets/felt-note-lilac.webp'); }
     .t-lavender, .t-cream { background-image: url('/assets/felt-note-cream.webp'); }
     .t-lilac .feats li, .t-lavender .feats li, .t-cream .feats li { color: var(--purple); border-color: #b995e3; }
-    .app-new { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 14px; min-height: 0; padding: 18px 20px 18px 74px; background: none; border: 2.5px dashed rgba(251,246,234,.55); border-radius: 22px; transform: none; text-align: left; margin-right: 70px; }
-    .app-new::before { left: 22px; top: 50%; margin: -26px 0 0; }
+    .app-new { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 14px; min-height: 0; padding: 14px 20px; background: none; border: 2.5px dashed rgba(251,246,234,.55); border-radius: 22px; transform: none; text-align: left; margin-right: 70px; }
+    .app-new::before { display: none; }
+    .new-garden { width: 150px; height: auto; margin-right: 6px; transform-origin: 50% 100%; animation: bunny 3.4s ease-in-out infinite; }
     .app-new:hover { transform: none; }
     .app-new .new-title { margin: 0; font-family: 'Jua', sans-serif; font-size: 21px; color: #fbf6ea; }
     .app-new .new-sub { margin: 0; font-size: 15px; color: #cfe2da; }
@@ -158,7 +159,7 @@
     .apps-board ~ .en { margin: 8px auto 0; max-width: 46em; padding-top: 0; border: 0; text-align: center; font-size: 14px; line-height: 1.7; color: var(--body); }
     .apps-board ~ .en a { color: var(--purple); }
     @media (max-width: 1000px) { .apps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 620px) { .app-new { margin-right: 0; padding-left: 70px; } .apps-board { border-width: 26px 30px 32px; border-image-width: 26px 30px 32px; padding: 0 0 30px; } .apps-grid { grid-template-columns: 1fr; gap: 38px; } .board-bunny { width: 56px; bottom: -22px; } }
+    @media (max-width: 620px) { .app-new { margin-right: 0; text-align: center; } .new-garden { width: 130px; margin: 0 auto; } .apps-board { border-width: 26px 30px 32px; border-image-width: 26px 30px 32px; padding: 0 0 64px; } .apps-grid { grid-template-columns: 1fr; gap: 38px; } .board-bunny { width: 56px; bottom: -22px; } }
 
     /* 연락하기 */
     .creds { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; }
@@ -290,7 +291,6 @@
           <p class="board-title">우리 교실 웹앱</p>
           <div class="apps-grid">
           <article class="app-card t-board" id="app-hanjullo">
-            <span class="app-tag">기록 앱</span>
             <h3 class="app-name">어디서나 한 줄로</h3>
             <p class="desc">링크 하나로, 나의 구글 시트에만 저장하는 학급 일지·행동 기록 앱</p>
             <ul class="feats"><li>오늘 기록</li><li>행동 기록(빈도·시간·사후)</li><li>학생별 변화 그래프</li></ul>
@@ -300,7 +300,6 @@
             </div>
           </article>
           <article class="app-card t-purple" id="app-onebox">
-            <span class="app-tag">기록 앱</span>
             <h3 class="app-name">한 칸 한 걸음</h3>
             <p class="desc">단일시도훈련(DTT) 기록과 추이를 내 구글 시트에 차곡차곡 남기는 교사용 웹앱</p>
             <ul class="feats"><li>한 칸에 한 시도 기록</li><li>정반응률 추이 그래프</li><li>장기·단기 목표 단계</li></ul>
@@ -310,7 +309,6 @@
             </div>
           </article>
           <article class="app-card t-lilac" id="app-math">
-            <span class="app-tag">수업 도구</span>
             <h3 class="app-name">연산 연습</h3>
             <p class="desc">저마다의 속도로 풀어 보는 연산 연습 웹앱</p>
             <div class="actions">
@@ -318,7 +316,6 @@
             </div>
           </article>
           <article class="app-card t-cream" id="app-diary">
-            <span class="app-tag">수업 활동</span>
             <h3 class="app-name">그림일기</h3>
             <p class="desc">그림과 한 문장으로 하루를 남기는 웹앱</p>
             <div class="actions">
@@ -326,6 +323,7 @@
             </div>
           </article>
           <div class="app-card app-new">
+            <img class="new-garden" src="/assets/felt-garden.webp" alt="" width="1000" height="416" loading="lazy">
             <p class="new-title">다음 웹앱이 자라는 중</p>
             <p class="new-sub">새 웹앱을 만들면 이 자리에 안내문이 붙어요.</p>
           </div>
