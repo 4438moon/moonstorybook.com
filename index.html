@@ -155,11 +155,16 @@
     .board-bunny { position: absolute; right: 3%; bottom: -30px; width: 74px; height: auto; transform-origin: 50% 100%; animation: bunny 2.8s ease-in-out infinite; cursor: pointer; filter: drop-shadow(0 4px 3px rgba(0,0,0,.25)); }
     .board-bunny:hover, .board-bunny.pop { animation: pop .9s ease-out, bunny 2.8s ease-in-out .9s infinite; }
     @keyframes bunny { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-5px) rotate(2deg); } }
+    /* 다른 모양: 청록 퍼즐 블록 (apps-board 에 style-block 을 더하면 적용) */
+    .apps-board.style-block { border: 0; border-image: url('/assets/felt-teal.webp') 450 500 120 120 fill / 225px 250px 60px 60px stretch; padding: 66px 44px 56px; filter: drop-shadow(0 10px 14px rgba(31,79,69,.22)); }
+    .style-block .board-title { margin-bottom: 26px; }
+    .style-block .board-bunny { bottom: -18px; right: 5%; }
+    .apps-board.style-block + .en { margin-top: 44px; }
     .apps-board + .en { margin-top: 30px; }
     .apps-board ~ .en { margin: 8px auto 0; max-width: 46em; padding-top: 0; border: 0; text-align: center; font-size: 14px; line-height: 1.7; color: var(--body); }
     .apps-board ~ .en a { color: var(--purple); }
     @media (max-width: 1000px) { .apps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 620px) { .app-new { margin-right: 0; text-align: center; } .new-garden { width: 130px; margin: 0 auto; } .apps-board { border-width: 26px 30px 32px; border-image-width: 26px 30px 32px; padding: 0 0 64px; } .apps-grid { grid-template-columns: 1fr; gap: 38px; } .board-bunny { width: 56px; bottom: -22px; } }
+    @media (max-width: 620px) { .apps-board.style-block { border-image-width: 158px 175px 42px 42px; padding: 52px 22px 70px; } .app-new { margin-right: 0; text-align: center; } .new-garden { width: 130px; margin: 0 auto; } .apps-board { border-width: 26px 30px 32px; border-image-width: 26px 30px 32px; padding: 0 0 64px; } .apps-grid { grid-template-columns: 1fr; gap: 38px; } .board-bunny { width: 56px; bottom: -22px; } }
 
     /* 연락하기 */
     .creds { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; }
