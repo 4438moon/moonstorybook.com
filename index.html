@@ -1,39 +1,343 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>moonstorybook · 교실 앱 이야기책</title>
-<meta name="description" content="특수교사 moonstory가 교실에서 쓰려고 만든 작은 웹앱 모음">
-<link rel="stylesheet" href="/assets/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>싹튼씨앗</title>
+  <meta name="description" content="싹튼씨앗 · 모두가 함께 배우는 교실을 설계하는 교사. 저마다의 속도로, 함께 자라는 교실">
+  <meta name="theme-color" content="#fdfcff">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <style>
+    :root {
+      /* 연보라 팔레트 — 검정 없이 보라 계열로만 */
+      --primary: #6c58d1;        /* 버튼·강조 보라 */
+      --primary-hover: #5b48bf;
+      --lavender: #b9aef0;       /* 연보라 */
+      --lavender-soft: #e9e4fc;  /* 아주 옅은 연보라 (연락 영역) */
+      --on-primary: #ffffff;
+      --ink: #2f2654;            /* 제목 글씨: 짙은 보라 */
+      --ink-mid: #463d6e;
+      --body: #615a80;           /* 본문 글씨 */
+      --body-mid: #8f88ad;
+      --mute: #d4cdee;           /* 구분선 */
+      --canvas: #fdfcff;
+      --canvas-soft: #f4f1fd;
+      --gutter: clamp(16px, 5vw, 32px);
+      /* 파트(앱)별 색 — 어디서나 한 줄로: 진한 청록 칠판 */
+      --hj: #0b5e5b; --hj-hover: #084a48; --hj-board: #1b4440; --hj-wood: #7a4f2c; --chalk: #f1f5ef; --chalk-y: #f3e6a0;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, Inter, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-size: 18px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── 줄바꿈 규칙: 단어 중간에서 끊지 않고, 의미 단위(.nw)로만 넘기기 ── */
+    body { word-break: keep-all; overflow-wrap: break-word; line-break: strict; }
+    h1, h2, h3, .lead { text-wrap: balance; }
+    p, li { text-wrap: pretty; }
+    .nw { display: inline-block; }          /* 이 묶음은 한 줄에 함께 */
+
+    a { color: inherit; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 var(--gutter); }
+
+    /* Nav */
+    .nav { position: sticky; top: 0; z-index: 10; background: rgba(253, 252, 255, 0.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--mute); }
+    .nav .container { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 12px; }
+    .wordmark { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 19px; letter-spacing: -0.01em; white-space: nowrap; }
+    .wordmark svg { width: 30px; height: 30px; flex: none; }
+    .nav-links { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border-radius: 12px; text-decoration: none; font-size: 16px; color: var(--ink); }
+    .nav-links a:hover { background: var(--canvas-soft); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 48px; padding: 12px 24px; border-radius: 12px; border: 1px solid transparent;
+      font: inherit; font-size: 18px; font-weight: 600; line-height: 1.3; text-decoration: none; white-space: nowrap;
+      transition: background .15s, transform .15s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--primary); color: var(--on-primary); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-tertiary { background: var(--canvas); color: var(--primary); border-color: var(--lavender); }
+    .btn-tertiary:hover { background: var(--canvas-soft); }
+    .nav .btn { min-height: 40px; padding: 8px 16px; font-size: 15px; }
+
+    .eyebrow { margin: 0 0 16px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; color: var(--primary); }
+
+    /* Hero */
+    .hero { padding: clamp(48px, 9vw, 104px) 0 clamp(56px, 9vw, 112px); }
+    .hero .container { display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; gap: 48px; }
+    .hero .badge { display: inline-block; background: var(--canvas-soft); border-radius: 9999px; padding: 6px 14px; font-size: 15px; color: var(--ink-mid); margin-bottom: 20px; }
+    .hero .name { margin: 0 0 6px; font-size: 18px; font-weight: 700; }
+    .hero h1 { margin: 0; font-size: clamp(36px, 6.4vw, 60px); font-weight: 600; line-height: 1.18; letter-spacing: -0.02em; }
+    .hero h1 em { font-style: normal; color: var(--primary); }
+    .hero .lead { margin: 24px 0 0; font-size: clamp(18px, 2.4vw, 20px); color: var(--body); line-height: 1.6; }
+    .hero .actions { margin-top: 36px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-art { background: var(--canvas-soft); border-radius: 12px; aspect-ratio: 1 / 1; display: grid; place-items: center; overflow: hidden; }
+    .hero-art svg { width: 78%; height: auto; }
+    .hero-art .sway { transform-origin: 160px 220px; animation: sway 5s ease-in-out infinite; }
+    @keyframes sway { 0%,100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+    @media (prefers-reduced-motion: reduce) { .hero-art .sway { animation: none; } html { scroll-behavior: auto; } }
+
+    /* Sections */
+    section { padding: clamp(64px, 9vw, 104px) 0; }
+    .band-cream { background: var(--canvas-soft); }
+    .section-head { max-width: 720px; margin: 0 0 clamp(32px, 5vw, 48px); }
+    h2 { margin: 0; font-size: clamp(28px, 4.6vw, 44px); font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; }
+
+    /* About */
+    .about { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .about-body p { margin: 0 0 20px; font-size: clamp(18px, 2.2vw, 20px); color: var(--body); line-height: 1.8; }
+    .about-body p.key { color: var(--ink); font-weight: 600; margin: 0; padding-left: 16px; border-left: 3px solid var(--primary); }
+
+    /* Cards */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .card { background: var(--canvas-soft); border-radius: 12px; padding: clamp(24px, 3.5vw, 32px); }
+    .card.dark { background: var(--primary); color: var(--on-primary); }
+    .card .icon { width: 52px; height: 52px; border-radius: 9999px; background: var(--canvas); display: grid; place-items: center; font-size: 26px; margin-bottom: 18px; }
+    .card.dark .icon { background: rgba(255, 255, 255, 0.22); }
+    .card.dark p { color: #ece8ff; }
+    .card h3 { margin: 0 0 14px; font-size: clamp(20px, 2.6vw, 24px); font-weight: 600; line-height: 1.35; letter-spacing: -0.02em; }
+    .card ul { list-style: none; margin: 0; padding: 0; }
+    .card li { padding: 12px 0; border-top: 1px solid var(--mute); font-size: 17px; color: var(--ink-mid); }
+    .card li:first-child { border-top: 0; padding-top: 2px; }
+    .card li small { display: block; margin-top: 2px; font-size: 15px; color: var(--body); }
+    .card p { margin: 0; font-size: 17px; color: var(--mute); line-height: 1.7; }
+
+    /* Credentials */
+    .creds { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .creds li { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 14px 6px 8px; border: 1px solid var(--lavender); border-radius: 9999px; background: var(--canvas); font-size: 15px; font-weight: 600; color: var(--ink-mid); white-space: nowrap; }
+    .creds li svg { flex: none; }
+    .creds li small { font-size: 13px; font-weight: 500; color: var(--body-mid); }
+
+    /* Contact */
+    .contact { background: var(--lavender-soft); color: var(--ink); }
+    .contact .inner { display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; }
+    .contact .note { margin: 16px 0 0; color: var(--body); font-size: 17px; }
+    .contact .btn { font-size: 17px; max-width: 100%; }
+
+    footer { background: var(--lavender-soft); color: var(--body); border-top: 1px solid var(--mute); font-size: 14px; }
+    footer .container { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 28px; padding-bottom: 28px; flex-wrap: wrap; }
+    footer .wordmark { color: var(--ink); font-size: 16px; }
+    footer .wordmark svg { width: 24px; height: 24px; }
+
+    /* Apps */
+    .app { background: var(--canvas); border: 1px solid var(--lavender); border-radius: 12px; padding: clamp(24px, 3.5vw, 36px); max-width: 860px; }
+    .app h3 { margin: 0 0 10px; font-size: clamp(22px, 2.8vw, 28px); font-weight: 600; letter-spacing: -0.02em; }
+    .app .desc { margin: 0 0 18px; font-size: clamp(17px, 2.2vw, 19px); color: var(--body); line-height: 1.7; }
+    .app .feats { list-style: none; margin: 0 0 24px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .app .feats li { background: var(--canvas-soft); border-radius: 9999px; padding: 6px 14px; font-size: 15px; color: var(--ink-mid); }
+    .app .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .app .en { margin: 24px 0 0; padding-top: 18px; border-top: 1px solid var(--mute); font-size: 15px; color: var(--body); line-height: 1.7; }
+    .card li a { color: var(--primary); font-weight: 600; }
+    /* 앱별 색 적용 — 어디서나 한 줄로: 칠판 */
+    .app.hanjullo { background: radial-gradient(ellipse at 25% 15%, rgba(255,255,255,.07), transparent 55%), radial-gradient(ellipse at 80% 85%, rgba(0,0,0,.22), transparent 60%), var(--hj-board); border: 14px solid var(--hj-wood); border-radius: 8px; box-shadow: inset 0 0 0 2px #5b391e, inset 0 0 40px rgba(0,0,0,.35), 0 14px 30px rgba(47,38,84,.18); color: var(--chalk); }
+    .app.hanjullo h3 { font-family: "Nanum Pen Script", "Pretendard Variable", cursive; font-weight: 400; font-size: clamp(36px, 5vw, 46px); line-height: 1.1; color: var(--chalk); text-shadow: 0 0 1px rgba(255,255,255,.5); }
+    .app.hanjullo .desc { color: #c6d8d2; }
+    .app.hanjullo .feats li { background: transparent; border: 1px dashed rgba(241,245,239,.5); color: var(--chalk-y); }
+    .app.hanjullo .btn-primary { background: var(--chalk); color: #123532; }
+    .app.hanjullo .btn-primary:hover { background: #ffffff; }
+    .app.hanjullo .btn-tertiary { background: transparent; color: var(--chalk); border-color: rgba(241,245,239,.7); }
+    .app.hanjullo .btn-tertiary:hover { background: rgba(255,255,255,.08); }
+    .app.hanjullo .en { color: #c6d8d2; border-top: 1px dashed rgba(241,245,239,.3); }
+    .app.hanjullo .en b { color: var(--chalk); }
+    .app.hanjullo .en a { color: var(--chalk-y); }
+    .card li a.hanjullo { color: var(--hj); }
+    @media (max-width: 600px) { .app.hanjullo { border-width: 9px; } }
+    footer .links a { margin-left: 16px; text-decoration: none; }
+    footer .links a:hover { text-decoration: underline; }
+
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero .container { grid-template-columns: 1fr; gap: 36px; }
+      .hero-art { max-width: 360px; width: 100%; aspect-ratio: 4 / 3; }
+      .about { grid-template-columns: 1fr; gap: 24px; }
+    }
+    @media (max-width: 767px) {
+      .nav-links { display: none; }
+      .cards { grid-template-columns: 1fr; }
+      .hero .actions .btn { flex: 1 1 100%; }
+      .contact .btn { width: 100%; }
+      .app .actions .btn { flex: 1 1 100%; }
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
-<header class="top">
-  <a class="brand" href="/">moonstorybook</a>
-  <nav><a href="/hanjullo/">어디서나 한 줄로</a></nav>
-</header>
 
-<h1>교실 앱 이야기책</h1>
-<p class="lead">moonstory가 교실에서 직접 쓰려고 만든 작은 웹앱들을 한 권의 이야기책처럼 모아 둡니다.</p>
+  <nav class="nav" aria-label="주요 메뉴">
+    <div class="container">
+      <a class="wordmark" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#7d6ae0"/><ellipse cx="32" cy="48" rx="14" ry="7" fill="#5b48bf"/><path d="M32 46 V30" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" fill="none"/><path d="M32 33 C32 23 24 18 15 19 C15 28 22 34 32 33 Z" fill="#d9d2fa"/><path d="M32 29 C32 19 40 13 50 14 C50 24 42 30 32 29 Z" fill="#ffffff"/></svg>싹튼씨앗</a>
+      <ul class="nav-links">
+        <li><a href="#about">교육 철학</a></li>
+        <li><a href="#work">하는 일</a></li>
+        <li><a href="#apps">웹앱</a></li>
+      </ul>
+      <a class="btn btn-primary" href="#contact">연락하기</a>
+    </div>
+  </nav>
 
-<h2>앱 목록</h2>
-<div class="card">
-  <h3 style="margin-top:0">어디서나 한 줄로</h3>
-  <p>링크 하나로, 나의 구글 시트에만 저장하는 학급 일지·행동 기록 앱</p>
-  <a class="btn" href="/hanjullo/">앱 소개 보기</a>
-  <a class="btn ghost" href="/hanjullo/privacy/">개인정보처리방침</a>
-</div>
+  <header class="hero" id="top">
+    <div class="container">
+      <div>
+        <p class="name">싹튼씨앗</p>
+        <span class="badge"><span class="nw">모두가 함께 배우는 교실을</span> <span class="nw">설계하는 교사</span></span>
+        <h1><span class="nw">저마다의 속도로,</span><br><span class="nw"><em>함께</em> 자라는 교실</span></h1>
+        <p class="lead"><span class="nw">싹튼씨앗은</span> <span class="nw">모두가 함께</span> <span class="nw">커가는 교실을 꿈꿉니다.</span></p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#work">하는 일 보기</a>
+          <a class="btn btn-tertiary" href="#contact">이야기 나누기</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 320 280">
+          <!-- 서로 다른 높이로 자라는 싹들 -->
+          <ellipse cx="160" cy="236" rx="140" ry="22" fill="#e3ddf9"/>
+          <g>
+            <path d="M70 232 V200" stroke="#a597e6" stroke-width="5" stroke-linecap="round"/>
+            <path d="M70 206 C70 194 62 188 50 189 C50 200 58 207 70 206 Z" fill="#d4cdf7"/>
+            <path d="M70 202 C70 190 78 184 90 185 C90 196 82 203 70 202 Z" fill="#a597e6"/>
+          </g>
+          <g class="sway">
+            <path d="M160 232 V128" stroke="#8d7de0" stroke-width="7" stroke-linecap="round"/>
+            <path d="M160 160 C160 130 140 116 108 118 C108 146 130 162 160 160 Z" fill="#b9aef0"/>
+            <path d="M160 140 C160 108 182 92 216 94 C216 124 192 142 160 140 Z" fill="#6c58d1"/>
+          </g>
+          <g>
+            <path d="M250 232 V176" stroke="#a597e6" stroke-width="5" stroke-linecap="round"/>
+            <path d="M250 190 C250 174 240 166 224 167 C224 182 234 191 250 190 Z" fill="#d4cdf7"/>
+            <path d="M250 182 C250 166 261 158 278 159 C278 174 267 183 250 182 Z" fill="#a597e6"/>
+          </g>
+          <circle cx="160" cy="246" r="9" fill="#6c58d1"/>
+          <circle cx="70" cy="244" r="6" fill="#b9aef0"/>
+          <circle cx="250" cy="244" r="7" fill="#b9aef0"/>
+        </svg>
+      </div>
+    </div>
+  </header>
 
-<div class="en">
-  <h2>About</h2>
-  <p>moonstorybook is a small collection of classroom web apps made by moonstory, a special education teacher in Korea. Each app is introduced on its own page together with its privacy policy.</p>
-  <p><a href="/hanjullo/">Eodiseona Han Julo (Classroom log &amp; behavior recording app)</a> · <a href="/hanjullo/privacy/">Privacy Policy</a></p>
-</div>
+  <main>
+    <section class="band-cream" id="about">
+      <div class="container about">
+        <div>
+          <p class="eyebrow">교육 철학</p>
+          <h2><span class="nw">저마다의 속도로,</span><br><span class="nw">함께 자라는 교실</span></h2>
+        </div>
+        <div class="about-body">
+          <p><span class="nw">아이들은 모두</span> <span class="nw">다른 속도로 자랍니다.</span></p>
+          <p><span class="nw">빨리 자라는 싹도,</span> <span class="nw">천천히 자라는 싹도</span><br><span class="nw">저마다의 때가 있습니다.</span></p>
+          <p class="key"><span class="nw">싹튼씨앗은</span> <span class="nw">한 아이도 빠짐없이,</span><br><span class="nw">모두 함께</span> <span class="nw">커가는 교실을 꿈꿉니다.</span></p>
+        </div>
+      </div>
+    </section>
 
-<footer>
-  <div>제작 moonstory · 문의 <a href="mailto:4438moon@gmail.com">4438moon@gmail.com</a></div>
-</footer>
-</div>
+    <section id="work">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">하는 일</p>
+          <h2><span class="nw">교실에서</span> <span class="nw">이런 일을 합니다</span></h2>
+        </div>
+      </div>
+      <div class="container">
+        <div class="cards">
+          <article class="card">
+            <div class="icon" aria-hidden="true">🌱</div>
+            <h3><span class="nw">아이에게 맞는</span> <span class="nw">도구를 만듭니다</span></h3>
+            <ul>
+              <li>연산 연습 웹앱</li>
+              <li>그림일기 웹앱</li>
+              <li><span class="nw">장애인식개선 탐험 게임</span> <span class="nw">‘같이 가는 길’</span></li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">🧩</div>
+            <h3><span class="nw">행동을 이해하고</span> <span class="nw">함께 지원합니다</span></h3>
+            <ul>
+              <li>문제행동 기록 앱</li>
+              <li>행동중재계획 작성 웹앱</li>
+              <li><a class="hanjullo" href="/hanjullo/">어디서나 한 줄로</a><small><span class="nw">학급 일지·행동 기록 웹앱</span></small></li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">🌿</div>
+            <h3><span class="nw">아이가 주인공인</span> <span class="nw">수업을 엽니다</span></h3>
+            <ul>
+              <li>감정 표현 수업</li>
+              <li>에코아티스트 활동</li>
+              <li>TEACCH<small><span class="nw">아이가 스스로 할 수 있도록</span> <span class="nw">돕는 구조화된 수업</span></small></li>
+            </ul>
+          </article>
+          <article class="card dark">
+            <div class="icon" aria-hidden="true">🌳</div>
+            <h3>경험을 나눕니다</h3>
+            <p><span class="nw">강의와 연수로</span> <span class="nw">교실에서 쌓은</span> <span class="nw">경험을 나눕니다.</span></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-cream" id="apps">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">웹앱</p>
+          <h2><span class="nw">교실에서 직접 쓰려고</span> <span class="nw">만든 웹앱</span></h2>
+        </div>
+        <article class="app hanjullo">
+          <h3>어디서나 한 줄로</h3>
+          <p class="desc"><span class="nw">링크 하나로,</span> <span class="nw">나의 구글 시트에만 저장하는</span> <span class="nw">학급 일지·행동 기록 앱</span></p>
+          <ul class="feats">
+            <li>오늘 기록</li>
+            <li>행동 기록(빈도·시간·사후)</li>
+            <li>학생별 변화 그래프</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-primary" href="/hanjullo/">앱 소개 보기</a>
+            <a class="btn btn-tertiary" href="/hanjullo/privacy/">개인정보처리방침</a>
+          </div>
+          <p class="en" lang="en"><b>Eodiseona Han Julo</b> is a classroom log and behavior recording web app for teachers. All records are saved only to the teacher's own Google Sheet. <a href="/hanjullo/">About the app</a> · <a href="/hanjullo/privacy/">Privacy Policy</a></p>
+        </article>
+      </div>
+    </section>
+
+
+    <section class="contact" id="contact">
+      <div class="container inner">
+        <div>
+          <p class="eyebrow">연락 방법</p>
+          <h2><span class="nw">함께 이야기</span> <span class="nw">나누고 싶으시다면</span></h2>
+          <p class="note"><span class="nw">강의 문의도</span> <span class="nw">이메일로 받습니다.</span></p>
+          <ul class="creds" aria-label="자격">
+            <li><svg width="20" height="20" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#6c58d1"/><path d="M13 20.5l4.5 4.5L27 15.5" stroke="#fffefb" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>특수교사</li>
+            <li><svg width="20" height="20" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#6c58d1"/><path d="M13 20.5l4.5 4.5L27 15.5" stroke="#fffefb" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>전문상담교사</li>
+            <li><svg width="20" height="20" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#6c58d1"/><path d="M13 20.5l4.5 4.5L27 15.5" stroke="#fffefb" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>행동분석전문가 <small>QBA · KBA</small></li>
+          </ul>
+        </div>
+        <a class="btn btn-primary" href="mailto:4438moon@gmail.com">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          4438moon@gmail.com
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span class="wordmark"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#7d6ae0"/><ellipse cx="32" cy="48" rx="14" ry="7" fill="#5b48bf"/><path d="M32 46 V30" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" fill="none"/><path d="M32 33 C32 23 24 18 15 19 C15 28 22 34 32 33 Z" fill="#d9d2fa"/><path d="M32 29 C32 19 40 13 50 14 C50 24 42 30 32 29 Z" fill="#ffffff"/></svg>싹튼씨앗</span>
+      <span><span class="nw">저마다의 속도로,</span> <span class="nw">함께 자라는 교실</span></span>
+      <span class="links"><a href="/hanjullo/">어디서나 한 줄로</a><a href="/hanjullo/privacy/">개인정보처리방침</a></span>
+    </div>
+  </footer>
+
 </body>
 </html>
