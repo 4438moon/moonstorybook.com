@@ -1,0 +1,64 @@
+[
+  {
+    "id": "hanjullo",
+    "name": "어디서나 한 줄로",
+    "theme": "yellow",
+    "desc": "링크 하나로, 나의 구글 시트에만 저장하는 학급 일지·행동 기록 앱",
+    "feats": [
+      "오늘 기록",
+      "행동 기록(빈도·시간·사후)",
+      "학생별 변화 그래프"
+    ],
+    "links": [
+      {
+        "label": "앱 소개 보기",
+        "href": "/hanjullo/",
+        "primary": true
+      },
+      {
+        "label": "개인정보처리방침",
+        "href": "/hanjullo/privacy/"
+      }
+    ],
+    "en": "<b>Eodiseona Han Julo</b> is a classroom log and behavior recording web app for teachers. All records are saved only to the teacher's own Google Sheet. <a href=\"/hanjullo/\">About the app</a> · <a href=\"/hanjullo/privacy/\">Privacy Policy</a>"
+  },
+  {
+    "id": "onebox",
+    "name": "한 칸 한 걸음",
+    "theme": "lime",
+    "desc": "단일시도훈련(DTT) 기록과 추이를 내 구글 시트에 차곡차곡 남기는 교사용 웹앱",
+    "feats": [
+      "한 칸에 한 시도 기록",
+      "정반응률 추이 그래프",
+      "장기·단기 목표 단계"
+    ],
+    "links": [
+      {
+        "label": "앱 소개 보기",
+        "href": "/onebox/",
+        "primary": true
+      },
+      {
+        "label": "개인정보처리방침",
+        "href": "/onebox/privacy/"
+      }
+    ],
+    "en": "<b>One Box, One Step</b> is a discrete trial training (DTT) recording web app for teachers. All records are saved only to the teacher's own Google Sheet. <a href=\"/onebox/\">About the app</a> · <a href=\"/onebox/privacy/\">Privacy Policy</a>"
+  },
+  {
+    "id": "math",
+    "name": "연산 연습",
+    "theme": "lilac",
+    "desc": "저마다의 속도로 풀어 보는 연산 연습 웹앱",
+    "feats": [],
+    "links": []
+  },
+  {
+    "id": "diary",
+    "name": "그림일기",
+    "theme": "cream",
+    "desc": "그림과 한 문장으로 하루를 남기는 웹앱",
+    "feats": [],
+    "links": []
+  }
+]
