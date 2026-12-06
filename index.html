@@ -22,12 +22,12 @@
       --leaf-deep: #4f8a22;
       --teal: #1f4f45;
       --body: #4c3e5a;
-      --felt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .2  0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      --felt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42  0 0 0 0 .3  0 0 0 0 .3  0 0 0 .2 -.02'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='turbulence' baseFrequency='.012 .09' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .35 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55  0 0 0 0 .4  0 0 0 0 .6  0 0 0 .16 -.02'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
       --wrap: 1100px;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { margin: 0; font-family: "Pretendard Variable", Pretendard, system-ui, sans-serif; color: var(--body); background: var(--felt), var(--cream); line-height: 1.7; word-break: keep-all; -webkit-font-smoothing: antialiased; }
+    body { margin: 0; font-family: "Pretendard Variable", Pretendard, system-ui, sans-serif; color: var(--body); background: url('/assets/felt-bg.webp') 0 0 / 384px repeat, var(--cream); line-height: 1.7; word-break: keep-all; -webkit-font-smoothing: antialiased; }
     img { max-width: 100%; display: block; }
     a { color: inherit; }
     .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
@@ -46,8 +46,20 @@
     .menu a:hover { background: rgba(255,255,255,.6); }
 
     /* 첫 화면: 펠트 숲 */
-    .hero { position: relative; margin-top: -70px; height: clamp(330px, 33.33vw, 724px); background: url('/assets/felt-forest.webp') center bottom / cover no-repeat; display: flex; justify-content: center; }
-    .hero h1 { margin: 0; padding-top: max(104px, 10.5vw); text-align: center; color: var(--purple-ink); font-size: clamp(34px, 4.6vw, 64px); line-height: 1.22; text-shadow: 0 2px 0 #fff, 0 0 18px rgba(255,255,255,.85); }
+    .hero { position: relative; margin-top: -70px; height: max(330px, 33.33vw); overflow: hidden; background: url('/assets/felt-forest.webp') center bottom / cover no-repeat; display: flex; justify-content: center; }
+    .hero h1 { margin: 0; padding-top: max(92px, 8.6vw); text-align: center; color: var(--purple-ink); font-size: clamp(34px, 4.6vw, 64px); line-height: 1.22; text-shadow: 0 2px 0 #fff, 0 0 18px rgba(255,255,255,.85); }
+
+    /* 움직이는 새싹 */
+    .hero h1 { position: relative; z-index: 2; }
+    .stage { position: absolute; left: 50%; bottom: 0; height: 100%; aspect-ratio: 3 / 1; min-width: 100%; transform: translateX(-50%); }
+    .sprout { position: absolute; left: 44.107%; top: 54.282%; width: 13.444%; height: auto; transform-origin: 40.4% 98.4%; animation: sway 3.2s ease-in-out infinite; cursor: pointer; }
+    .sprout:hover, .sprout.pop { animation: pop .9s ease-out, sway 3.2s ease-in-out .9s infinite; }
+    @keyframes sway { 0%,100% { transform: rotate(-1.6deg) scale(1.05); } 50% { transform: rotate(1.6deg) scale(1.05); } }
+    @keyframes pop { 0% { transform: scale(1.05); } 35% { transform: scale(1.22) rotate(-3deg); } 60% { transform: scale(1.1) rotate(2deg); } 80% { transform: scale(1.16) rotate(-1deg); } 100% { transform: rotate(-1.6deg) scale(1.05); } }
+    .label svg.sway { transform-origin: 50% 92%; animation: leaf 2.6s ease-in-out infinite; cursor: pointer; }
+    .label svg.sway:hover, .label svg.sway.pop { animation: leafpop .8s ease-out, leaf 2.6s ease-in-out .8s infinite; }
+    @keyframes leaf { 0%,100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+    @keyframes leafpop { 0% { transform: scale(1); } 40% { transform: scale(1.35) rotate(-10deg); } 70% { transform: scale(.95) rotate(6deg); } 100% { transform: rotate(-7deg); } }
 
     /* 줄 소개 공통: 아이콘 | 세로선 | 글 */
     section { padding: 34px 0; }
@@ -88,7 +100,8 @@
 
     /* 웹앱 */
     .chalk { position: relative; display: block; width: min(460px, 40vw); aspect-ratio: 1200 / 539; background: url('/assets/felt-chalk.webp') center / contain no-repeat; text-decoration: none; transition: transform .2s; }
-    .chalk:hover { transform: translateY(-3px) rotate(-.6deg); }
+    .chalk:hover, .chalk:focus-visible, .chalk.pop { animation: chalkwob .9s ease-in-out; transform: translateY(-8px) rotate(-1.5deg) scale(1.03); }
+    @keyframes chalkwob { 0% { transform: none; } 25% { transform: translateY(-12px) rotate(-3.5deg) scale(1.05); } 50% { transform: translateY(-6px) rotate(2.5deg) scale(1.04); } 75% { transform: translateY(-10px) rotate(-2deg) scale(1.04); } 100% { transform: translateY(-8px) rotate(-1.5deg) scale(1.03); } }
     .chalk span { position: absolute; left: 0; right: 0; top: 17%; text-align: center; font-family: "Jua", sans-serif; color: #fbf6ea; font-size: clamp(22px, 2.9vw, 36px); text-shadow: 0 2px 0 rgba(0,0,0,.18); }
     .app { position: relative; margin-top: 34px; aspect-ratio: 1600 / 742; background: url('/assets/felt-teal.webp') center / 100% 100% no-repeat; padding: 9.5% 10% 5% 6%; color: #e5f1ec; container-type: inline-size; }
     .app h3 { margin: 0 0 6px; font-size: clamp(28px, 3.6cqw, 42px); color: #fff; }
@@ -142,7 +155,7 @@
       .ask { align-items: flex-start; }
       footer { padding-top: 9vw; }
     }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .chalk, .pill { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .chalk, .pill { transition: none; } .sprout, .label svg.sway, .chalk { animation: none !important; } }
   </style>
 </head>
 <body>
@@ -160,12 +173,13 @@
 
   <header class="hero" id="top">
     <h1><span class="nw">저마다의 속도로,</span><br><span class="nw">함께 자라는 교실</span></h1>
+    <div class="stage" aria-hidden="true"><img class="sprout" src="/assets/felt-sprout.webp" alt="" width="292" height="243"></div>
   </header>
 
   <main>
     <section id="about">
       <div class="wrap row">
-        <h2 class="label"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44V27" stroke="#4f8a22" stroke-width="5" stroke-linecap="round"/><path d="M24 29C24 16 15 9 5 11c-1 11 7 19 19 18Z" fill="#8cc63f"/><path d="M24 29c0-13 9-20 19-18 1 11-7 19-19 18Z" fill="#9fd24e"/></svg>교육 철학</h2>
+        <h2 class="label"><svg class="sway" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44V27" stroke="#4f8a22" stroke-width="5" stroke-linecap="round"/><path d="M24 29C24 16 15 9 5 11c-1 11 7 19 19 18Z" fill="#8cc63f"/><path d="M24 29c0-13 9-20 19-18 1 11-7 19-19 18Z" fill="#9fd24e"/></svg>교육 철학</h2>
         <span class="bar" aria-hidden="true"></span>
         <p class="text"><span class="nw">모든 학생이 저마다의 속도와 방식으로</span> <span class="nw">배우고 성장할 수 있도록,</span><br><span class="nw">존중과 배려가 있는</span> <span class="nw">포용적 교육을 지향합니다.</span></p>
         <img class="garden" src="/assets/felt-garden.webp" alt="서로 다른 꽃과 새싹이 함께 자라는 펠트 꽃밭" width="1000" height="416">
@@ -274,5 +288,10 @@
       </div>
     </div>
   </footer>
+  <script>
+    document.querySelectorAll('.sprout, .label svg.sway').forEach(function (el) {
+      el.addEventListener('click', function () { el.classList.remove('pop'); void el.getBoundingClientRect(); el.classList.add('pop'); setTimeout(function () { el.classList.remove('pop'); }, 900); });
+    });
+  </script>
 </body>
 </html>
