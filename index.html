@@ -153,11 +153,19 @@
     .app.hanjullo .en b { color: var(--chalk); }
     .app.hanjullo .en a { color: var(--chalk-y); }
     .card li a.hanjullo { color: var(--hj); }
-    /* 하는 일: 행동 지원 카드는 진한 청록 칠판색 */
+    /* 하는 일: 주제별 묶음(소제목 + 꼬리표) */
+    .card .grp { margin-top: 14px; }
+    .card .grp-name { margin: 0 0 8px; font-size: 14px; font-weight: 700; color: var(--primary); line-height: 1.4; }
+    .card ul.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .card ul.chips li { padding: 5px 12px; border: 0; border-radius: 9999px; background: var(--canvas); font-size: 15px; line-height: 1.4; }
+    .card ul.chips li:first-child { padding-top: 5px; }
+    .card.teal .grp-name { color: var(--chalk-y); }
+    .card.teal ul.chips li { background: rgba(255,255,255,.1); }
+    /* 하는 일: 장애인식개선교육 카드는 진한 청록 칠판색 */
     .card.teal { background: radial-gradient(ellipse at 25% 15%, rgba(255,255,255,.07), transparent 55%), var(--hj-board); color: var(--chalk); }
     .card.teal .icon { background: rgba(255,255,255,.16); }
     .card.teal h3 { color: var(--chalk); }
-    .card.teal li { color: #dce8e3; border-top-color: rgba(241,245,239,.25); }
+    .card.teal li { color: #e8f0ec; }
     .card.teal li small { color: #b5ccc5; }
     .card.teal li a.hanjullo { color: var(--chalk-y); }
     @media (max-width: 600px) { .app.hanjullo { border-width: 9px; } }
@@ -167,7 +175,7 @@
     :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 
     /* Responsive */
-    /* 하는 일: 넓은 화면에서 한 줄 3칸, 한 화면에 보이도록 여백 줄임 */
+    /* 하는 일: 주제별 3칸, 한 화면에 보이도록 여백 줄임 */
     #work { padding: clamp(48px, 6vw, 72px) 0; }
     #work .section-head { margin-bottom: 28px; }
     @media (max-width: 860px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -263,30 +271,48 @@
       <div class="container">
         <div class="cards">
           <article class="card">
-            <div class="icon" aria-hidden="true">🌿</div>
-            <h3><span class="nw">아이가 주인공인 수업을 열고,</span> <span class="nw">맞는 도구를 만듭니다</span></h3>
-            <ul>
-              <li>감정 표현 수업</li>
-              <li>에코아티스트 활동</li>
-              <li>TEACCH<small><span class="nw">아이가 스스로 할 수 있도록</span> <span class="nw">돕는 구조화된 수업</span></small></li>
-              <li>연산 연습 웹앱</li>
-              <li>그림일기 웹앱</li>
-              <li><span class="nw">장애인식개선 탐험 게임</span> <span class="nw">‘같이 가는 길’</span></li>
-            </ul>
-          </article>
-          <article class="card teal">
-            <div class="icon" aria-hidden="true">🧩</div>
-            <h3><span class="nw">행동을 이해하고</span> <span class="nw">함께 지원합니다</span></h3>
-            <ul>
-              <li>문제행동 기록 앱</li>
-              <li>행동중재계획 작성 웹앱</li>
-              <li><a class="hanjullo" href="/hanjullo/">어디서나 한 줄로</a><small><span class="nw">학급 일지·행동 기록 웹앱</span></small></li>
-            </ul>
+            <div class="icon" aria-hidden="true">🌱</div>
+            <h3>교실 운영</h3>
+            <div class="grp">
+              <p class="grp-name">수업 도구</p>
+              <ul class="chips">
+                <li>연산 연습 웹앱</li>
+                <li>그림일기 웹앱</li>
+                <li>학습지원 자료</li>
+                <li><a class="hanjullo" href="/hanjullo/">어디서나 한 줄로</a></li>
+                <li>문제행동 기록 앱</li>
+                <li>행동중재계획 작성 웹앱</li>
+              </ul>
+            </div>
+            <div class="grp">
+              <p class="grp-name">수업 활동</p>
+              <ul class="chips">
+                <li>감정 표현 수업</li>
+                <li>에코아티스트 활동</li>
+                <li>TEACCH 구조화 수업</li>
+              </ul>
+            </div>
           </article>
           <article class="card dark">
             <div class="icon" aria-hidden="true">🌳</div>
-            <h3>경험을 나눕니다</h3>
-            <p><span class="nw">강의와 연수로</span> <span class="nw">교실에서 쌓은</span> <span class="nw">경험을 나눕니다.</span></p>
+            <h3>강의 · 연수</h3>
+            <p><span class="nw">교실에서 쌓은 경험을</span> <span class="nw">강의와 연수로 나눕니다.</span></p>
+          </article>
+          <article class="card teal">
+            <div class="icon" aria-hidden="true">🤝</div>
+            <h3>장애인식개선교육</h3>
+            <div class="grp">
+              <p class="grp-name">웹앱</p>
+              <ul class="chips">
+                <li><span class="nw">탐험 게임 ‘같이 가는 길’</span></li>
+              </ul>
+            </div>
+            <div class="grp">
+              <p class="grp-name">교육 자료</p>
+              <ul class="chips">
+                <li>장애인식개선 교육자료</li>
+              </ul>
+            </div>
           </article>
         </div>
       </div>
