@@ -157,7 +157,8 @@
     .board-bunny:hover, .board-bunny.pop { animation: pop .9s ease-out, bunny 2.8s ease-in-out .9s infinite; }
     @keyframes bunny { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-5px) rotate(2deg); } }
     /* 다른 모양: 청록 퍼즐 블록 (apps-board 에 style-block 을 더하면 적용) */
-    .apps-board.style-block { border: 0; border-image: url('/assets/felt-teal.webp') 450 500 120 120 fill / 225px 250px 60px 60px round; padding: 66px 44px 56px; filter: drop-shadow(0 10px 14px rgba(31,79,69,.22)); }
+    .apps-board.style-block { border: 0; border-image: url('/assets/felt-block-9.webp') 450 500 120 120 / 225px 250px 60px 60px round; background: none; isolation: isolate; padding: 66px 44px 56px; filter: drop-shadow(0 10px 14px rgba(31,79,69,.22)); }
+    .apps-board.style-block::after { content: ""; position: absolute; z-index: -1; top: 224px; right: 249px; bottom: 59px; left: 59px; background: url('/assets/felt-block-mid.webp') center / cover; }
     .style-block .board-title { margin-bottom: 26px; }
     .style-block .board-bunny { bottom: -18px; right: 5%; }
     .apps-board.style-block + .en { margin-top: 44px; }
@@ -165,7 +166,7 @@
     .apps-board ~ .en { margin: 8px auto 0; max-width: 46em; padding-top: 0; border: 0; text-align: center; font-size: 14px; line-height: 1.7; color: var(--body); }
     .apps-board ~ .en a { color: var(--purple); }
     @media (max-width: 1000px) { .apps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 620px) { .apps-board.style-block { border-image-width: 158px 175px 42px 42px; padding: 52px 22px 70px; } .app-new { margin-right: 0; text-align: center; } .new-garden { width: 130px; margin: 0 auto; } .apps-board { border-width: 26px 30px 32px; border-image-width: 26px 30px 32px; padding: 0 0 64px; } .apps-grid { grid-template-columns: 1fr; gap: 38px; } .board-bunny { width: 56px; bottom: -22px; } }
+    @media (max-width: 620px) { .apps-board.style-block { border-image-width: 158px 175px 42px 42px; padding: 52px 22px 70px; } .apps-board.style-block::after { top: 157px; right: 174px; bottom: 41px; left: 41px; } .app-new { margin-right: 0; text-align: center; } .new-garden { width: 130px; margin: 0 auto; } .apps-board { border-width: 26px 30px 32px; border-image-width: 26px 30px 32px; padding: 0 0 64px; } .apps-grid { grid-template-columns: 1fr; gap: 38px; } .board-bunny { width: 56px; bottom: -22px; } }
 
     /* 연락하기 */
     .creds { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; }
