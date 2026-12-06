@@ -339,6 +339,12 @@ footer { background:#174b34; }
   .pz-class::after { width:120px; height:30px; right:auto; top:auto; left:calc(30% - 60px); bottom:-30px; border-left:2px solid #1a5430 !important; border-top:0 !important; border-radius:0 0 50% 50% / 0 0 100% 100% !important; }
   .pz-lecture { padding-top:56px; } .pz-aware { padding-top:56px; }
 }
+/* 큰 화면: 아래 퍼즐 띠를 두 조각에 걸쳐 하나로 이어지게 */
+@media(min-width:861px) {
+  #work .cards { position:relative; }
+  #work .cards::after { content:""; position:absolute; left:2px; right:2px; bottom:2px; height:128px; background:url('assets/puzzle-strip.svg') left bottom / auto 128px repeat-x; border-radius:0 0 23px 23px; z-index:4; pointer-events:none; }
+  .pz-class,.pz-aware { background-image:none !important; }
+}
 /* 웹앱: 진녹색 큰 퍼즐 조각 (오른쪽 위에 긴 반타원 꼭지와 홈) */
 .app.hanjullo { position:relative; background:#17562e !important; border:0; border-radius:28px; box-shadow:0 14px 30px rgba(16,62,36,.18); margin-top:60px; padding:clamp(28px,4vw,44px) clamp(64px,7vw,80px) clamp(28px,4vw,44px) clamp(28px,4vw,48px); }
 .app.hanjullo::before,.app.hanjullo::after { content:""; position:absolute; }
