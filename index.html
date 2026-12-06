@@ -56,9 +56,9 @@
     .sprout:hover, .sprout.pop { animation: pop .9s ease-out, sway 3.2s ease-in-out .9s infinite; }
     @keyframes sway { 0%,100% { transform: rotate(-1.6deg) scale(1.05); } 50% { transform: rotate(1.6deg) scale(1.05); } }
     @keyframes pop { 0% { transform: scale(1.05); } 35% { transform: scale(1.22) rotate(-3deg); } 60% { transform: scale(1.1) rotate(2deg); } 80% { transform: scale(1.16) rotate(-1deg); } 100% { transform: rotate(-1.6deg) scale(1.05); } }
-    .label svg.sway { transform-origin: 50% 92%; animation: leaf 2.6s ease-in-out infinite; cursor: pointer; }
-    .label svg.sway:hover, .label svg.sway.pop { animation: leafpop .8s ease-out, leaf 2.6s ease-in-out .8s infinite; }
-    @keyframes leaf { 0%,100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+    .label .sway { transform-origin: 50% 92%; animation: leaf 2.6s ease-in-out infinite; cursor: pointer; }
+    .label .sway:hover, .label .sway.pop { animation: leafpop .8s ease-out, leaf 2.6s ease-in-out .8s infinite; }
+    @keyframes leaf { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
     @keyframes leafpop { 0% { transform: scale(1); } 40% { transform: scale(1.35) rotate(-10deg); } 70% { transform: scale(.95) rotate(6deg); } 100% { transform: rotate(-7deg); } }
 
     /* 줄 소개 공통: 아이콘 | 세로선 | 글 */
@@ -66,6 +66,7 @@
     .row { display: grid; grid-template-columns: 230px 3px minmax(0, 1fr) auto; gap: 26px; align-items: center; }
     .label { display: flex; align-items: center; gap: 12px; margin: 0; color: var(--purple-ink); font-size: 34px; line-height: 1.1; }
     .label svg { width: 46px; height: 46px; flex: none; }
+    .label img.sway { width: 60px; height: auto; flex: none; }
     .bar { align-self: stretch; min-height: 64px; background: var(--lilac); border-radius: 3px; }
     .row p.text { margin: 0; font-size: 17px; color: var(--body); }
 
@@ -155,7 +156,7 @@
       .ask { align-items: flex-start; }
       footer { padding-top: 9vw; }
     }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .chalk, .pill { transition: none; } .sprout, .label svg.sway, .chalk { animation: none !important; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .chalk, .pill { transition: none; } .sprout, .label .sway, .chalk { animation: none !important; } }
   </style>
 </head>
 <body>
@@ -179,7 +180,7 @@
   <main>
     <section id="about">
       <div class="wrap row">
-        <h2 class="label"><svg class="sway" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44V27" stroke="#4f8a22" stroke-width="5" stroke-linecap="round"/><path d="M24 29C24 16 15 9 5 11c-1 11 7 19 19 18Z" fill="#8cc63f"/><path d="M24 29c0-13 9-20 19-18 1 11-7 19-19 18Z" fill="#9fd24e"/></svg>교육 철학</h2>
+        <h2 class="label"><img class="sway" src="/assets/felt-logo.webp" alt="" width="60" height="51">교육 철학</h2>
         <span class="bar" aria-hidden="true"></span>
         <p class="text"><span class="nw">모든 학생이 저마다의 속도와 방식으로</span> <span class="nw">배우고 성장할 수 있도록,</span><br><span class="nw">존중과 배려가 있는</span> <span class="nw">포용적 교육을 지향합니다.</span></p>
         <img class="garden" src="/assets/felt-garden.webp" alt="서로 다른 꽃과 새싹이 함께 자라는 펠트 꽃밭" width="1000" height="416">
@@ -289,7 +290,7 @@
     </div>
   </footer>
   <script>
-    document.querySelectorAll('.sprout, .label svg.sway').forEach(function (el) {
+    document.querySelectorAll('.sprout, .label .sway').forEach(function (el) {
       el.addEventListener('click', function () { el.classList.remove('pop'); void el.getBoundingClientRect(); el.classList.add('pop'); setTimeout(function () { el.classList.remove('pop'); }, 900); });
     });
   </script>
