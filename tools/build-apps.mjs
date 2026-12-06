@@ -37,7 +37,7 @@ const html = `<!-- APPS:START 자동 생성: node tools/build-apps.mjs (직접 �
           <p class="board-title">우리 교실 웹앱</p>
           <div class="apps-grid">
 ${apps.map(card).join('\n')}
-${I}<div class="app-card app-new">
+${I}<div class="app-card app-new${apps.length % 3 === 1 ? ' wide' : ''}">
 ${I}  <img class="new-garden" src="/assets/felt-garden.webp" alt="" width="1000" height="416" loading="lazy">
 ${I}  <p class="new-title">다음 웹앱이 자라는 중</p>
 ${I}  <p class="new-sub">새 웹앱을 만들면 이 자리에 안내문이 붙어요.</p>

@@ -147,7 +147,8 @@
     .t-lilac { --top: url('/assets/felt-note-lilac-top.webp'); --mid: url('/assets/felt-note-lilac-mid.webp'); --bot: url('/assets/felt-note-lilac-bot.webp'); }
     .t-lavender, .t-cream { --top: url('/assets/felt-note-cream-top.webp'); --mid: url('/assets/felt-note-cream-mid.webp'); --bot: url('/assets/felt-note-cream-bot.webp'); }
     .t-lilac .feats li, .t-lavender .feats li, .t-cream .feats li { color: var(--purple); border-color: #b995e3; }
-    .app-new { grid-column: span 2; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 0; padding: 14px 20px; background: none; border: 2.5px dashed rgba(251,246,234,.55); border-radius: 22px; transform: none; text-align: center; margin-right: 0; }
+    .app-new { grid-column: auto; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 0; padding: 14px 20px; background: none; border: 2.5px dashed rgba(251,246,234,.55); border-radius: 22px; transform: none; text-align: center; margin-right: 0; }
+    .app-new.wide { grid-column: span 2; }
     .app-new::before, .app-new::after { display: none; }
     .new-garden { width: 230px; height: auto; margin-right: 6px; transform-origin: 50% 100%; animation: bunny 3.4s ease-in-out infinite; }
     .app-new:hover { transform: none; }
@@ -166,7 +167,7 @@
     .apps-board ~ .en { margin: 8px auto 0; max-width: 46em; padding-top: 0; border: 0; text-align: center; font-size: 14px; line-height: 1.7; color: var(--body); }
     .apps-board ~ .en a { color: var(--purple); }
     @media (max-width: 1000px) { .apps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 620px) { .app-new { grid-column: auto; } .apps-board.style-block { border-image-width: 158px 175px 42px 42px; padding: 52px 22px 70px; } .apps-board.style-block::after { top: 157px; right: 174px; bottom: 41px; left: 41px; } .app-new { margin-right: 0; text-align: center; } .new-garden { width: 130px; margin: 0 auto; } .apps-board { border-width: 26px 30px 32px; border-image-width: 26px 30px 32px; padding: 0 0 64px; } .apps-grid { grid-template-columns: 1fr; gap: 38px; } .board-bunny { width: 56px; bottom: -22px; } }
+    @media (max-width: 620px) { .app-new.wide { grid-column: auto; } .apps-board.style-block { border-image-width: 158px 175px 42px 42px; padding: 52px 22px 70px; } .apps-board.style-block::after { top: 157px; right: 174px; bottom: 41px; left: 41px; } .app-new { margin-right: 0; text-align: center; } .new-garden { width: 130px; margin: 0 auto; } .apps-board { border-width: 26px 30px 32px; border-image-width: 26px 30px 32px; padding: 0 0 64px; } .apps-grid { grid-template-columns: 1fr; gap: 38px; } .board-bunny { width: 56px; bottom: -22px; } }
 
     /* 연락하기 */
     .creds { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; }
@@ -329,7 +330,7 @@
               <span class="gbtn soon">곧 열려요</span>
             </div>
           </article>
-          <div class="app-card app-new">
+          <div class="app-card app-new wide">
             <img class="new-garden" src="/assets/felt-garden.webp" alt="" width="1000" height="416" loading="lazy">
             <p class="new-title">다음 웹앱이 자라는 중</p>
             <p class="new-sub">새 웹앱을 만들면 이 자리에 안내문이 붙어요.</p>
