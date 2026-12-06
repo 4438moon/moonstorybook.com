@@ -302,6 +302,36 @@ footer { background:#174b34; }
 @media(max-width:860px) { .pz-class,.pz-aware { padding-bottom:118px; } .pz-lecture,.pz-aware { padding-left:24px; } }
 @media(max-width:600px) { .garden-illustration { width:90%; margin:16px auto 0; } .hero { min-height:420px; background-position:60% center; } .nav .wordmark { font-size:15px; } }
 
+/* 하는 일: 조각마다 동그란 꼭지를 달아 퍼즐처럼 맞물리게 */
+#work .card { z-index:auto; }
+#work .card h3 { font-size:clamp(24px,2.6vw,30px); font-weight:700; margin-bottom:16px; }
+.pz-class::before,.pz-class::after,.pz-lecture::before,.pz-lecture::after,.pz-aware::before,.pz-aware::after { display:block !important; content:""; position:absolute; box-sizing:border-box; }
+.pz-class::after,.pz-lecture::after,.pz-aware::after { width:48px; height:48px; border-radius:50%; border:2px solid #1a5430; z-index:5; box-shadow:none; }
+.pz-class::before,.pz-lecture::before,.pz-aware::before { border-radius:4px; z-index:6; box-shadow:none; }
+.pz-class::after { background:#17562e; right:-57px; left:auto; bottom:auto; top:80px; }
+.pz-class::before { background:#17562e; width:24px; height:22px; right:-18px; left:auto; bottom:auto; top:93px; }
+.pz-lecture::after { background:#dcebb6; bottom:-57px; top:auto; right:auto; left:calc(60% - 24px); }
+.pz-lecture::before { background:#dcebb6; width:22px; height:24px; bottom:-18px; top:auto; right:auto; left:calc(60% - 11px); }
+.pz-aware::after { background:#fff4df; left:-57px; right:auto; bottom:auto; top:calc(48% - 24px); }
+.pz-aware::before { background:#fff4df; width:24px; height:22px; left:-18px; right:auto; bottom:auto; top:calc(48% - 11px); }
+.pz-class { padding-right:64px; }
+.pz-lecture { padding-left:76px; }
+.pz-aware { padding-left:76px; padding-top:64px; }
+@media(max-width:860px) {
+  .pz-class::after { right:auto; top:auto; left:calc(30% - 24px); bottom:-57px; }
+  .pz-class::before { right:auto; top:auto; left:calc(30% - 11px); bottom:-18px; width:22px; height:24px; }
+  .pz-aware::before,.pz-aware::after { display:none !important; }
+  .pz-class { padding-right:24px; }
+  .pz-lecture { padding-left:24px; padding-top:64px; }
+  .pz-aware { padding-left:24px; padding-top:64px; }
+}
+/* 웹앱: 진녹색 큰 퍼즐 조각 (위로 볼록한 꼭지, 왼쪽은 오목한 홈) */
+.app.hanjullo { position:relative; background:radial-gradient(ellipse at 25% 15%, rgba(255,255,255,.08), transparent 55%), #17562e; border:0; border-radius:28px; box-shadow:0 14px 30px rgba(16,62,36,.18); margin-top:76px; padding-left:clamp(56px,7vw,76px); }
+.app.hanjullo::before,.app.hanjullo::after { content:""; position:absolute; border-radius:50%; }
+.app.hanjullo::before { width:80px; height:80px; background:#17562e; top:-52px; left:22%; }
+.app.hanjullo::after { width:68px; height:68px; background:var(--canvas-soft); left:-34px; top:calc(50% - 34px); }
+.app.hanjullo .desc,.app.hanjullo .en { color:#d6e7d6; }
+@media(max-width:600px) { .app.hanjullo { padding-left:44px; } .app.hanjullo::after { width:52px; height:52px; left:-26px; top:calc(50% - 26px); } .app.hanjullo::before { width:64px; height:64px; top:-42px; } }
 </style>
 </head>
 <body>
