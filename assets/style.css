@@ -57,7 +57,7 @@ body.theme-hanjullo .btn.ghost{background:transparent;color:#f1f5ef;border:1px s
 body.theme-hanjullo .en,body.theme-hanjullo footer{border-top-style:dashed}
 @media(max-width:600px){body.theme-hanjullo .wrap{margin:10px;border-width:9px;padding:22px 16px 36px}body.theme-hanjullo h1{font-size:40px}}
 /* ===== 보라 펠트: 어디서나 한 줄로 페이지 ===== */
-body.theme-hanjullo{background:url('/assets/felt-ivory.webp') 0 0/1100px auto repeat,#f8edd7}
+body.theme-hanjullo{background:url('/assets/felt-ivory.webp') 0 0/1300px auto repeat,#f5ebcd}
 body.theme-hanjullo .wrap{background:none;box-shadow:none;border-radius:0;border:30px solid transparent;border-image:url('/assets/felt-chalk-tall.webp') 44 fill/30px stretch;padding:22px clamp(14px,3.5vw,34px) 40px;filter:drop-shadow(0 12px 18px rgba(67,24,106,.18))}
 body.theme-hanjullo h1,body.theme-hanjullo h2{font-family:"Jua","Pretendard Variable",sans-serif;text-shadow:0 2px 0 rgba(0,0,0,.18)}
 body.theme-hanjullo h1{font-size:44px}
