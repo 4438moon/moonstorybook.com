@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한 칸 한 걸음 · 단일시도훈련(DTT) 기록 앱</title>
+<meta name="description" content="단일시도훈련(DTT) 기록과 추이를 내 구글 시트에 차곡차곡 남기는 교사용 웹앱">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<meta name="theme-color" content="#f6efe3">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="theme-hanjullo theme-onebox">
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="/"><img src="/assets/felt-logo.webp" alt="">우리</a>
+  <nav><a href="/">홈</a><a href="/onebox/">앱 소개</a><a href="/onebox/privacy/">개인정보처리방침</a></nav>
+</header>
+
+<div class="title-row">
+<h1>한 칸 한 걸음</h1>
+<div class="title-btns">
+  <a class="btn" href="https://script.google.com/macros/s/AKfycbxiTzBJjWhupHUf_24vm1MRLTzmNbrtSZxPFrCmsNDxsFKCR6b5z_3PehsG5Y8Nh-DH5g/exec">앱 열기</a>
+  <a class="btn ghost" href="/onebox/privacy/">개인정보처리방침</a>
+</div>
+</div>
+<p class="lead">단일시도훈련(DTT) 기록과 추이를 내 구글 시트에 차곡차곡 남기는 교사용 웹앱</p>
+
+<h2>무엇을 하나요</h2>
+<p>한 칸이 한 시도입니다. 칸을 누르면 반응이 바로 기록되고, 기록은 모두 <b>선생님 본인의 구글 시트</b>에 저장됩니다.</p>
+<ul class="marks" aria-label="시도 표시">
+  <li><b>+</b>정반응</li><li><b>V</b>언어촉구</li><li><b>G</b>제스처촉구</li><li><b>P</b>신체촉구</li><li><b>−</b>오반응</li>
+</ul>
+<div class="cards">
+  <div class="card"><b>활동 기록</b>한 화면에서 최대 6명까지 동시에 기록합니다. 칸을 누르면 자동으로 저장됩니다.</div>
+  <div class="card"><b>결과</b>날짜별 기록표와 회기별 정반응률 추이 그래프를 보여 줍니다.</div>
+  <div class="card"><b>교육 목표</b>장기 목표(LPO)를 단기 목표(SPO) 단계로 나누어 학생마다 연결합니다.</div>
+</div>
+
+<h2>이런 분께 좋아요</h2>
+<ul>
+  <li>특수학급·통합학급에서 시도별 기록을 남기는 선생님</li>
+  <li>IEP 목표의 도달 여부를 그래프로 확인하려는 선생님</li>
+  <li>종이 기록지 대신 휴대폰으로 빠르게 기록하고 싶은 선생님</li>
+</ul>
+
+<h2>어떻게 쓰나요</h2>
+<ol>
+  <li>앱 링크를 열고 구글 계정으로 로그인합니다.</li>
+  <li>설정 창에서 <b>새 시트 만들기</b>를 누릅니다.</li>
+  <li><b>관리</b> 탭에서 학생(반·번호·이름, 최대 20명)을 추가하고 교육 목표를 연결합니다.</li>
+  <li><b>활동</b> 탭에서 반과 날짜를 고르고 학생과 목표를 정해 저장합니다.</li>
+  <li>시도 칸을 눌러 기록하고, <b>결과</b> 탭에서 추이를 확인합니다.</li>
+</ol>
+
+<h2>요청하는 권한과 이유</h2>
+<table>
+  <tr><th>권한</th><th>쓰는 이유</th></tr>
+  <tr><td>Google 스프레드시트 보기·수정·생성<br><code>auth/spreadsheets</code></td><td>선생님 드라이브에 기록용 시트를 만들고, 그 시트에 기록을 읽고 쓰기 위해서입니다.</td></tr>
+  <tr><td>이메일 주소 보기<br><code>auth/userinfo.email</code></td><td>접속한 선생님을 구분해 본인의 시트에 연결하기 위해서입니다.</td></tr>
+  <tr><td>외부 서비스 연결<br><code>auth/script.external_request</code></td><td>선택 기능 <b>AI로 나누기</b>를 쓸 때만 사용합니다. 쓰지 않으면 외부로 연결되지 않습니다.</td></tr>
+</table>
+
+<div class="note">
+  <b>내 기록은 내 시트에만</b><br>
+  앱은 선생님 계정의 권한으로 실행되며, 기록은 선생님의 구글 드라이브에 있는 시트에만 저장됩니다. 제작자는 선생님의 시트나 기록을 볼 수 없습니다. 학생 이름 대신 별칭이나 번호를 쓰기를 권합니다. 자세한 내용은 <a href="/onebox/privacy/">개인정보처리방침</a>을 확인해 주세요.
+</div>
+
+<div class="en">
+  <h2>English summary</h2>
+  <p><b>One Box, One Step – DTT Tracker</b> (한 칸 한 걸음) is a web app for teachers to record discrete trial training (DTT). Each box is one trial, marked as correct (+), verbal prompt (V), gesture prompt (G), physical prompt (P) or incorrect (−). It shows session accuracy and progress charts, and lets teachers break long-term goals into short-term steps.</p>
+  <p>Each teacher signs in with a Google account and creates <b>one Google Sheet of their own</b>. All records are written only to that sheet in the teacher's own Google Drive. The developer cannot see users' sheets and does not collect, store, or share user data.</p>
+  <p>Scopes requested: <code>https://www.googleapis.com/auth/spreadsheets</code>, <code>https://www.googleapis.com/auth/userinfo.email</code> and <code>https://www.googleapis.com/auth/script.external_request</code> (only for the optional "AI split" feature). See the <a href="/onebox/privacy/">Privacy Policy</a>.</p>
+</div>
+
+<footer>
+  <div>제작 moonstory · 문의 <a href="mailto:4438moon@gmail.com">4438moon@gmail.com</a></div>
+  <div style="margin-top:6px"><a href="/onebox/privacy/">개인정보처리방침 (Privacy Policy)</a><a href="/">우리 홈</a></div>
+</footer>
+</div>
+</body>
+</html>
