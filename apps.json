@@ -46,6 +46,24 @@
     "en": "<b>One Box, One Step</b> is a discrete trial training (DTT) recording web app for teachers. All records are saved only to the teacher's own Google Sheet. <a href=\"/onebox/\">About the app</a> · <a href=\"/onebox/privacy/\">Privacy Policy</a>"
   },
   {
+    "id": "board",
+    "name": "우리의 보드",
+    "theme": "board",
+    "desc": "링크 하나로 함께 쓰는, 회원가입 없는 수업용 게시물 보드",
+    "feats": [
+      "카드로 생각 모으기",
+      "섹션별 분류",
+      "읽기 전용 잠금"
+    ],
+    "links": [
+      {
+        "label": "보드 열기",
+        "href": "https://moonstory.pages.dev/",
+        "primary": true
+      }
+    ]
+  },
+  {
     "id": "math",
     "name": "연산 연습",
     "theme": "lilac",
