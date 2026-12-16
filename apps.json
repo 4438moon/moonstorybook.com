@@ -58,8 +58,12 @@
     "links": [
       {
         "label": "보드 열기",
-        "href": "https://moonstory.pages.dev/",
+        "href": "https://board.moonstorybook.com/",
         "primary": true
+      },
+      {
+        "label": "연수 안내",
+        "href": "/training/"
       }
     ]
   },
