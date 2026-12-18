@@ -498,6 +498,11 @@ h1,h2{color:#fffaf0;text-shadow:0 2px 2px #132e28;letter-spacing:-1.35px}
 .mini-wrap .mini[hidden]{display:none}
 .mini-toggle{all:unset;display:block;box-sizing:border-box;width:100%;text-align:center;font-family:inherit;font-size:11px;font-weight:700;color:#3a274c;cursor:pointer;padding:2px 2px 0;line-height:1.4;white-space:nowrap}
 .mini-toggle:focus-visible{outline:2px solid #3a274c;border-radius:4px}
+
+/* ---- 마지막 화면: 내 캐릭터와 이름 ---- */
+.closing .who{display:flex;justify-content:center;align-items:flex-end;gap:10px;margin-bottom:8px}
+.closing .who canvas{width:64px;height:64px;flex:none}
+.closing .l0{margin:0 0 14px;font-size:17px;font-weight:800;color:#fff3d6;text-align:center}
 </style>
 
 <main id="app" class="wrap" aria-live="polite"></main>
@@ -1202,7 +1207,10 @@ function renderEnd() {
       el('section', { class: 'panel soft' },
         el('span', { class: 'tag' }, '아이마다 계획이 달라요'),
         el('p', {}, `오늘의 계획은 ${CALL}만을 위한 계획이었어요. 우리 반 아이에게는 그 아이의 행동 기능을 살펴 팀이 함께 세운, 그 아이만의 계획이 있어요.`)),
-      el('section', { class: 'closing' }, el('p', { class: 'l1' }, '게임은 게임일 뿐!'), el('p', { class: 'l2' }, '우리 아이는 우리 팀이!')),
+      el('section', { class: 'closing' },
+        el('div', { class: 'who' }, avatarCanvas(state.look, 64), avatarCanvas(KID, 64)),
+        el('p', { class: 'l0' }, `${state.nick ? `${state.look.name} ${state.nick}` : state.look.name} 선생님과 ${CALL}`),
+        el('p', { class: 'l1' }, '게임은 게임일 뿐!'), el('p', { class: 'l2' }, '우리 아이는 우리 팀이!')),
     ] },
   ], renderStart, '처음부터 다시 하기');
 }
