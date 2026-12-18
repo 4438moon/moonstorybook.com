@@ -98,7 +98,9 @@
     .p-lecture h3, .p-aware h3 { font-size: clamp(22px, 3.1cqw, 36px); color: var(--purple-ink); }
     .p-lecture p { color: #4b2d68; }
     .p-aware .grp-name { color: var(--purple); }
-    .p-aware .chips li { background: #fff; border: 1.5px dashed #c6a6ea; color: var(--purple-ink); }
+    .p-lecture .grp-name { color: var(--purple); }
+    .p-lecture .chips a, .p-aware .chips a { color: var(--purple); font-weight: 700; }
+    .p-lecture .chips li, .p-aware .chips li { background: #fff; border: 1.5px dashed #c6a6ea; color: var(--purple-ink); }
 
     /* 웹앱 */
     .chalk { position: relative; display: block; width: min(440px, 34vw); aspect-ratio: 1200 / 539; background: url('/assets/felt-chalk.webp') center / contain no-repeat; text-decoration: none; transition: transform .2s; }
@@ -155,6 +157,7 @@
     .t-lilac .feats li, .t-lavender .feats li, .t-cream .feats li { color: var(--purple); border-color: #b995e3; }
     .app-new { grid-column: auto; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 0; padding: 14px 20px; background: none; border: 2.5px dashed rgba(251,246,234,.55); border-radius: 22px; transform: none; text-align: center; margin-right: 0; }
     .app-new.wide { grid-column: span 2; }
+    .app-new.full { grid-column: 1 / -1; }
     .app-new::before, .app-new::after { display: none; }
     .new-garden { width: 230px; height: auto; margin-right: 6px; transform-origin: 50% 100%; animation: garden 3.2s ease-in-out infinite; cursor: pointer; }
     .new-garden:hover, .new-garden.pop { animation: pop .9s ease-out, garden 3.2s ease-in-out .9s infinite; }
@@ -209,8 +212,8 @@
       .piece { position: static; width: auto; padding: 26px 22px; border: 2px solid var(--purple-deep); outline: 2px dashed rgba(255,255,255,.55); outline-offset: -9px; }
       .piece h3 { margin-bottom: 10px; }
       .grp { margin-top: 14px; } .grp-name { margin-bottom: 6px !important; } .chips { gap: 6px; } .chips li { padding: 4px 12px; }
-      .p-class { background: var(--felt), var(--purple); border-radius: 22px 22px 0 0; padding-bottom: 30px; }
-      .p-lecture { background: var(--felt), var(--lilac); border-top: 0; border-bottom: 0; }
+      .p-class { background: var(--felt), var(--purple); border-radius: 0; border-top: 0; padding-bottom: 30px; }
+      .p-lecture { background: var(--felt), var(--lilac); border-radius: 22px 22px 0 0; border-bottom: 0; }
       .p-aware { background: var(--felt), var(--cream-2); border-radius: 0 0 22px 22px; outline-color: rgba(167,123,208,.6); }
       .ask { align-items: flex-start; }
       footer { padding-top: 6.9vw; }
@@ -253,6 +256,16 @@
           <h2>이런 일을 합니다</h2><span class="line" aria-hidden="true"></span>
         </div>
         <div class="board">
+          <article class="piece p-lecture">
+            <h3>채움과 나눔</h3>
+            <p><span class="nw">서로 채우고 서로 나누며</span> <span class="nw">함께 자랍니다.</span></p>
+            <div class="grp">
+              <ul class="chips">
+                <li><a href="/training/">연수 안내</a></li>
+                <li><a href="/school-round/">D원이와 학교 한 바퀴</a></li>
+              </ul>
+            </div>
+          </article>
           <article class="piece p-class">
             <h3>교실 운영</h3>
             <div class="grp">
@@ -327,6 +340,14 @@
               <a class="gbtn" href="/training/">연수 안내</a>
             </div>
           </article>
+          <article class="app-card t-cream bloom" id="app-school-round">
+            <h3 class="app-name">D원이와 학교 한 바퀴</h3>
+            <p class="desc">지원인력이 되어 학교 곳곳의 상황을 골라 보는 연수 게임</p>
+            <ul class="feats"><li>학교 곳곳의 상황 고르기</li><li>마음 온도계와 가상 일기</li><li>강사용 손가락 투표 집계</li></ul>
+            <div class="actions">
+              <a class="fbtn" href="/school-round/">게임 하러 가기</a>
+            </div>
+          </article>
           <article class="app-card t-lilac" id="app-math">
             <h3 class="app-name">연산 연습</h3>
             <p class="desc">저마다의 속도로 풀어 보는 연산 연습 웹앱</p>
@@ -341,7 +362,7 @@
               <span class="gbtn soon">곧 열려요</span>
             </div>
           </article>
-          <div class="app-card app-new">
+          <div class="app-card app-new full">
             <img class="new-garden" src="/assets/felt-garden.webp" alt="" width="1000" height="416" loading="lazy">
             <p class="new-title">다음 웹앱이 자라는 중</p>
             <p class="new-sub">새 웹앱을 만들면 이 자리에 안내문이 붙어요.</p>

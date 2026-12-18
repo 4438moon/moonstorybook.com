@@ -68,6 +68,24 @@
     ]
   },
   {
+    "id": "school-round",
+    "name": "D원이와 학교 한 바퀴",
+    "theme": "cream",
+    "desc": "지원인력이 되어 학교 곳곳의 상황을 골라 보는 연수 게임",
+    "feats": [
+      "학교 곳곳의 상황 고르기",
+      "마음 온도계와 가상 일기",
+      "강사용 손가락 투표 집계"
+    ],
+    "links": [
+      {
+        "label": "게임 하러 가기",
+        "href": "/school-round/",
+        "primary": true
+      }
+    ]
+  },
+  {
     "id": "math",
     "name": "연산 연습",
     "theme": "lilac",
