@@ -484,6 +484,20 @@ h1,h2{color:#fffaf0;text-shadow:0 2px 2px #132e28;letter-spacing:-1.35px}
 .map-box::-webkit-scrollbar{display:none}
 .map-box canvas{display:block;max-width:none;max-height:none}
 @media(max-width:700px){.map-box{max-height:calc(100dvh - 330px);min-height:260px}}
+
+/* ---- 방마다 색: 버튼과 지도가 같은 색 ---- */
+.locations .location[data-room]{background-color:var(--rbg);color:var(--rink);border:1px solid var(--rc);border-left:12px solid var(--rc);box-shadow:0 3px 0 var(--rc)}
+.locations .location[data-room] .status{color:var(--rink)}
+.locations .location[data-room] .room-icon{box-shadow:inset 0 0 0 2px var(--rc)}
+.locations .location[data-room].done{filter:saturate(.7)}
+/* ---- 작은 전체 지도 ---- */
+.map-scene{grid-template-columns:minmax(0,1fr)}
+.map-stage{position:relative;width:100%;min-width:0}
+.mini-wrap{position:absolute;top:11px;right:11px;z-index:3;padding:3px 4px 4px;border-radius:10px;background:#fffaebe6;border:2px solid #d2a464;box-shadow:0 2px 8px #0000004d}
+.mini-wrap .mini{display:block;max-width:none;border-radius:5px;cursor:pointer;margin-top:3px}
+.mini-wrap .mini[hidden]{display:none}
+.mini-toggle{all:unset;display:block;box-sizing:border-box;width:100%;text-align:center;font-family:inherit;font-size:11px;font-weight:700;color:#3a274c;cursor:pointer;padding:2px 2px 0;line-height:1.4;white-space:nowrap}
+.mini-toggle:focus-visible{outline:2px solid #3a274c;border-radius:4px}
 </style>
 
 <main id="app" class="wrap" aria-live="polite"></main>
@@ -561,7 +575,16 @@ const MAP = [
 const COLS = 12, ROWS = 16;
 const START = [3, 14];
 const EXIT = [[5, 15], [6, 15]];
-const FLOOR = { a: '#eedbb4', b: '#e5d2f2', c: '#d4e3bc', d: '#d7dfeb', '.': '#f4ead4', e: '#e5d6bb' };
+/* 방마다 색 하나: floor=바닥, strong=굵은 색(이름표·띠·작은 지도), soft=버튼 바탕, ink=버튼 글자 */
+const ROOM_COLORS = {
+  a: { floor: '#eedbb4', strong: '#cda56d', soft: '#f8ecd0', ink: '#5a3f1c' },
+  b: { floor: '#e5d2f2', strong: '#ae84cc', soft: '#efe2f8', ink: '#432a5a' },
+  c: { floor: '#d4e3bc', strong: '#80a75c', soft: '#e3efd2', ink: '#2e4a1d' },
+  d: { floor: '#cfe2f5', strong: '#6f9fd2', soft: '#dcebfa', ink: '#21486f' },
+};
+const ROOM_KEY = ['a', 'b', 'c', 'd'];   // SCENES 순서와 같아요: 교실, 미술실, 급식실, 과학실
+const ROOM_ICON = ['📚', '🎨', '🍽️', '🔬'];
+const FLOOR = { a: ROOM_COLORS.a.floor, b: ROOM_COLORS.b.floor, c: ROOM_COLORS.c.floor, d: ROOM_COLORS.d.floor, '.': '#f4ead4', e: '#e5d6bb' };
 const walkable = (x, y) => x >= 0 && y >= 0 && x < COLS && y < ROWS && MAP[y][x] !== '#';
 
 /* ---------- 캐릭터 ---------- */
@@ -820,13 +843,19 @@ function renderMap() {
   const canvas = el('canvas', { id: 'map', tabindex: '0', role: 'img', 'aria-label': '학교 지도. 장소를 누르면 그곳으로 걸어가요.' });
   const mapBox = el('div', { class: 'map-box' }, canvas);
   const hint = el('div', { class: 'hint' });
-  const icons = ['📚','🎨','🍽️','🔬'];
   const locations = el('div', {class:'locations'});
   const roomButtons = SCENES.map((scene,i) => {
-    const b = el('button', {class:'location',type:'button',onclick:()=>goTo(...scene.spot)},el('span',{class:'room-icon','aria-hidden':'true'},icons[i]),el('strong',{},scene.place),el('span',{class:'status'},'방문하기'));
+    const rc = ROOM_COLORS[ROOM_KEY[i]];
+    const b = el('button', {class:'location',type:'button','data-room':ROOM_KEY[i],style:`--rc:${rc.strong};--rbg:${rc.soft};--rink:${rc.ink}`,onclick:()=>goTo(...scene.spot)},el('span',{class:'room-icon','aria-hidden':'true'},ROOM_ICON[i]),el('strong',{},scene.place),el('span',{class:'status'},'방문하기'));
     locations.append(b);return b;
   });
-  const mapScene=el('div',{class:'map-scene'},mapBox,el('div',{class:'map-legend'},'● 미방문 · ✓ 방문 완료'));
+  /* 작은 전체 지도: 큰 지도 위에 고정. 누르면 그곳으로 가요. */
+  const mini = el('canvas', { class: 'mini', role: 'img', 'aria-label': '학교 전체 작은 지도. 방을 누르면 그곳으로 걸어가요.' });
+  const mt = 5;
+  const miniBtn = el('button', { class: 'mini-toggle', type: 'button', 'aria-expanded': 'true' }, '작은 지도 ▴');
+  miniBtn.addEventListener('click', () => { const hide = !mini.hidden; mini.hidden = hide; miniBtn.setAttribute('aria-expanded', String(!hide)); miniBtn.textContent = hide ? '작은 지도 ▾' : '작은 지도 ▴'; });
+  const stage=el('div',{class:'map-stage'},mapBox,el('div',{class:'mini-wrap'},miniBtn,mini));
+  const mapScene=el('div',{class:'map-scene'},stage,el('div',{class:'map-legend'},'오른쪽 위 작은 지도: ! 안 간 곳 · ✓ 다녀온 곳 · 흰 동그라미가 나'));
   const side=el('section',{class:'map-side'},el('h2',{},'어디로 갈까요?'),locations,hint);
   app.replaceChildren(header('학교 지도'),h,el('div',{class:'map-layout'},mapScene,side));
   window.scrollTo(0, 0);
@@ -889,13 +918,50 @@ function renderMap() {
     return path;
   }
   function goTo(tx, ty) { if (sheetOpen || !walkable(tx, ty)) return; world.path = bfs(world.p, [tx, ty]); if (!world.path.length) arrive(); }
-  canvas.addEventListener('click', (e) => {
-    const r = canvas.getBoundingClientRect();
-    const x=Math.floor((e.clientX-r.left)*COLS/r.width),y=Math.floor((e.clientY-r.top)*ROWS/r.height);
+  function clickCell(x, y) {
     const room = MAP[y]?.[x];
     const target = ({a:SCENES[0],b:SCENES[1],c:SCENES[2],d:SCENES[3]})[room];
     if(target && state.done[target.id]==null) goTo(...target.spot); else goTo(x,y);
+  }
+  canvas.addEventListener('click', (e) => {
+    const r = canvas.getBoundingClientRect();
+    clickCell(Math.floor((e.clientX-r.left)*COLS/r.width), Math.floor((e.clientY-r.top)*ROWS/r.height));
   });
+  mini.addEventListener('click', (e) => {
+    const r = mini.getBoundingClientRect();
+    clickCell(Math.floor((e.clientX-r.left)*COLS/r.width), Math.floor((e.clientY-r.top)*ROWS/r.height));
+  });
+
+  /* 작은 지도 그리기 */
+  const mctx = mini.getContext('2d');
+  (function sizeMini(){ const r = window.devicePixelRatio || 1; mini.width = COLS*mt*r; mini.height = ROWS*mt*r; mini.style.width = COLS*mt+'px'; mini.style.height = ROWS*mt+'px'; mctx.setTransform(r,0,0,r,0,0); })();
+  function drawMini() {
+    const c = mctx, W = COLS*mt, H = ROWS*mt;
+    c.clearRect(0,0,W,H);
+    for (let y=0;y<ROWS;y++) for (let x=0;x<COLS;x++) {
+      const k = MAP[y][x];
+      c.fillStyle = k==='#' ? '#a9743f' : (ROOM_COLORS[k]?.strong || FLOOR[k] || FLOOR['.']);
+      c.fillRect(x*mt,y*mt,mt,mt);
+    }
+    /* 안 간 곳은 !, 다녀온 곳은 ✓ */
+    c.textAlign='center'; c.textBaseline='middle';
+    SCENES.forEach((sc,i) => {
+      const cx=(sc.spot[0]+.5)*mt, cy=(sc.spot[1]+.5)*mt, done=state.done[sc.id]!=null;
+      c.fillStyle = done ? '#35694a' : '#b8432f'; c.beginPath(); c.arc(cx,cy,mt*.95,0,7); c.fill();
+      c.fillStyle='#fff'; c.font=`bold ${mt*1.5}px sans-serif`; c.fillText(done?'✓':'!',cx,cy+.5);
+    });
+    if (Object.keys(state.done).length === SCENES.length) { c.strokeStyle='#35694a'; c.lineWidth=2; EXIT.forEach(([ex,ey]) => c.strokeRect(ex*mt+1,ey*mt+1,mt-2,mt-2)); }
+    /* 지금 큰 화면에 보이는 곳 */
+    if (canvas.offsetWidth) {
+      const k = mt / tile;
+      c.strokeStyle = '#3a274c'; c.lineWidth = 1.5;
+      c.strokeRect(mapBox.scrollLeft*k+.75, mapBox.scrollTop*k+.75, Math.min(W, mapBox.clientWidth*k)-1.5, Math.min(H, mapBox.clientHeight*k)-1.5);
+    }
+    /* D원이와 나 */
+    const dot = (p, col, r) => { c.fillStyle='#fff'; c.beginPath(); c.arc((p[0]+.5)*mt,(p[1]+.5)*mt,r+1,0,7); c.fill(); c.fillStyle=col; c.beginPath(); c.arc((p[0]+.5)*mt,(p[1]+.5)*mt,r,0,7); c.fill(); };
+    dot(world.kf,'#f2c230',mt*.5);
+    c.fillStyle='#fff'; c.strokeStyle='#3a274c'; c.lineWidth=1.6; c.beginPath(); c.arc((world.pf[0]+.5)*mt,(world.pf[1]+.5)*mt,mt*.7,0,7); c.fill(); c.stroke();
+  }
   canvas.addEventListener('keydown', (e) => {
     const d = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key];
     if (!d || sheetOpen) return;
@@ -935,13 +1001,14 @@ function renderMap() {
     if (kd > 0.01) { const st = Math.min(kd, speed * 0.95 * dt); world.kf = [world.kf[0] + (kdx / kd) * st, world.kf[1] + (kdy / kd) * st]; }
     if (world.path.length) follow();
     draw(now);
+    drawMini();
     rafId = requestAnimationFrame(frame);
   }
 
   function draw(now) {
     const font=getComputedStyle(document.body).fontFamily;
     const u=tile;
-    const roomColor={a:'#cda56d',b:'#ae84cc',c:'#80a75c',d:'#9cadd1'};
+    const roomColor={a:ROOM_COLORS.a.strong,b:ROOM_COLORS.b.strong,c:ROOM_COLORS.c.strong,d:ROOM_COLORS.d.strong};
     const soft=(x,y,w,h,r,c,st)=>rr(ctx,x*u,y*u,w*u,h*u,r*u,c,st);
     const oval=(x,y,rx,ry,c)=>ell(ctx,x*u,y*u,rx*u,ry*u,c);
     ctx.clearRect(0,0,COLS*u,ROWS*u);
