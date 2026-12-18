@@ -1212,7 +1212,7 @@ function renderEnd() {
         el('p', { class: 'l0' }, `${state.nick ? `${state.look.name} ${state.nick}` : state.look.name} 선생님과 ${CALL}`),
         el('p', { class: 'l1' }, '게임은 게임일 뿐!'), el('p', { class: 'l2' }, '우리 아이는 우리 팀이!')),
     ] },
-  ], renderStart, '처음부터 다시 하기');
+  ], renderStart, ['처음부터', el('br'), '다시 하기']);
 }
 
 /* ---------- 강사 화면 (#host) ---------- */
