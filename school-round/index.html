@@ -251,7 +251,7 @@ p{overflow-wrap:anywhere}
 .map-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(245px,.9fr);gap:22px;align-items:start}
 .map-scene{min-width:0;display:grid;justify-items:center;gap:7px}
 .map-box{background:#dce9d3;border:5px solid #fffdf5;box-shadow:0 0 0 1px #b9c5af,0 5px 0 #d8dece,0 9px 20px #48644516;border-radius:21px;touch-action:manipulation;max-width:100%}
-#map{max-width:100%;height:auto}
+#map{max-width:none;height:auto}
 .map-side{display:grid;gap:15px}
 .map-side h2{font-size:24px}
 .locations{display:grid;gap:10px}
@@ -478,6 +478,12 @@ h1,h2{color:#fffaf0;text-shadow:0 2px 2px #132e28;letter-spacing:-1.35px}
  .meter-top{font-size:13px}
  .left-count{font-size:12px}
 }
+
+/* ---- 지도: 크게 보고 밀어서 이동 ---- */
+.map-box{overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none;width:100%;box-sizing:border-box;max-height:calc(100dvh - 190px);min-height:300px;cursor:grab}
+.map-box::-webkit-scrollbar{display:none}
+.map-box canvas{display:block;max-width:none;max-height:none}
+@media(max-width:700px){.map-box{max-height:calc(100dvh - 330px);min-height:260px}}
 </style>
 
 <main id="app" class="wrap" aria-live="polite"></main>
@@ -658,7 +664,7 @@ function avatarCanvas(look,size=66){
 
 /* ---------- 공통 ---------- */
 const app = document.getElementById('app');
-let state = { look: null, nick: '', mood: 50, done: {}, order: [], myDiary: '' };
+let state = { look: null, nick: '', mood: 50, done: {}, order: [] };
 let world = null, timerId = null, rafId = null, sheetOpen = false;
 
 function el(tag, attrs = {}, ...kids) {
@@ -729,7 +735,7 @@ function hud(rightNode) {
 
 /* ---------- 시작 ---------- */
 function renderStart() {
-  state = { look: null, nick: state.nick || '', mood: 50, done: {}, order: [], myDiary: '' };
+  state = { look: null, nick: state.nick || '', mood: 50, done: {}, order: [] };
   world = null;
   pages('시작', [
     { body: () => [
@@ -746,7 +752,7 @@ function renderStart() {
         el('li', {}, `${CALL}와 팀의 계획 알아보기`),
         el('li', {}, '학교 네 곳 다니며 고르기'),
         el('li', {}, '현관 출구로 하교하기'),
-        el('li', {}, '일기와 마음일기 쓰기')),
+        el('li', {}, '하교 후 내 선택과 해설 보기')),
     ] },
   ], renderPick, '내 캐릭터 고르기');
 }
@@ -793,22 +799,6 @@ function renderMeet() {
           el('li', {}, '다시 재촉하면 소리를 지르며 책상을 밀쳐요.'))),
     ] },
     { body: () => [
-      el('span', { class: 'tag' }, '팀의 행동 기능 평가에 따른 가설'),
-      el('p', { class: 'big-line' }, '과제 회피\n어려운 과제를 피하고 싶어요'.split('\n').reduce((a, t, k) => (k ? [...a, el('br'), t] : [t]), [])),
-      el('section', { class: 'panel' },
-        el('p', {}, `연필을 떨어뜨리고 소리를 지르는 건, 어려운 과제를 피하고 싶다는 신호일 수 있어요. 이 사례에서는 평가를 통해 그렇게 가설을 세웠어요.`),
-        el('p', {}, '말로 도움이나 휴식을 요청하기 어려운 상황에서 이런 행동이 나타날 수 있어요. 정해진 의사소통 지원을 활용해요.')),
-    ] },
-    { body: () => [
-      el('h2', {}, '왜 학생이 주도하고 필요한 만큼 지원할까요?'),
-      el('section', { class: 'panel' },
-        el('ul', {},
-          el('li', {}, '이 사례에서는 학생이 참여할 기회 없이 대신 해 주는 일이 반복되면 연필을 떨어뜨리는 행동이 늘어날 수 있어요.'),
-          el('li', {}, '\'도와주세요\', \'쉴게요\' 카드를 스스로 내밀면, 같은 바람을 안전한 방법으로 이룰 수 있어요. 카드 외의 의사표현과 휴식 필요도 살피며 정해진 지원 절차에 따라 대응해요.'),
-          el('li', {}, '개별화교육계획과 행동중재계획에 따른 지원으로 학생이 주체적으로 참여하도록 도와요. 학생의 반응과 의사표현을 살피고, 필요한 조정은 팀과 협의해요.'),
-          el('li', {}, '계획된 촉진과 신체적 지원은 필요한 범위와 절차에 따라 제공해요. 지원인력이 임의로 늘리거나 없애지 않아요.'))),
-    ] },
-    { body: () => [
       el('span', { class: 'tag' }, '행동중재지원팀이 함께 세운 계획'),
       el('h2', {}, `${CALL}의 행동중재계획`),
       el('div', { class: 'plan-list' },
@@ -848,13 +838,20 @@ function renderMap() {
     mapBase=null;
     const mobile = window.innerWidth <= 700;
     const w = mapScene.clientWidth - 12;
-    const top = mapBox.getBoundingClientRect().top + window.scrollY;
-    const availH = window.innerHeight - top - (mobile ? 235 : 28);
-    tile = Math.max(14, Math.floor(Math.min(w / COLS, Math.max(mobile ? 250 : 400, availH) / ROWS)));
+    tile = Math.max(mobile ? 46 : 44, Math.min(64, Math.floor(w / COLS)));
     const r = window.devicePixelRatio || 1;
     canvas.width = tile * COLS * r; canvas.height = tile * ROWS * r;
     canvas.style.width = tile * COLS + 'px'; canvas.style.height = tile * ROWS + 'px';
     ctx.setTransform(r, 0, 0, r, 0, 0);
+    follow(true);
+  }
+  /* 캐릭터가 걸으면 화면이 따라가요. 걷지 않을 때는 손가락·마우스로 밀어서 둘러볼 수 있어요. */
+  function follow(instant) {
+    const maxX = Math.max(0, canvas.offsetWidth - mapBox.clientWidth), maxY = Math.max(0, canvas.offsetHeight - mapBox.clientHeight);
+    const tx = Math.max(0, Math.min(maxX, (world.pf[0] + .5) * tile - mapBox.clientWidth / 2));
+    const ty = Math.max(0, Math.min(maxY, (world.pf[1] + .5) * tile - mapBox.clientHeight / 2));
+    if (instant || reduceMotion) { mapBox.scrollLeft = tx; mapBox.scrollTop = ty; return; }
+    mapBox.scrollLeft += (tx - mapBox.scrollLeft) * 0.15; mapBox.scrollTop += (ty - mapBox.scrollTop) * 0.15;
   }
   resize();
   window.onresize = () => { if (document.getElementById('map') === canvas) resize(); };
@@ -866,7 +863,7 @@ function renderMap() {
     roomButtons.forEach((b,i)=>{const done=state.done[SCENES[i].id] != null;b.classList.toggle('done',done);b.querySelector('.status').textContent=done?'✓ 완료':'방문하기';b.disabled=done;});
     if (n) {
       hint.className = 'hint';
-      hint.replaceChildren(el('span', {}, `지도 또는 장소 버튼을 눌러 이동해요. 네 곳을 다 다녀오면 `, el('b', {}, '현관 출구'), '가 열려요.'));
+      hint.replaceChildren(el('span', {}, `지도를 밀어서 둘러보고, 지도 또는 장소 버튼을 눌러 이동해요. 네 곳을 다 다녀오면 `, el('b', {}, '현관 출구'), '가 열려요.'));
     } else {
       hint.className = 'hint go';
       hint.replaceChildren(el('span', {}, `하교 시간이에요! 아래쪽 반짝이는 현관 출구로 ${CALL}와 나가요.`), el('button', { class: 'btn', type: 'button', onclick: () => goTo(EXIT[0][0], EXIT[0][1]) }, '출구로 걸어가기'));
@@ -936,6 +933,7 @@ function renderMap() {
     const tgt = world.trail[world.trail.length - 2] || world.kf;
     const kdx = tgt[0] - world.kf[0], kdy = tgt[1] - world.kf[1], kd = Math.hypot(kdx, kdy);
     if (kd > 0.01) { const st = Math.min(kd, speed * 0.95 * dt); world.kf = [world.kf[0] + (kdx / kd) * st, world.kf[1] + (kdy / kd) * st]; }
+    if (world.path.length) follow();
     draw(now);
     rafId = requestAnimationFrame(frame);
   }
@@ -1107,25 +1105,31 @@ function renderEnd() {
       hud(),
       el('section', { class: 'diary', 'aria-label': `${CALL}의 일기` }, el('div', { class: 'diary-head' }, el('b', {}, `${CALL}의 가상 일기`), el('span', { class: 'step' }, '가능한 반응을 상상한 글')), ...lines.map((t) => el('p', {}, t)), el('p', {}, ending)),
     ] },
-    { body: () => {
-      const ta = el('textarea', { id: 'my-diary', rows: '5', placeholder: '예: 급식실에서 대신 정리해 주고 싶은 마음을 참는 게 가장 어려웠다.' });
-      ta.value = state.myDiary;
-      ta.addEventListener('input', () => { state.myDiary = ta.value; });
-      return [
-        el('h2', {}, `${myName()} 선생님의 마음일기`),
-        el('div', { class: 'duo' }, avatarCanvas(state.look, 56), el('span', {}, `오늘 ${CALL} 곁에서 내 마음은 어땠나요? 가장 망설여졌던 순간을 적어 보세요.`)),
-        el('label', { for: 'my-diary', class: 'foot' }, '저장되지 않아요. 모둠에서 나누거나 나의 협력 카드에 옮겨 적어요.'),
-        ta,
-      ];
-    } },
     { body: () => [
-      el('h2', {}, '내가 고른 네 장면'),
+      el('h2', {}, `${myName()} 선생님의 선택`),
+      el('div', { class: 'duo' }, avatarCanvas(state.look, 56), avatarCanvas(KID, 56), el('span', {}, `${state.nick ? `${state.look.name} 캐릭터 ${state.nick}` : state.look.name} 선생님은 오늘 ${CALL}와 네 곳을 다녔어요.`)),
       el('div', { class: 'summary' }, ...state.order.map((id) => {
         const s = sc(id), c = s.choices[state.done[id]];
-        return el('div', { class: 'row' }, el('b', {}, `${s.place} · ${state.done[id] + 1}번`), el('span', {}, c.text), c.plan ? el('span', { class: 'badge' }, '팀 계획에 담긴 반응') : null);
+        return el('div', { class: 'row' }, el('b', {}, `${s.place} · ${state.done[id] + 1}번`), el('span', {}, c.text), el('span', {}, `이 경험이 반복되면 배울 수 있는 것: ${c.learned}`), c.plan ? el('span', { class: 'badge' }, '팀 계획에 담긴 반응') : null);
       })),
       el('p', { class: 'foot' }, '마음 온도계와 일기는 교육용 가상 표현이며 학생의 실제 감정이나 의도를 평가하는 도구가 아니에요.'),
       el('p', { class: 'lead' }, `네 곳 중 ${planCount}곳에서 팀 계획에 담긴 반응을 골랐어요. 망설여졌던 곳이 바로 팀과 나누고 싶은 이야기예요.`),
+    ] },
+    { body: () => [
+      el('span', { class: 'tag' }, '팀의 행동 기능 평가에 따른 가설'),
+      el('p', { class: 'big-line' }, '과제 회피\n어려운 과제를 피하고 싶어요'.split('\n').reduce((a, t, k) => (k ? [...a, el('br'), t] : [t]), [])),
+      el('section', { class: 'panel' },
+        el('p', {}, `연필을 떨어뜨리고 소리를 지르는 건, 어려운 과제를 피하고 싶다는 신호일 수 있어요. 이 사례에서는 평가를 통해 그렇게 가설을 세웠어요.`),
+        el('p', {}, '말로 도움이나 휴식을 요청하기 어려운 상황에서 이런 행동이 나타날 수 있어요. 정해진 의사소통 지원을 활용해요.')),
+    ] },
+    { body: () => [
+      el('h2', {}, '왜 학생이 주도하고 필요한 만큼 지원할까요?'),
+      el('section', { class: 'panel' },
+        el('ul', {},
+          el('li', {}, '이 사례에서는 학생이 참여할 기회 없이 대신 해 주는 일이 반복되면 연필을 떨어뜨리는 행동이 늘어날 수 있어요.'),
+          el('li', {}, '\'도와주세요\', \'쉴게요\' 카드를 스스로 내밀면, 같은 바람을 안전한 방법으로 이룰 수 있어요. 카드 외의 의사표현과 휴식 필요도 살피며 정해진 지원 절차에 따라 대응해요.'),
+          el('li', {}, '개별화교육계획과 행동중재계획에 따른 지원으로 학생이 주체적으로 참여하도록 도와요. 학생의 반응과 의사표현을 살피고, 필요한 조정은 팀과 협의해요.'),
+          el('li', {}, '계획된 촉진과 신체적 지원은 필요한 범위와 절차에 따라 제공해요. 지원인력이 임의로 늘리거나 없애지 않아요.'))),
     ] },
     { body: () => [
       el('section', { class: 'panel soft' },
