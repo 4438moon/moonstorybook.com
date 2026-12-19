@@ -74,6 +74,15 @@ body.theme-hanjullo .title-row{display:flex;align-items:center;justify-content:s
 body.theme-hanjullo .title-row h1{margin:0}
 body.theme-hanjullo .title-btns{display:flex;gap:10px;flex-wrap:wrap}
 body.theme-hanjullo .title-btns .btn{margin:0}
+/* 펠트 버튼(앱 열기·개인정보처리방침): hanjullo 페이지 전용. 같은 body 클래스를 쓰는 onebox·training은 제외 */
+body.theme-hanjullo:not(.theme-onebox):not(.theme-training) .title-btns .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:12px 24px;border:2px solid #a681b4;border-radius:16px;background:#6f3b90;color:#fff5e9;font-size:19px;box-shadow:0 4px 0 #3f2457;text-shadow:0 1px 1px #3f1c5e;transition:transform .15s,background-color .15s,box-shadow .15s}
+body.theme-hanjullo:not(.theme-onebox):not(.theme-training) .title-btns .btn::after{content:"";position:absolute;inset:4px;border:1.5px dashed rgba(253,242,216,.65);border-radius:11px;pointer-events:none}
+body.theme-hanjullo:not(.theme-onebox):not(.theme-training) .title-btns .btn.ghost{background:#eadcf6;border-color:#b898d0;color:#4f2b6a;box-shadow:0 3px 0 #9871b2;text-shadow:none}
+body.theme-hanjullo:not(.theme-onebox):not(.theme-training) .title-btns .btn.ghost::after{border-color:rgba(148,113,174,.55)}
+body.theme-hanjullo:not(.theme-onebox):not(.theme-training) .title-btns .btn:hover{background-color:#8050a0}
+body.theme-hanjullo:not(.theme-onebox):not(.theme-training) .title-btns .btn.ghost:hover{background-color:#f1e6fb}
+body.theme-hanjullo:not(.theme-onebox):not(.theme-training) .title-btns .btn:active{transform:translateY(2px);box-shadow:0 2px 0 #3f2457}
+body.theme-hanjullo:not(.theme-onebox):not(.theme-training) .title-btns .btn:focus-visible{outline:3px solid #ffdf82;outline-offset:4px}
 body.theme-hanjullo .title-row + .lead{margin-top:10px}
 /* ===== 보라 펠트 판: 한 칸 한 걸음 페이지 ===== */
 body.theme-onebox .wrap{border:0;border-image:none;border-radius:34px;background:url('/assets/felt-purple-bg.webp') 0 0/300px repeat,#5b2a86;outline:2.5px dashed rgba(246,227,161,.6);outline-offset:-14px;padding:40px clamp(22px,4.5vw,48px) 48px;margin:30px auto;box-shadow:0 6px 0 #3d1a5e,0 16px 28px rgba(67,24,106,.25);filter:none}
