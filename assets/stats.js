@@ -32,19 +32,26 @@
     }
   }
 
-  /* 첫 화면 바닥에 누적 방문 수를 보여 줍니다. (GoatCounter 설정에서 공개를 켜야 숫자가 나옵니다) */
+  /* 첫 화면 바닥에 오늘 방문 수와 누적 방문 수를 보여 줍니다.
+     (GoatCounter 설정에서 공개를 켜야 숫자가 나옵니다. 숫자는 최대 4시간까지 늦게 바뀔 수 있습니다) */
+  function getCount(query) {
+    return fetch(BASE + '/counter/TOTAL.json' + query)
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { return d && d.count ? d.count : null; })
+      .catch(function () { return null; });
+  }
+
   function showTotal() {
     var box = document.getElementById('visit-total');
-    if (!box || !window.fetch) return;
-    fetch(BASE + '/counter/TOTAL.json')
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) {
-        if (!d || !d.count) return;
-        var num = box.querySelector('b');
-        if (num) num.textContent = d.count;
-        box.hidden = false;
-      })
-      .catch(function () {});
+    if (!box || !window.fetch || !window.Promise) return;
+    /* 오늘 날짜는 한국 시간 기준 */
+    var today = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+    Promise.all([getCount('?start=' + today), getCount('')]).then(function (c) {
+      if (!c[1]) return;
+      box.querySelector('[data-k="today"]').textContent = c[0] || '0';
+      box.querySelector('[data-k="total"]').textContent = c[1];
+      box.hidden = false;
+    });
   }
 
   function start() {
