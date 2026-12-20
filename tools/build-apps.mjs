@@ -27,11 +27,9 @@ ${I}  <p class="desc">${esc(a.desc)}</p>${feats}
 ${I}  <div class="actions">
 ${I}    ${links}
 ${I}  </div>
-${I}  <div class="card-stats" data-app="${esc(a.id)}">
-${I}    ${(a.links || []).length ? '<span class="seen">살펴본 사람 <b>–</b></span>' : ''}
-${I}    <button type="button" class="like-btn" aria-pressed="false" aria-label="${esc(a.name)} ${(a.links || []).length ? '좋아요' : '기다려요'}"><span class="heart" aria-hidden="true">♡</span> ${(a.links || []).length ? '좋아요' : '기다려요'} <b>–</b></button>
-${I}  </div>
-${I}</article>`;
+${(a.links || []).length
+    ? `${I}  <p class="card-stats"><span class="seen">살펴본 사람 <b>–</b></span></p>\n`
+    : `${I}  <p class="card-stats"><button type="button" class="wait-btn" data-app="${esc(a.id)}" aria-pressed="false" aria-label="${esc(a.name)} 기다려요"><span class="heart" aria-hidden="true">♡</span> 기다려요 <b>–</b></button></p>\n`}${I}</article>`;
 };
 
 const en = apps.filter((a) => a.en).map((a) => `        <p class="en" lang="en">${a.en}</p>`).join('\n');
