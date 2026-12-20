@@ -144,6 +144,18 @@
     .app-tag { align-self: flex-start; margin: 0 0 8px; padding: 2px 12px; border-radius: 9999px; font-size: 13px; font-weight: 700; background: #7a4fc0; color: #fff; }
     .gbtn.soon { opacity: .8; cursor: default; border-style: dashed; }
     .gbtn.soon:hover { transform: none; }
+    /* 카드 아래: 살펴본 사람 수와 좋아요 (숫자는 assets/stats.js 가 채움) */
+    .card-stats { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1.5px dashed rgba(59,23,96,.3); font-size: 14px; }
+    .card-stats .seen b, .like-btn b { font-weight: 700; }
+    .like-btn { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; margin-left: auto; padding: 0 14px; border-radius: 9999px; border: 2px solid #b995e3; background: rgba(255,255,255,.45); color: var(--purple); font-family: 'Jua', sans-serif; font-size: 16px; cursor: pointer; transition: transform .2s; }
+    .like-btn:hover { transform: translateY(-2px); }
+    .like-btn:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
+    .like-btn[aria-pressed="true"] { background: var(--lilac-pale); border-style: solid; cursor: default; }
+    .like-btn[aria-pressed="true"]:hover { transform: none; }
+    .like-btn .heart { font-size: 18px; line-height: 1; }
+    .t-board .card-stats { border-top-color: rgba(255,255,255,.45); }
+    .t-board .like-btn { color: #fff; border-color: rgba(255,255,255,.7); background: none; }
+    .t-board .like-btn[aria-pressed="true"] { background: rgba(255,255,255,.18); }
     .t-board { --top: url('/assets/felt-note-teal-top.webp'); --mid: url('/assets/felt-note-teal-mid.webp'); --bot: url('/assets/felt-note-teal-bot.webp'); color: #e5f1ec; }
     .t-board .feats li { color: #f6e3a1; border-color: rgba(255,255,255,.55); }
     .t-board .gbtn { color: #fff; border-color: rgba(255,255,255,.7); background: none; }
@@ -324,6 +336,10 @@
               <a class="fbtn" href="/hanjullo/">앱 소개 보기</a>
               <a class="gbtn" href="/hanjullo/privacy/">개인정보처리방침</a>
             </div>
+            <div class="card-stats" data-app="hanjullo">
+              <span class="seen">살펴본 사람 <b>–</b></span>
+              <button type="button" class="like-btn" aria-pressed="false" aria-label="어디서나 한 줄로 좋아요"><span class="heart" aria-hidden="true">♡</span> 좋아요 <b>–</b></button>
+            </div>
           </article>
           <article class="app-card t-lime bloom" id="app-onebox">
             <h3 class="app-name">한 칸 한 걸음</h3>
@@ -332,6 +348,10 @@
             <div class="actions">
               <a class="fbtn" href="/onebox/">앱 소개 보기</a>
               <a class="gbtn" href="/onebox/privacy/">개인정보처리방침</a>
+            </div>
+            <div class="card-stats" data-app="onebox">
+              <span class="seen">살펴본 사람 <b>–</b></span>
+              <button type="button" class="like-btn" aria-pressed="false" aria-label="한 칸 한 걸음 좋아요"><span class="heart" aria-hidden="true">♡</span> 좋아요 <b>–</b></button>
             </div>
           </article>
           <article class="app-card t-board bloom" id="app-board">
@@ -342,6 +362,10 @@
               <a class="fbtn" href="https://board.moonstorybook.com/">보드 열기</a>
               <a class="gbtn" href="/training/">연수 안내</a>
             </div>
+            <div class="card-stats" data-app="board">
+              <span class="seen">살펴본 사람 <b>–</b></span>
+              <button type="button" class="like-btn" aria-pressed="false" aria-label="우리의 보드 좋아요"><span class="heart" aria-hidden="true">♡</span> 좋아요 <b>–</b></button>
+            </div>
           </article>
           <article class="app-card t-cream bloom" id="app-school-round">
             <h3 class="app-name">D원이와 학교 한 바퀴</h3>
@@ -350,6 +374,10 @@
             <div class="actions">
               <a class="fbtn" href="/school-round/">게임 하러 가기</a>
             </div>
+            <div class="card-stats" data-app="school-round">
+              <span class="seen">살펴본 사람 <b>–</b></span>
+              <button type="button" class="like-btn" aria-pressed="false" aria-label="D원이와 학교 한 바퀴 좋아요"><span class="heart" aria-hidden="true">♡</span> 좋아요 <b>–</b></button>
+            </div>
           </article>
           <article class="app-card t-lilac" id="app-math">
             <h3 class="app-name">연산 연습</h3>
@@ -357,12 +385,20 @@
             <div class="actions">
               <span class="gbtn soon">곧 열려요</span>
             </div>
+            <div class="card-stats" data-app="math">
+              
+              <button type="button" class="like-btn" aria-pressed="false" aria-label="연산 연습 기다려요"><span class="heart" aria-hidden="true">♡</span> 기다려요 <b>–</b></button>
+            </div>
           </article>
           <article class="app-card t-cream" id="app-diary">
             <h3 class="app-name">그림일기</h3>
             <p class="desc">그림과 한 문장으로 하루를 남기는 웹앱</p>
             <div class="actions">
               <span class="gbtn soon">곧 열려요</span>
+            </div>
+            <div class="card-stats" data-app="diary">
+              
+              <button type="button" class="like-btn" aria-pressed="false" aria-label="그림일기 기다려요"><span class="heart" aria-hidden="true">♡</span> 기다려요 <b>–</b></button>
             </div>
           </article>
           <div class="app-card app-new full">

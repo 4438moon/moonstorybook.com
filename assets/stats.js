@@ -75,6 +75,60 @@
     });
   }
 
+  /* 웹앱 카드 아래: 살펴본 사람 수(카드 첫 버튼 클릭 수)와 좋아요
+     - 좋아요는 한 브라우저에서 한 번만 누를 수 있습니다 (취소 없음).
+     - 통계 화면 Events 칸에 "좋아요/앱id" 로 쌓입니다. */
+  function pathCount(path) {
+    return fetch(BASE + '/counter/' + encodeURIComponent(path) + '.json')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { return d && d.count ? d.count : null; })
+      .catch(function () { return null; });
+  }
+  function toNum(t) { return parseInt(String(t).replace(/[^0-9]/g, ''), 10) || 0; }
+  function liked(id, v) {
+    try {
+      if (v) localStorage.setItem('liked:' + id, '1');
+      return localStorage.getItem('liked:' + id) === '1';
+    } catch (e) { return false; }
+  }
+
+  function setupCards() {
+    var rows = document.querySelectorAll('.card-stats[data-app]');
+    Array.prototype.forEach.call(rows, function (row) {
+      var id = row.getAttribute('data-app');
+      var card = row.closest('.app-card');
+      var seen = row.querySelector('.seen b');
+      var btn = row.querySelector('.like-btn');
+      var num = btn && btn.querySelector('b');
+      var heart = btn && btn.querySelector('.heart');
+      var first = card && card.querySelector('.actions a[data-goatcounter-click]');
+
+      if (seen && first && window.fetch) {
+        pathCount(first.getAttribute('data-goatcounter-click')).then(function (c) { seen.textContent = c || '0'; });
+      }
+      if (!btn) return;
+      function mark() { btn.setAttribute('aria-pressed', 'true'); if (heart) heart.textContent = '♥'; }
+      if (liked(id)) mark();
+      if (window.fetch) {
+        pathCount('좋아요/' + id).then(function (c) {
+          var n = toNum(c);
+          /* 숫자는 몇 시간 늦게 바뀌므로, 내가 누른 것은 바로 더해 보여 줍니다 */
+          if (liked(id) && n === 0) n = 1;
+          num.textContent = n.toLocaleString('ko-KR');
+        });
+      }
+      btn.addEventListener('click', function () {
+        if (liked(id)) return;
+        liked(id, true);
+        mark();
+        num.textContent = (toNum(num.textContent) + 1).toLocaleString('ko-KR');
+        if (window.goatcounter && window.goatcounter.count) {
+          window.goatcounter.count({ path: '좋아요/' + id, title: (card.querySelector('.app-name') || {}).textContent || id, event: true });
+        }
+      });
+    });
+  }
+
   function start() {
     tagLinks();
     var s = document.createElement('script');
@@ -83,6 +137,7 @@
     s.setAttribute('data-goatcounter', BASE + '/count');
     document.body.appendChild(s);
     showTotal();
+    setupCards();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);

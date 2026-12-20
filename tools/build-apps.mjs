@@ -27,6 +27,10 @@ ${I}  <p class="desc">${esc(a.desc)}</p>${feats}
 ${I}  <div class="actions">
 ${I}    ${links}
 ${I}  </div>
+${I}  <div class="card-stats" data-app="${esc(a.id)}">
+${I}    ${(a.links || []).length ? '<span class="seen">살펴본 사람 <b>–</b></span>' : ''}
+${I}    <button type="button" class="like-btn" aria-pressed="false" aria-label="${esc(a.name)} ${(a.links || []).length ? '좋아요' : '기다려요'}"><span class="heart" aria-hidden="true">♡</span> ${(a.links || []).length ? '좋아요' : '기다려요'} <b>–</b></button>
+${I}  </div>
 ${I}</article>`;
 };
 
