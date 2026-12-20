@@ -1,5 +1,6 @@
 /*
  * 방문 기록 (GoatCounter)
+ * - 통계 화면 맨 아래 'Events' 칸에서 무엇을 많이 눌렀는지 볼 수 있습니다.
  * - 쿠키를 쓰지 않고 개인정보를 모으지 않는 GoatCounter로 페이지 조회와 링크 클릭을 셉니다.
  * - 통계 화면: https://moonstorybook.goatcounter.com
  * - 사이트 코드를 바꾸려면 아래 CODE 한 줄만 고치면 됩니다.
@@ -9,26 +10,46 @@
   var CODE = 'moonstorybook';
   var BASE = 'https://' + CODE + '.goatcounter.com';
 
-  /* 링크마다 클릭 이름을 붙입니다. 예) 클릭/hanjullo/, 클릭/메일, 클릭/board.moonstorybook.com */
+  /* 클릭마다 "어디에서 무엇을 눌렀는지" 이름을 붙입니다. 통계 화면에서 이 이름으로 묶여 보입니다.
+     예) 웹앱/hanjullo/소개, 웹앱/board/열기, 앱실행/hanjullo, 웹앱/math/곧열려요, 메뉴/apps, 연락/메일, 바닥/onebox */
+  function where(u) {
+    if (u.host !== location.host) return u.host;
+    return u.pathname.replace(/^\/|\/$/g, '') || '홈';
+  }
+
+  function eventName(el, href) {
+    var card = el.closest('.app-card[id]');
+    var cardId = card ? card.id.replace(/^app-/, '') : '';
+    if (!href) return cardId ? '웹앱/' + cardId + '/곧열려요' : '';
+    if (href.charAt(0) === '#') {
+      return el.closest('nav') && href.length > 1 ? '메뉴/' + href.slice(1) : '';
+    }
+    if (href.indexOf('mailto:') === 0) return '연락/메일';
+    var u;
+    try { u = new URL(href, location.href); } catch (e) { return ''; }
+    var w = where(u);
+    /* 구글 앱스 스크립트 앱을 여는 버튼은 앱 이름으로 묶습니다 */
+    if (u.host === 'script.google.com') return '앱실행/' + (location.pathname.split('/')[1] || '홈');
+    if (cardId) {
+      var kind = /privacy/.test(w) ? '개인정보' : (w === 'training' ? '연수안내' : (/소개/.test(el.textContent) ? '소개' : '열기'));
+      return '웹앱/' + cardId + '/' + kind;
+    }
+    if (el.closest('footer')) return '바닥/' + w;
+    return '이동/' + w;
+  }
+
   function tagLinks() {
-    var links = document.querySelectorAll('a[href]');
-    for (var i = 0; i < links.length; i++) {
-      var a = links[i];
-      if (a.hasAttribute('data-goatcounter-click')) continue;
-      var href = a.getAttribute('href') || '';
-      if (href.charAt(0) === '#' || href.indexOf('javascript:') === 0) continue;
-      var name;
-      if (href.indexOf('mailto:') === 0) {
-        name = '클릭/메일';
-      } else {
-        try {
-          var u = new URL(href, location.href);
-          name = u.host === location.host ? '클릭' + u.pathname : '클릭/' + u.host + u.pathname.replace(/\/$/, '');
-        } catch (e) { continue; }
-      }
-      a.setAttribute('data-goatcounter-click', name);
-      a.setAttribute('data-goatcounter-title', (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60));
-      a.setAttribute('data-goatcounter-referrer', location.pathname);
+    var els = document.querySelectorAll('a[href], .app-card .soon');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el.hasAttribute('data-goatcounter-click')) continue;
+      var href = el.getAttribute('href') || '';
+      if (href.indexOf('javascript:') === 0) continue;
+      var name = eventName(el, href);
+      if (!name) continue;
+      el.setAttribute('data-goatcounter-click', name);
+      el.setAttribute('data-goatcounter-title', (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60));
+      el.setAttribute('data-goatcounter-referrer', location.pathname);
     }
   }
 
