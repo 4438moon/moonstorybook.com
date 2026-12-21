@@ -22,7 +22,7 @@
 - 홈 화면 이름(`apple-mobile-web-app-title`)은 8자 안팎으로 짧게 (길면 "…"로 잘린다).
 - 이 저장소 밖에 있는 앱(예: 업무 기록)은 해당 앱 `<head>`에 같은 3줄을 넣고, 아이콘은 절대주소
   (`https://moonstorybook.com/assets/icons/...`)로 연결한다.
-- 현재 아이콘: `home`(우리·연수 안내), `hanjullo`(어디서나 한 줄로, 연필 이모지), `onebox`(한 칸 한 걸음).
+- 현재 아이콘: `home`(우리·연수 안내), `hanjullo`(어디서나 한 줄로, 보라색 연필 이모지), `onebox`(한 칸 한 걸음).
 
 ## 화면(카드·버튼)을 만들거나 고칠 때는 `FELT_STYLE.md`를 먼저 본다
 - 참고 화면은 `assets/style-reference/`, 기준과 판단은 `FELT_STYLE.md`를 따른다.
