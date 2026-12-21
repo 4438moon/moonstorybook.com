@@ -119,5 +119,43 @@
         "primary": true
       }
     ]
+  },
+  {
+    "id": "contest-v1",
+    "name": "대회 기록과 상장 제작 V1 · 간편형",
+    "theme": "lilac",
+    "tag": "수업 도구",
+    "desc": "대회 이름 하나로 상장 이름·번호·본문이 자동으로 채워지는 간편 상장 제작 웹앱",
+    "feats": [
+      "학생별 이름·상 이름",
+      "A4 인쇄 선택",
+      "CSV 저장"
+    ],
+    "links": [
+      {
+        "label": "앱 열기",
+        "href": "/contest-v1/",
+        "primary": true
+      }
+    ]
+  },
+  {
+    "id": "contest-v2",
+    "name": "대회 기록과 상장 제작 V2 · 기록형",
+    "theme": "cream",
+    "tag": "수업 도구",
+    "desc": "대회 운영과 단계별 기록, 지난 기록 복원, 상장 일괄 인쇄까지 한 번에 하는 웹앱",
+    "feats": [
+      "단계별 기록·달성 단계 연동",
+      "지난 기록 복원·CSV 저장",
+      "A4 일괄 인쇄"
+    ],
+    "links": [
+      {
+        "label": "앱 열기",
+        "href": "/contest-v2/",
+        "primary": true
+      }
+    ]
   }
 ]
