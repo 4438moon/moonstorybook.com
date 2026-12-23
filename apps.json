@@ -83,7 +83,8 @@
         "href": "/school-round/",
         "primary": true
       }
-    ]
+    ],
+    "kind": "game"
   },
   {
     "id": "math",
