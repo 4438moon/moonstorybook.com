@@ -184,7 +184,7 @@ function gTasks(rows,items,list,from,to){for(let t of items){if(!t||t.status==='
 const GURL_KEY='moonlight2027.googleScriptUrl', G_FROM=/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/;
 let gWait=null;
 /* moonstory가 한 번 배포한 공유 스크립트. '접속한 사용자로 실행'이라 누른 사람의 자료만 읽습니다. */
-const SHARED_SCRIPT_URL='';
+const SHARED_SCRIPT_URL='https://script.google.com/macros/s/AKfycbwR1Yy__Q5BMTLuB39GGzoOsMpmmgBAF1mJFsISCIOvWf7RzAWG0V_ocJ5xHZPGVKdMMA/exec';
 function gScriptUrl(){return SHARED_SCRIPT_URL}
 const gUrlOk=u=>/^https:\/\/script\.google\.com\/(a\/macros\/[\w.-]+|macros)\/s\/[\w-]+\/(exec|dev)$/.test(u), gHttps=u=>typeof u==='string'&&u.length<1500&&/^https:\/\/[^\s"'<>]+$/.test(u)?u:'';
 function gBridge(){let range=gRange();if(!range)return;let url=gScriptUrl();if(!gUrlOk(url)){gMsg('구글 연동을 준비하고 있어요. 지금은 파일로 가져오기를 이용해 주세요.',true);return}gStop();gRows=[];$('g-preview').innerHTML='';let nonce=[...crypto.getRandomValues(new Uint8Array(24))].map(x=>x.toString(16).padStart(2,'0')).join('');let w=window.open(url+'?nonce='+nonce+'&from='+range.from+'&to='+range.to,'moonskyGoogle','popup,width=480,height=640');if(!w){gMsg('창이 막혀 열지 못했어요. 팝업 차단을 풀어 주세요.',true);return}gMsg('구글 자료를 읽는 중이에요. 열린 창은 자료를 받으면 닫힙니다. 그 창에 현재 파일을 열 수 없다고 나오면, 구글 계정을 하나만 로그인한 뒤 다시 눌러 주세요.');gWait={nonce,w,...range,epoch:gEpoch,timer:setTimeout(()=>{gStop();gMsg('답을 받지 못했어요. 방금 처음 허용하셨다면 한 번 더 눌러 주세요.',true)},90000)}}
