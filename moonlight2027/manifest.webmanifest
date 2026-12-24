@@ -1,0 +1,22 @@
+{
+  "name": "moonlight2027",
+  "short_name": "moonlight2027",
+  "lang": "ko",
+  "start_url": "/moonlight2027/",
+  "scope": "/moonlight2027/",
+  "display": "standalone",
+  "background_color": "#68487e",
+  "theme_color": "#68487e",
+  "icons": [
+    {
+      "src": "/assets/icons/moonsky-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icons/moonsky-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
